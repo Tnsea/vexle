@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export interface SiteHeaderProps {
@@ -12,11 +13,14 @@ export function SiteHeader({ active = "play" }: SiteHeaderProps) {
       </a>
       <nav className="primary-nav" aria-label="primary">
         <Link className="brand-link" href="/">
-          <span className="brand-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <Image
+            className="brand-mark"
+            src="/seo/favicon.svg"
+            alt=""
+            width={20}
+            height={20}
+            aria-hidden="true"
+          />
           <span>Vexle</span>
         </Link>
 

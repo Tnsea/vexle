@@ -149,24 +149,10 @@ a {
 }
 
 .brand-mark {
-  display: grid;
-  grid-template-columns: repeat(3, 6px);
+  display: block;
+  flex: 0 0 auto;
   width: 20px;
   height: 20px;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-}
-
-.brand-mark i:nth-child(1) {
-  background: var(--green);
-}
-
-.brand-mark i:nth-child(2) {
-  background: var(--surface);
-}
-
-.brand-mark i:nth-child(3) {
-  background: var(--accent);
 }
 
 .nav-links {
