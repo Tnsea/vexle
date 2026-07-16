@@ -250,8 +250,9 @@ a {
   font-family: var(--font-display);
   font-size: clamp(2.65rem, 5.8vw, 5.9rem);
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   line-height: 0.93;
+  text-wrap: balance;
 }
 
 .topbar h1 em {
@@ -725,6 +726,90 @@ a {
 
 .status-line[data-tone="bad"] {
   color: var(--danger);
+}
+
+.daily-complete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.daily-complete-copy {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 30px 34px;
+}
+
+.daily-complete-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  background: var(--green);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.daily-complete-label {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.daily-complete h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.daily-complete-copy p:last-child {
+  max-width: 58ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.daily-complete-copy p strong {
+  color: var(--ink);
+}
+
+.daily-complete-next {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 26px;
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface-muted);
+}
+
+.daily-complete-next p,
+.daily-complete-next span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.48;
+}
+
+.daily-complete-next p {
+  color: var(--ink-soft);
+  font-weight: 650;
+}
+
+.daily-practice-button {
+  width: 100%;
 }
 
 .game-workspace {
@@ -1448,6 +1533,10 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .daily-complete {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
   .control-dock {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 230px;
@@ -1537,6 +1626,15 @@ a {
     grid-template-columns: 1fr;
     min-height: 0;
     padding: 28px 24px;
+  }
+
+  .daily-complete {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-complete-next {
+    border-top: 1px solid var(--line-strong);
+    border-left: 0;
   }
 
   .status-line {
@@ -1725,6 +1823,29 @@ a {
   .game-workspace {
     gap: 18px;
     padding: 16px 14px 18px;
+  }
+
+  .daily-complete-copy {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 13px;
+    padding: 22px 17px;
+  }
+
+  .daily-complete-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .daily-complete h2 {
+    font-size: 1.35rem;
+  }
+
+  .daily-complete-copy p:last-child {
+    font-size: 0.82rem;
+  }
+
+  .daily-complete-next {
+    padding: 18px 17px 20px;
   }
 
   .canvas-surface {

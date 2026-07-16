@@ -91,6 +91,7 @@ flowchart TD
 - 快捷键：B/F/E/R/C/L，Ctrl/Cmd+Z 撤销；输入框聚焦时不得触发游戏快捷键。
 - Reveal 后展示用户画布、标准旗、匹配百分比、分段反馈、Today/Best/Streak。
 - 每日题首次揭晓后锁定，Practice 不受限制。
+- Daily 已完成时不再展示貌似可编辑的锁定画布；使用明确完成态说明成绩已保存及公平性原因，并将 `Start practice` 设为主要下一步。
 
 #### B. 评分系统（MVP）
 
@@ -403,7 +404,7 @@ flowchart LR
 
 - Title：以 `Vexle` 开头，唯一、简洁、自然；当前为 `Vexle - Daily Flag Drawing Game`。
 - Description：以 `Vexle` 开头并说明玩法/利益；当前为 `Vexle is a daily flag drawing game...`。
-- H1：`Vexle - Daily Flag Drawing Game`；仅一个主 H1。
+- H1：`Vexle — the daily flag drawing game.`；仅一个主 H1，直接说明产品品类。
 - H2/H3：FAQ、玩法、工具、每日机制等 headings 自然包含 `Vexle` 或相关语义词。
 - 主关键词密度公式：正文中 `Vexle` 不区分大小写次数 ÷ 英文词数；目标 3%–5%。当前首页 23/748 = 3.07%。
 - QA 阻断：<3% 提示编辑补充真实说明；>5% 阻断发布并要求去重。隐藏文字仅可用于无障碍语义，不得用于批量堆词。

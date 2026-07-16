@@ -12,7 +12,7 @@
 
 - Homepage title: `Vexle - Daily Flag Drawing Game`.
 - Homepage description starts with `Vexle` and explains the daily draw/reveal loop.
-- One H1: `Vexle - Daily Flag Drawing Game`.
+- One H1: `Vexle — the daily flag drawing game.`.
 - Rendered main content: 748 words, 23 `Vexle` occurrences, 3.07% density.
 - Canonical, robots, sitemap, favicon, OG/Twitter metadata and WebSite/WebApplication/FAQPage JSON-LD implemented.
 - About, Privacy and Terms each have unique metadata and canonical URLs.

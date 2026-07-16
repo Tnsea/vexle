@@ -66,7 +66,7 @@ export default function Page() {
           <div>
             <p className="topbar-kicker">A daily visual memory game</p>
             <h1>
-              Vexle asks what <em>you</em> remember.
+              Vexle — the daily <em>flag drawing</em> game.
             </h1>
           </div>
           <p className="topbar-note">

@@ -69,6 +69,7 @@ export function FlagGame() {
   const initializedRef = useRef(false);
 
   const [flag, setFlag] = useState(initialFlag);
+  const [mode, setMode] = useState<GameMode>("daily");
   const [activeColor, setActiveColor] = useState<string>(palette[0][1]);
   const [activeTool, setActiveTool] = useState<DrawingTool>("brush");
   const [size, setSize] = useState(16);
@@ -79,6 +80,7 @@ export function FlagGame() {
   const [isEmpty, setIsEmpty] = useState(true);
   const [revealed, setRevealed] = useState(false);
   const [revealDisabled, setRevealDisabled] = useState(true);
+  const [isDailyComplete, setIsDailyComplete] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [stats, setStats] = useState<GameStats>({ today: null, best: 0, streak: 0 });
@@ -299,20 +301,23 @@ export function FlagGame() {
     modeRef.current = response.puzzle.mode;
     puzzleIdRef.current = response.puzzle.id;
     setFlag(nextFlag);
+    setMode(response.puzzle.mode);
     updateStats(response.stats);
 
     if (response.completed && response.result) {
       setScore(response.result.score);
       setMessage("Today's server-saved result.");
-      setStatus("Today's flag is complete. Practice is still open.");
+      setStatus("Daily complete. Your score is saved; Practice is still open.");
       setTone(response.result.score >= 70 ? "good" : response.result.score >= 40 ? "warn" : "bad");
       setRevealed(true);
       setIsEmpty(false);
       setRevealDisabled(true);
+      setIsDailyComplete(true);
       loadStoredDrawing(response.result);
       return;
     }
 
+    setIsDailyComplete(false);
     setRevealed(false);
     setIsEmpty(true);
     setScore(0);
@@ -351,6 +356,7 @@ export function FlagGame() {
       setStatus(`Server score: you matched ${nextScore}% of ${flagRef.current.country}.`);
       setTone(nextScore >= 70 ? "good" : nextScore >= 40 ? "warn" : "bad");
       updateStats(response.stats);
+      if (modeRef.current === "daily") setIsDailyComplete(true);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "The result could not be saved.");
       setTone("bad");
@@ -428,10 +434,18 @@ export function FlagGame() {
       >
         <div className="game-head">
           <div>
-            <p className="eyebrow">Daily draw / Round 01</p>
+            <p className="eyebrow">
+              {mode === "daily" ? "Daily draw / Round 01" : "Practice / Unlimited"}
+            </p>
             <p className="game-title">The drawing desk</p>
           </div>
-          <p className="game-rule">Draw first. Reveal once.</p>
+          <p className="game-rule">
+            {isDailyComplete
+              ? "Daily saved. Practice open."
+              : mode === "practice"
+                ? "Draw. Reveal. Repeat."
+                : "Draw first. Reveal once."}
+          </p>
         </div>
 
         <div className="prompt-card">
@@ -444,7 +458,38 @@ export function FlagGame() {
           </p>
         </div>
 
-        <div className="game-workspace">
+        {isDailyComplete && (
+          <section className="daily-complete" aria-labelledby="daily-complete-title">
+            <div className="daily-complete-copy">
+              <span className="daily-complete-mark" aria-hidden="true">
+                ✓
+              </span>
+              <div>
+                <p className="daily-complete-label">Daily draw complete</p>
+                <h2 id="daily-complete-title">Today&apos;s result is saved.</h2>
+                <p>
+                  You scored <strong>{score}%</strong> on {flag.country}. Daily scores lock after
+                  the first reveal so everyone gets one fair attempt.
+                </p>
+              </div>
+            </div>
+
+            <div className="daily-complete-next">
+              <p>Your drawing and the official flag are below.</p>
+              <button
+                className="submit daily-practice-button"
+                type="button"
+                onClick={startPractice}
+                disabled={isLoading || isSubmitting}
+              >
+                {isLoading ? "Loading practice…" : "Start practice"}
+              </button>
+              <span>Practice is unlimited and never changes today&apos;s score.</span>
+            </div>
+          </section>
+        )}
+
+        <div className={`game-workspace${isDailyComplete ? " hidden" : ""}`}>
           <DrawingCanvas
             ref={canvasRef}
             onPointerDown={handlePointerDown}
