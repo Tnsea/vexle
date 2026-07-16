@@ -43,6 +43,20 @@ export const faqs = [
       "On mobile, use your finger to sketch directly on the canvas and choose tools just like you would on desktop. For the smoothest Vexle experience, keep your browser updated and use a stable connection so the daily flag data and comparison view load properly.",
     ],
   },
+  {
+    question: "How does Vexle score a flag drawing?",
+    answers: [
+      "Vexle sends the 900 by 540 pixel canvas to the server when you choose Reveal & compare. The server checks colour similarity at points across the drawing and compares those samples with the expected flag pattern. Vexle converts the combined similarity into a percentage from 0 to 100. Your browser does not choose or submit its own score.",
+      "Position and colour matter most in Vexle scoring. Correctly placing stripes, fields, crosses, discs, or triangles helps more than polishing an emblem while the main layout is wrong. White space counts as part of the canvas, so unfinished regions can lower the result. The Vexle score is learning feedback rather than a judgment of artistic ability: reveal the answer, notice which large regions differ, and use that comparison to improve your visual memory.",
+    ],
+  },
+  {
+    question: "What is the difference between Vexle Daily and Practice?",
+    answers: [
+      "Vexle Daily gives every browser session one scored attempt at the UTC-day flag. After the first reveal, Vexle saves that result and restores it when the same browser returns. Locking the daily score keeps the challenge consistent: you can study the comparison, but repeatedly redrawing the same prompt will not replace today's percentage.",
+      "Practice mode is the unlimited side of Vexle. You can request another country, experiment with the drawing tools, reveal the answer, and continue without changing the daily result. Practice scores still appear in your session statistics, while the Daily result remains the value used for today's score and streak. No account is required for either mode; Vexle connects progress to a random browser session, and the Privacy page includes a control for deleting the associated drawings and results.",
+    ],
+  },
 ] as const;
 
 export function FaqSection() {
