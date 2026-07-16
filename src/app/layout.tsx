@@ -9,8 +9,12 @@ export const metadata: Metadata = {
     "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
   alternates: { canonical: "/" },
   icons: {
-    icon: "/seo/icon.png",
-    apple: "/seo/icon.png",
+    icon: [
+      { url: "/seo/favicon.svg", type: "image/svg+xml" },
+      { url: "/seo/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/seo/favicon.svg",
+    apple: [{ url: "/seo/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/seo/site.webmanifest",
   openGraph: {
