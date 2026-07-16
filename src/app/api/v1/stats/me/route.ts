@@ -9,5 +9,5 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const sessionId = await getOrCreateSessionId();
-  return NextResponse.json<StatsResponse>({ stats: getStats(sessionId) });
+  return NextResponse.json<StatsResponse>({ stats: await getStats(sessionId) });
 }

@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import test, { after } from "node:test";
 
-import { ensureSession, getDatabase } from "@/server/db";
+import { ensureSession, resetDatabaseForTests } from "@/server/db";
 import {
   GameServiceError,
   deleteSessionData,
@@ -15,14 +12,10 @@ import {
 import { InvalidDrawingError, scoreDrawing } from "@/server/scoring";
 import { irelandPngDataUrl, solidPngDataUrl } from "./helpers";
 
-const temporaryDirectory = mkdtempSync(join(tmpdir(), "vexle-unit-"));
-process.env.VEXLE_DB_PATH = join(temporaryDirectory, "test.sqlite");
+process.env.VEXLE_USE_MEMORY_DB = "1";
 
 after(() => {
-  getDatabase().close();
-  globalThis.vexleDatabase = undefined;
-  globalThis.vexleDatabasePath = undefined;
-  rmSync(temporaryDirectory, { recursive: true, force: true });
+  resetDatabaseForTests();
 });
 
 test("server scoring accepts an exact Ireland canvas and rejects malformed drawings", () => {
@@ -35,11 +28,11 @@ test("server scoring accepts an exact Ireland canvas and rejects malformed drawi
   );
 });
 
-test("daily submissions are server-scored, idempotent, restorable, and included in stats", () => {
+test("daily submissions are server-scored, idempotent, restorable, and included in stats", async () => {
   const sessionId = "unit-test-session";
   const now = new Date("2026-07-16T12:00:00.000Z");
-  ensureSession(sessionId);
-  const puzzle = getDailyPuzzle(sessionId, now);
+  await ensureSession(sessionId);
+  const puzzle = await getDailyPuzzle(sessionId, now);
   assert.equal(puzzle.puzzle.id, "daily:2026-07-16:ie");
   assert.equal(puzzle.completed, false);
 
@@ -48,14 +41,14 @@ test("daily submissions are server-scored, idempotent, restorable, and included 
     mode: "daily" as const,
     drawingDataUrl: solidPngDataUrl(),
   };
-  const first = submitResult(sessionId, input, now);
-  const duplicate = submitResult(sessionId, input, now);
+  const first = await submitResult(sessionId, input, now);
+  const duplicate = await submitResult(sessionId, input, now);
   assert.equal(first.result.score, 37);
   assert.equal(first.deduplicated, false);
   assert.equal(duplicate.deduplicated, true);
   assert.equal(duplicate.result.id, first.result.id);
 
-  const restored = getDailyPuzzle(sessionId, now);
+  const restored = await getDailyPuzzle(sessionId, now);
   assert.equal(restored.completed, true);
   assert.equal(restored.result?.score, 37);
   assert.match(restored.result?.drawingDataUrl ?? "", /^data:image\/png;base64,/);
@@ -67,15 +60,15 @@ test("daily submissions are server-scored, idempotent, restorable, and included 
     practiceCount: 0,
   });
 
-  const practice = submitResult(
+  const practice = await submitResult(
     sessionId,
     { puzzleId: "practice:fr", mode: "practice", drawingDataUrl: solidPngDataUrl() },
     now,
   );
   assert.equal(practice.stats.practiceCount, 1);
-  assert.equal(deleteSessionData(sessionId), 2);
-  ensureSession(sessionId);
-  assert.deepEqual(getStats(sessionId, now), {
+  assert.equal(await deleteSessionData(sessionId), 2);
+  await ensureSession(sessionId);
+  assert.deepEqual(await getStats(sessionId, now), {
     today: null,
     best: 0,
     streak: 0,
@@ -84,10 +77,10 @@ test("daily submissions are server-scored, idempotent, restorable, and included 
   });
 });
 
-test("expired daily puzzle identifiers are rejected", () => {
+test("expired daily puzzle identifiers are rejected", async () => {
   const sessionId = "expired-test-session";
-  ensureSession(sessionId);
-  assert.throws(
+  await ensureSession(sessionId);
+  await assert.rejects(
     () =>
       submitResult(
         sessionId,

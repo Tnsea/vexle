@@ -10,5 +10,5 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const sessionId = await getOrCreateSessionId();
   const exclude = new URL(request.url).searchParams.get("exclude") ?? undefined;
-  return NextResponse.json<PuzzleResponse>(getPracticePuzzle(sessionId, exclude));
+  return NextResponse.json<PuzzleResponse>(await getPracticePuzzle(sessionId, exclude));
 }

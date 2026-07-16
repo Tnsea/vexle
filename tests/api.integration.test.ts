@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { createServer } from "node:net";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after, before } from "node:test";
 
@@ -10,7 +9,6 @@ import type { DeleteDataResponse, PuzzleResponse, ResultResponse, StatsResponse 
 import { solidPngDataUrl } from "./helpers";
 
 const projectDirectory = process.cwd();
-const temporaryDirectory = mkdtempSync(join(tmpdir(), "vexle-api-"));
 let serverProcess: ChildProcessWithoutNullStreams;
 let baseUrl = "";
 
@@ -47,7 +45,7 @@ before(async () => {
     ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)],
     {
       cwd: projectDirectory,
-      env: { ...process.env, VEXLE_DB_PATH: join(temporaryDirectory, "api.sqlite") },
+      env: { ...process.env, VEXLE_USE_MEMORY_DB: "1" },
       stdio: "pipe",
     },
   );
@@ -56,7 +54,6 @@ before(async () => {
 
 after(() => {
   serverProcess?.kill("SIGTERM");
-  rmSync(temporaryDirectory, { recursive: true, force: true });
 });
 
 test("HTTP API completes the anonymous daily, practice, CSRF, persistence, and deletion flow", async () => {

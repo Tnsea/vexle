@@ -9,5 +9,5 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const sessionId = await getOrCreateSessionId();
-  return NextResponse.json<PuzzleResponse>(getDailyPuzzle(sessionId));
+  return NextResponse.json<PuzzleResponse>(await getDailyPuzzle(sessionId));
 }

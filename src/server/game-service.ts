@@ -1,20 +1,9 @@
 import { randomInt } from "node:crypto";
 
 import { dailyFlagEntry, findFlag, flagCatalog, utcDateKey } from "@/lib/flag-catalog";
-import { getDatabase } from "@/server/db";
+import { getDatabase, type ResultRow } from "@/server/db";
 import { SCORE_ALGORITHM_VERSION, scoreDrawing } from "@/server/scoring";
 import type { ApiStats, GameMode, PuzzleResponse, ResultResponse, StoredResult } from "@/types/api";
-
-interface ResultRow {
-  id: number;
-  puzzle_id: string;
-  mode: GameMode;
-  flag_code: string;
-  score: number;
-  algorithm_version: string;
-  drawing_png: Buffer;
-  created_at: number;
-}
 
 export class GameServiceError extends Error {
   constructor(
@@ -43,16 +32,14 @@ function toStoredResult(row: ResultRow, includeDrawing = false): StoredResult {
     score: row.score,
     algorithmVersion: row.algorithm_version,
     createdAt: new Date(row.created_at).toISOString(),
-    ...(includeDrawing ? { drawingDataUrl: `data:image/png;base64,${row.drawing_png.toString("base64")}` } : {}),
+    ...(includeDrawing ? { drawingDataUrl: `data:image/png;base64,${row.drawing_png_base64}` } : {}),
   };
 }
 
-export function getStats(sessionId: string, now = new Date()): ApiStats {
+export async function getStats(sessionId: string, now = new Date()): Promise<ApiStats> {
   const database = getDatabase();
   const dateKey = utcDateKey(now);
-  const rows = database
-    .prepare("SELECT date_key, score, mode FROM results WHERE session_id = ? ORDER BY created_at DESC")
-    .all(sessionId) as Array<{ date_key: string | null; score: number; mode: GameMode }>;
+  const rows = await database.listResultsForSession(sessionId);
   const daily = rows.filter((row) => row.mode === "daily" && row.date_key);
   const dailyByDate = new Map(daily.map((row) => [row.date_key as string, row.score]));
   let streak = 0;
@@ -70,14 +57,12 @@ export function getStats(sessionId: string, now = new Date()): ApiStats {
   };
 }
 
-export function getDailyPuzzle(sessionId: string, now = new Date()): PuzzleResponse {
+export async function getDailyPuzzle(sessionId: string, now = new Date()): Promise<PuzzleResponse> {
   const database = getDatabase();
   const dateKey = utcDateKey(now);
   const flag = dailyFlagEntry(dateKey);
   const puzzleId = `daily:${dateKey}:${flag.code}`;
-  const row = database
-    .prepare("SELECT * FROM results WHERE session_id = ? AND mode = 'daily' AND date_key = ?")
-    .get(sessionId, dateKey) as ResultRow | undefined;
+  const row = await database.findDailyResult(sessionId, dateKey);
   return {
     puzzle: {
       id: puzzleId,
@@ -90,11 +75,11 @@ export function getDailyPuzzle(sessionId: string, now = new Date()): PuzzleRespo
     },
     completed: Boolean(row),
     result: row ? toStoredResult(row, true) : null,
-    stats: getStats(sessionId, now),
+    stats: await getStats(sessionId, now),
   };
 }
 
-export function getPracticePuzzle(sessionId: string, exclude?: string): PuzzleResponse {
+export async function getPracticePuzzle(sessionId: string, exclude?: string): Promise<PuzzleResponse> {
   const candidates = flagCatalog.filter((flag) => flag.code !== exclude);
   const flag = candidates[randomInt(candidates.length)] ?? flagCatalog[0];
   return {
@@ -107,7 +92,7 @@ export function getPracticePuzzle(sessionId: string, exclude?: string): PuzzleRe
     },
     completed: false,
     result: null,
-    stats: getStats(sessionId),
+    stats: await getStats(sessionId),
   };
 }
 
@@ -126,68 +111,65 @@ function resolvePuzzle(puzzleId: string, mode: GameMode, now = new Date()) {
   return { flag, dateKey: null };
 }
 
-export function submitResult(
+export async function submitResult(
   sessionId: string,
   input: { puzzleId: string; mode: GameMode; drawingDataUrl: string },
   now = new Date(),
-): ResultResponse {
+): Promise<ResultResponse> {
   const database = getDatabase();
   const { flag, dateKey } = resolvePuzzle(input.puzzleId, input.mode, now);
 
   if (input.mode === "daily") {
-    const existing = database
-      .prepare("SELECT * FROM results WHERE session_id = ? AND mode = 'daily' AND date_key = ?")
-      .get(sessionId, dateKey) as ResultRow | undefined;
+    const existing = await database.findDailyResult(sessionId, dateKey as string);
     if (existing) {
-      return { result: toStoredResult(existing, true), stats: getStats(sessionId, now), deduplicated: true };
+      return {
+        result: toStoredResult(existing, true),
+        stats: await getStats(sessionId, now),
+        deduplicated: true,
+      };
     }
   }
 
-  const recentCount = database
-    .prepare("SELECT COUNT(*) AS count FROM results WHERE session_id = ? AND created_at >= ?")
-    .get(sessionId, now.getTime() - 10 * 60_000) as { count: number };
-  if (recentCount.count >= 60) {
+  const recentCount = await database.countRecentResults(sessionId, now.getTime() - 10 * 60_000);
+  if (recentCount >= 60) {
     throw new GameServiceError(429, "RATE_LIMITED", "Too many submissions. Please try again later.");
   }
 
   const scored = scoreDrawing(flag.code, input.drawingDataUrl);
   const createdAt = now.getTime();
-  let info;
+  let row: ResultRow;
   try {
-    info = database.prepare(`
-      INSERT INTO results (
-        session_id, puzzle_id, date_key, mode, flag_code, score,
-        algorithm_version, drawing_png, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      sessionId,
-      input.puzzleId,
-      dateKey,
-      input.mode,
-      flag.code,
-      scored.score,
-      SCORE_ALGORITHM_VERSION,
-      scored.png,
-      createdAt,
-    );
+    row = await database.insertResult({
+      session_id: sessionId,
+      puzzle_id: input.puzzleId,
+      date_key: dateKey,
+      mode: input.mode,
+      flag_code: flag.code,
+      score: scored.score,
+      algorithm_version: SCORE_ALGORITHM_VERSION,
+      drawing_png_base64: scored.png.toString("base64"),
+      created_at: createdAt,
+    });
   } catch (error) {
     if (input.mode === "daily") {
-      const existing = database
-        .prepare("SELECT * FROM results WHERE session_id = ? AND mode = 'daily' AND date_key = ?")
-        .get(sessionId, dateKey) as ResultRow | undefined;
+      const existing = await database.findDailyResult(sessionId, dateKey as string);
       if (existing) {
-        return { result: toStoredResult(existing, true), stats: getStats(sessionId, now), deduplicated: true };
+        return {
+          result: toStoredResult(existing, true),
+          stats: await getStats(sessionId, now),
+          deduplicated: true,
+        };
       }
     }
     throw error;
   }
-  const row = database.prepare("SELECT * FROM results WHERE id = ?").get(info.lastInsertRowid) as ResultRow;
-  return { result: toStoredResult(row, true), stats: getStats(sessionId, now), deduplicated: false };
+  return {
+    result: toStoredResult(row, true),
+    stats: await getStats(sessionId, now),
+    deduplicated: false,
+  };
 }
 
-export function deleteSessionData(sessionId: string) {
-  const database = getDatabase();
-  const result = database.prepare("DELETE FROM results WHERE session_id = ?").run(sessionId);
-  database.prepare("DELETE FROM anonymous_sessions WHERE id = ?").run(sessionId);
-  return result.changes;
+export async function deleteSessionData(sessionId: string) {
+  return getDatabase().deleteSessionData(sessionId);
 }

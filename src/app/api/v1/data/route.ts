@@ -12,7 +12,7 @@ export async function DELETE(request: Request) {
   const rejected = rejectCrossOriginMutation(request);
   if (rejected) return rejected;
   const sessionId = await getOrCreateSessionId();
-  const deletedResults = deleteSessionData(sessionId);
+  const deletedResults = await deleteSessionData(sessionId);
   await clearSessionCookie();
   return NextResponse.json<DeleteDataResponse>({ deleted: true, deletedResults });
 }

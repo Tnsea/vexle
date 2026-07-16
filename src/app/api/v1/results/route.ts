@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
   try {
     const sessionId = await getOrCreateSessionId();
-    return NextResponse.json<ResultResponse>(submitResult(sessionId, parsed.data), { status: 201 });
+    return NextResponse.json<ResultResponse>(await submitResult(sessionId, parsed.data), { status: 201 });
   } catch (error) {
     if (error instanceof GameServiceError) return apiError(error.status, error.code, error.message);
     if (error instanceof InvalidDrawingError) return apiError(422, "INVALID_DRAWING", error.message);

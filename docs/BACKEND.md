@@ -7,9 +7,10 @@
 ## 架构与运行
 
 - Next.js 16 Route Handlers 同时承载网页和 `/api/v1` API。
-- SQLite 通过 `better-sqlite3` 持久化，默认数据库为 `.data/vexle.sqlite`。
-- 可通过 `VEXLE_DB_PATH=/absolute/path/vexle.sqlite` 覆盖数据库位置。
-- 首次请求自动创建数据库目录、表和索引，并启用 WAL、外键与 5 秒 busy timeout。
+- Supabase Postgres 通过服务端 `@supabase/supabase-js` 客户端持久化；浏览器不会收到数据库密钥。
+- 生产环境必须配置 `SUPABASE_URL` 与 `SUPABASE_SECRET_KEY`（兼容旧名 `SUPABASE_SERVICE_ROLE_KEY`）。
+- 数据库结构位于 `supabase/migrations/202607160001_vexle_schema.sql`，RLS 已开启，`anon` 与 `authenticated` 角色没有表访问权限。
+- 测试通过 `VEXLE_USE_MEMORY_DB=1` 使用进程内数据库，不依赖本地 SQLite 或远程 Supabase。
 - 本地开发：`npm run dev`；生产验证：`npm run build && npm start`。
 
 ## API 契约
@@ -37,7 +38,7 @@
 
 ## 数据模型
 
-`anonymous_sessions` 保存随机 UUID、创建时间和最后访问时间。`results` 保存会话、题目、UTC 日期、模式、国旗、0–100 分、算法版本、PNG BLOB 与创建时间；部分唯一索引保证每个会话每天最多一条 Daily 结果。
+`anonymous_sessions` 保存随机 UUID、创建时间和最后访问时间。`results` 保存会话、题目、UTC 日期、模式、国旗、0–100 分、算法版本、PNG Base64 与创建时间；部分唯一索引保证每个会话每天最多一条 Daily 结果。
 
 统计从结果表派生：Today 为当前 UTC 日得分，Best 为 Daily 历史最高分，Streak 从当前 UTC 日向前连续计算；Practice 不增加 Streak。
 

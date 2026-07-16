@@ -21,7 +21,7 @@ export async function getOrCreateSessionId() {
     });
   }
 
-  ensureSession(sessionId);
+  await ensureSession(sessionId);
   return sessionId;
 }
 
