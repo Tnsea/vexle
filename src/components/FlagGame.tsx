@@ -32,18 +32,32 @@ import type {
 
 type GameMode = "daily" | "practice";
 type StatusTone = "" | "good" | "warn" | "bad";
+type LoadingKind = "daily" | "practice" | null;
 
 async function apiRequest<T>(input: string, init?: RequestInit) {
-  const response = await fetch(input, {
-    ...init,
-    headers: { "Content-Type": "application/json", ...init?.headers },
-  });
-  const body = (await response.json()) as T | ApiErrorResponse;
-  if (!response.ok) {
-    const apiError = body as ApiErrorResponse;
-    throw new Error(apiError.error?.message || "The game server did not accept the request.");
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 12_000);
+
+  try {
+    const response = await fetch(input, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init?.headers },
+      signal: init?.signal ?? controller.signal,
+    });
+    const body = (await response.json()) as T | ApiErrorResponse;
+    if (!response.ok) {
+      const apiError = body as ApiErrorResponse;
+      throw new Error(apiError.error?.message || "The game server did not accept the request.");
+    }
+    return body as T;
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error("The game server took too long to respond. Refresh and try again.");
+    }
+    throw error;
+  } finally {
+    window.clearTimeout(timeoutId);
   }
-  return body as T;
 }
 
 function resultMessage(score: number) {
@@ -81,9 +95,10 @@ export function FlagGame() {
   const [revealed, setRevealed] = useState(false);
   const [revealDisabled, setRevealDisabled] = useState(true);
   const [isDailyComplete, setIsDailyComplete] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loadingKind, setLoadingKind] = useState<LoadingKind>("daily");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [stats, setStats] = useState<GameStats>({ today: null, best: 0, streak: 0 });
+  const isLoading = loadingKind !== null;
 
   function getContext() {
     return canvasRef.current?.getContext("2d", { willReadFrequently: true }) ?? null;
@@ -368,7 +383,7 @@ export function FlagGame() {
 
   async function startPractice() {
     if (isLoading || isSubmitting) return;
-    setIsLoading(true);
+    setLoadingKind("practice");
     setRevealDisabled(true);
     setStatus("Loading a practice flag…");
     setTone("");
@@ -381,7 +396,7 @@ export function FlagGame() {
       setStatus(error instanceof Error ? error.message : "A practice flag could not be loaded.");
       setTone("bad");
     } finally {
-      setIsLoading(false);
+      setLoadingKind(null);
     }
   }
 
@@ -398,7 +413,7 @@ export function FlagGame() {
         setTone("bad");
         setRevealDisabled(true);
       } finally {
-        setIsLoading(false);
+        setLoadingKind(null);
       }
     })();
   }, []);
@@ -482,7 +497,7 @@ export function FlagGame() {
                 onClick={startPractice}
                 disabled={isLoading || isSubmitting}
               >
-                {isLoading ? "Loading practice…" : "Start practice"}
+                {loadingKind === "practice" ? "Loading practice…" : "Start practice"}
               </button>
               <span>Practice is unlimited and never changes today&apos;s score.</span>
             </div>
@@ -529,7 +544,7 @@ export function FlagGame() {
                 onClick={startPractice}
                 disabled={isLoading || isSubmitting}
               >
-                {isLoading ? "Loading…" : "Practice another"}
+                {loadingKind === "practice" ? "Loading next flag…" : "Practice another"}
               </button>
             </div>
           </aside>
