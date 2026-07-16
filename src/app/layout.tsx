@@ -5,6 +5,8 @@ import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
+const GOOGLE_ANALYTICS_ID = "G-WRX89X8LF1";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Vexle - Daily Flag Drawing Game",
@@ -42,6 +44,22 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GOOGLE_ANALYTICS_ID}');
+            `,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
