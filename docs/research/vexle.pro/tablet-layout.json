@@ -1,0 +1,113 @@
+{
+  "sections": [
+    {
+      "cls": "site-header",
+      "display": "block",
+      "flexDirection": "row",
+      "grid": "none",
+      "rect": {
+        "height": 73,
+        "width": 753,
+        "x": 0,
+        "y": 0
+      },
+      "tag": "header"
+    },
+    {
+      "cls": "primary-nav",
+      "display": "flex",
+      "flexDirection": "row",
+      "grid": "none",
+      "rect": {
+        "height": 72,
+        "width": 728,
+        "x": 12.5,
+        "y": 0
+      },
+      "tag": "nav"
+    },
+    {
+      "cls": "app-shell",
+      "display": "block",
+      "flexDirection": "row",
+      "grid": "none",
+      "rect": {
+        "height": 1966.78125,
+        "width": 736,
+        "x": 8.5,
+        "y": 73
+      },
+      "tag": "main"
+    },
+    {
+      "cls": "board vexle-board",
+      "display": "grid",
+      "flexDirection": "row",
+      "grid": "736px",
+      "rect": {
+        "height": 1385.109375,
+        "width": 736,
+        "x": 8.5,
+        "y": 135
+      },
+      "tag": "section"
+    },
+    {
+      "cls": "game-panel vexle-game",
+      "display": "grid",
+      "flexDirection": "row",
+      "grid": "698px",
+      "rect": {
+        "height": 1385.109375,
+        "width": 736,
+        "x": 8.5,
+        "y": 135
+      },
+      "tag": "section"
+    },
+    {
+      "cls": "result-panel hidden",
+      "display": "grid",
+      "flexDirection": "row",
+      "grid": "698px",
+      "rect": {
+        "height": 450.03125,
+        "width": 698,
+        "x": 27.5,
+        "y": 1051.078125
+      },
+      "tag": "section"
+    },
+    {
+      "cls": "seo-content faq-accordion",
+      "display": "block",
+      "flexDirection": "row",
+      "grid": "none",
+      "rect": {
+        "height": 441.671875,
+        "width": 736,
+        "x": 8.5,
+        "y": 1562.109375
+      },
+      "tag": "section"
+    },
+    {
+      "cls": "site-footer",
+      "display": "flex",
+      "flexDirection": "row",
+      "grid": "none",
+      "rect": {
+        "height": 232.65625,
+        "width": 736,
+        "x": 8.5,
+        "y": 2039.78125
+      },
+      "tag": "footer"
+    }
+  ],
+  "viewport": {
+    "height": 900,
+    "scrollHeight": 2272,
+    "width": 768
+  }
+}

@@ -1,0 +1,120 @@
+- banner:
+  - link "Vexle home":
+    - heading "VEXLE" [level=1]
+    - generic: the daily flag game
+  - button "World map":
+    - generic: 
+  - button "Account":
+    - generic: 
+  - button "How to play": "?"
+- 'button "Limited event: 2026 World Cup"':
+  - generic: Limited event · 6d 1h left
+  - generic: 2026 World Cup
+  - generic: Draw all 48 flags before it ends
+  - text: Draw
+  - generic: 
+- button "Draw"
+- button "Build"
+- button "Party"
+- button "Packs"
+- text: Draw the flag of
+- generic: New Zealand
+- generic: You're given the country. Sketch its flag from memory, then reveal to see how close you got.
+- generic: "Daily draw #32"
+- button "Red"
+- button "White"
+- button "Blue"
+- button "Sky blue"
+- button "Yellow"
+- button "Green"
+- button "Black"
+- button "Orange"
+- generic "Custom shade":
+  - textbox "Custom shade": "#d7141a"
+- button "Brush":
+  - generic: 
+- button "Fill":
+  - generic: 
+- button "Eraser":
+  - generic: 
+- button "Rectangle":
+- button "Circle":
+- button "Triangle":
+- button "Line":
+- button "Star":
+- button "Undo":
+  - generic: 
+- button "Redo":
+  - generic: 
+- button "Clear":
+  - generic: 
+- generic: Size
+- slider "Size": "16"
+- generic: "16"
+- button "Reveal & compare"
+- heading "Connect with the community" [level=2]
+- link "Discord":
+  - /url: https://discord.com/invite/zW29TY3Hm2
+- link "YouTube":
+  - /url: https://www.youtube.com/@Diiify
+- link "TikTok":
+  - /url: https://www.tiktok.com/@vexle.org
+- link "Instagram":
+  - /url: https://www.instagram.com/vexlegame
+- link "X":
+  - /url: https://x.com/vexleorg
+- generic "How to play Vexle"
+- contentinfo:
+  - link "Changelog":
+    - /url: /changelog/
+  - text: ·
+  - link "FAQ":
+    - /url: /faq
+  - text: ·
+  - link "Privacy":
+    - /url: /privacy
+  - text: ·
+  - link "Terms":
+    - /url: /terms
+  - text: ·
+  - link "Contact":
+    - /url: mailto:support@vexle.org
+- dialog "How to play":
+  - heading "How to play" [level=2]
+  - button "Close": ×
+  - paragraph:
+    - text: You're told today's country.
+    - strong: Draw its flag from memory
+    - text: ", then reveal to see the real flag next to yours and your % match."
+  - list:
+    - strong: Draw it.
+    - text: Brush, fill bucket, shapes, eraser. The rainbow swatch opens a picker for any custom shade.
+    - strong: Reveal & compare.
+    - text: Your drawing is scored against the real flag. The big colour regions matter, tiny detail doesn't.
+    - strong: Come back tomorrow.
+    - text: One flag a day builds your streak. Practice mode is unlimited.
+  - paragraph: Score 90% or better and you've earned the confetti.
+  - paragraph:
+    - text: "Shortcuts:"
+    - generic: B
+    - text: brush,
+    - generic: F
+    - text: fill,
+    - generic: E
+    - text: eraser,
+    - generic: R
+    - generic: C
+    - generic: T
+    - generic: L
+    - generic: S
+    - text: shapes,
+    - generic: "["
+    - generic: "]"
+    - text: size,
+    - generic: Ctrl
+    - text: +
+    - generic: Z
+    - text: undo.
+  - button "Got it"
+- list
+- button "导出外链"

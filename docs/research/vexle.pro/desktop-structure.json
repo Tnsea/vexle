@@ -1,0 +1,630 @@
+{
+  "bodyChildren": [
+    {
+      "aria": null,
+      "cls": "site-header",
+      "id": "",
+      "rect": {
+        "height": 61,
+        "width": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "header",
+      "text": "Vexle Play About Us Privacy Terms"
+    },
+    {
+      "aria": null,
+      "cls": "app-shell",
+      "id": "",
+      "rect": {
+        "height": 1760.734375,
+        "width": 1320,
+        "x": 52.5,
+        "y": 61
+      },
+      "role": null,
+      "tag": "main",
+      "text": "Vexle - Daily Flag Drawing Game Draw the daily flag from memory, then reveal your match. Daily flag draw Vexle Draw the flag of Ireland Sketch today's flag from memory. Custom Brush Fill Eraser Rect Circle Line Undo Clear Size 16 Reveal & c"
+    },
+    {
+      "aria": null,
+      "cls": "site-footer",
+      "id": "",
+      "rect": {
+        "height": 188,
+        "width": 1320,
+        "x": 52.5,
+        "y": 1821.734375
+      },
+      "role": null,
+      "tag": "footer",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "",
+      "id": "",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "script",
+      "text": "window.GAME_SITE_CONFIG = { \"siteName\": \"Vexle\", \"game\": { \"dataUrl\": \"/data/game-data.json\", \"localStorageKey\": \"vexle_daily_draw\", \"question\": \"Draw the daily flag from memory, then reveal your match.\" } };"
+    },
+    {
+      "aria": null,
+      "cls": "",
+      "id": "",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "script",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-article-gatherer mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-article-gatherer",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-image-gatherer mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-image-gatherer",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-page-clipper mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-page-clipper",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-text-gatherer mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-text-gatherer",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-video-gatherer mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-video-gatherer",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-side-function-panel mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-side-function-panel",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-notifier mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-notifier",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "mpa-sc mpa-plugin-notification-manager mpa-new mpa-rootsc",
+      "id": "mpa-rootsc-notification-manager",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "mpa-plugin-root-container",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "hide",
+      "id": "edit-panel",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "div",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "",
+      "id": "",
+      "rect": {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "script",
+      "text": ""
+    },
+    {
+      "aria": null,
+      "cls": "",
+      "id": "auto-comment-export-outlinks-btn",
+      "rect": {
+        "height": 36,
+        "width": 88,
+        "x": 18,
+        "y": 878
+      },
+      "role": null,
+      "tag": "button",
+      "text": "导出外链"
+    }
+  ],
+  "bodyClass": "",
+  "htmlClass": "",
+  "mainChildren": [
+    {
+      "aria": null,
+      "cls": "sr-only",
+      "id": "",
+      "rect": {
+        "height": 1,
+        "width": 1,
+        "x": 51.5,
+        "y": 82
+      },
+      "role": null,
+      "tag": "h1",
+      "text": "Vexle - Daily Flag Drawing Game"
+    },
+    {
+      "aria": null,
+      "cls": "topbar",
+      "id": "",
+      "rect": {
+        "height": 24,
+        "width": 1320,
+        "x": 52.5,
+        "y": 83
+      },
+      "role": null,
+      "tag": "header",
+      "text": "Draw the daily flag from memory, then reveal your match."
+    },
+    {
+      "aria": "Vexle draw game",
+      "cls": "board vexle-board",
+      "id": "",
+      "rect": {
+        "height": 1166.5,
+        "width": 1320,
+        "x": 52.5,
+        "y": 125
+      },
+      "role": null,
+      "tag": "section",
+      "text": "Daily flag draw Vexle Draw the flag of Ireland Sketch today's flag from memory. Custom Brush Fill Eraser Rect Circle Line Undo Clear Size 16 Reveal & compare Practice another Yours Ireland 0% Ready for the next one. Today - Best 0% Streak 0"
+    },
+    {
+      "aria": "frequently asked questions about Vexle",
+      "cls": "seo-content faq-accordion",
+      "id": "",
+      "rect": {
+        "height": 452.234375,
+        "width": 1080,
+        "x": 172.5,
+        "y": 1333.5
+      },
+      "role": null,
+      "tag": "section",
+      "text": "FAQ What is Vexle? Vexle is a daily flag drawing game where your goal is to recreate the hidden vexle flag as accurately as you can. Instead of simply choosing a country from a list, you are asked to draw the flag from memory, reveal the re"
+    }
+  ],
+  "meta": [
+    {
+      "content": null,
+      "href": "/icon.png",
+      "name": null,
+      "property": null,
+      "rel": "icon",
+      "tag": "link",
+      "text": ""
+    },
+    {
+      "content": null,
+      "href": "/icon.png",
+      "name": null,
+      "property": null,
+      "rel": "apple-touch-icon",
+      "tag": "link",
+      "text": ""
+    },
+    {
+      "content": null,
+      "href": "/site.webmanifest",
+      "name": null,
+      "property": null,
+      "rel": "manifest",
+      "tag": "link",
+      "text": ""
+    },
+    {
+      "content": "width=device-width, initial-scale=1",
+      "href": null,
+      "name": "viewport",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": null,
+      "href": null,
+      "name": null,
+      "property": null,
+      "rel": null,
+      "tag": "title",
+      "text": "Vexle - Daily Flag Drawing Game"
+    },
+    {
+      "content": "Play Vexle online, draw the daily flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
+      "href": null,
+      "name": "description",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "index, follow, max-image-preview:large",
+      "href": null,
+      "name": "robots",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": null,
+      "href": "https://www.vexle.pro/",
+      "name": null,
+      "property": null,
+      "rel": "canonical",
+      "tag": "link",
+      "text": ""
+    },
+    {
+      "content": "Vexle - Daily Flag Drawing Game",
+      "href": null,
+      "name": null,
+      "property": "og:title",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "Play Vexle online, draw the daily flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
+      "href": null,
+      "name": null,
+      "property": "og:description",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "https://www.vexle.pro/",
+      "href": null,
+      "name": null,
+      "property": "og:url",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "website",
+      "href": null,
+      "name": null,
+      "property": "og:type",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "Vexle",
+      "href": null,
+      "name": null,
+      "property": "og:site_name",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "en_US",
+      "href": null,
+      "name": null,
+      "property": "og:locale",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "https://www.vexle.pro/og-image.svg",
+      "href": null,
+      "name": null,
+      "property": "og:image",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "Vexle daily flag drawing game preview",
+      "href": null,
+      "name": null,
+      "property": "og:image:alt",
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "summary_large_image",
+      "href": null,
+      "name": "twitter:card",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "Vexle - Daily Flag Drawing Game",
+      "href": null,
+      "name": "twitter:title",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "Play Vexle online and draw the daily flag challenge in your browser.",
+      "href": null,
+      "name": "twitter:description",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "https://www.vexle.pro/og-image.svg",
+      "href": null,
+      "name": "twitter:image",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": "Vexle daily flag drawing game preview",
+      "href": null,
+      "name": "twitter:image:alt",
+      "property": null,
+      "rel": null,
+      "tag": "meta",
+      "text": ""
+    },
+    {
+      "content": null,
+      "href": "/styles.css",
+      "name": null,
+      "property": null,
+      "rel": "stylesheet",
+      "tag": "link",
+      "text": ""
+    },
+    {
+      "content": null,
+      "href": "/styles.css",
+      "name": null,
+      "property": null,
+      "rel": "stylesheet",
+      "tag": "link",
+      "text": ""
+    }
+  ],
+  "sections": [
+    {
+      "aria": null,
+      "cls": "site-header",
+      "id": "",
+      "rect": {
+        "height": 61,
+        "width": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "role": null,
+      "tag": "header",
+      "text": "Vexle Play About Us Privacy Terms"
+    },
+    {
+      "aria": "primary",
+      "cls": "primary-nav",
+      "id": "",
+      "rect": {
+        "height": 60,
+        "width": 1320,
+        "x": 52.5,
+        "y": 0
+      },
+      "role": null,
+      "tag": "nav",
+      "text": "Vexle Play About Us Privacy Terms"
+    },
+    {
+      "aria": null,
+      "cls": "app-shell",
+      "id": "",
+      "rect": {
+        "height": 1760.734375,
+        "width": 1320,
+        "x": 52.5,
+        "y": 61
+      },
+      "role": null,
+      "tag": "main",
+      "text": "Vexle - Daily Flag Drawing Game Draw the daily flag from memory, then reveal your match. Daily flag draw Vexle Draw the flag of Ireland Sketch today's flag from memory. Custom Brush Fill Eraser Rect Circle Line Undo Clear Size 16 Reveal & c"
+    },
+    {
+      "aria": null,
+      "cls": "topbar",
+      "id": "",
+      "rect": {
+        "height": 24,
+        "width": 1320,
+        "x": 52.5,
+        "y": 83
+      },
+      "role": null,
+      "tag": "header",
+      "text": "Draw the daily flag from memory, then reveal your match."
+    },
+    {
+      "aria": "Vexle draw game",
+      "cls": "board vexle-board",
+      "id": "",
+      "rect": {
+        "height": 1166.5,
+        "width": 1320,
+        "x": 52.5,
+        "y": 125
+      },
+      "role": null,
+      "tag": "section",
+      "text": "Daily flag draw Vexle Draw the flag of Ireland Sketch today's flag from memory. Custom Brush Fill Eraser Rect Circle Line Undo Clear Size 16 Reveal & compare Practice another Yours Ireland 0% Ready for the next one. Today - Best 0% Streak 0"
+    },
+    {
+      "aria": "Daily flag drawing game",
+      "cls": "game-panel vexle-game",
+      "id": "",
+      "rect": {
+        "height": 1166.5,
+        "width": 1220,
+        "x": 52.5,
+        "y": 125
+      },
+      "role": null,
+      "tag": "section",
+      "text": "Daily flag draw Vexle Draw the flag of Ireland Sketch today's flag from memory. Custom Brush Fill Eraser Rect Circle Line Undo Clear Size 16 Reveal & compare Practice another Yours Ireland 0% Ready for the next one. Today - Best 0% Streak 0"
+    },
+    {
+      "aria": "result",
+      "cls": "result-panel hidden",
+      "id": "resultPanel",
+      "rect": {
+        "height": 378.8984375,
+        "width": 1178,
+        "x": 73.5,
+        "y": 891.6015625
+      },
+      "role": null,
+      "tag": "section",
+      "text": "Yours Ireland 0% Ready for the next one. Today - Best 0% Streak 0"
+    },
+    {
+      "aria": "frequently asked questions about Vexle",
+      "cls": "seo-content faq-accordion",
+      "id": "",
+      "rect": {
+        "height": 452.234375,
+        "width": 1080,
+        "x": 172.5,
+        "y": 1333.5
+      },
+      "role": null,
+      "tag": "section",
+      "text": "FAQ What is Vexle? Vexle is a daily flag drawing game where your goal is to recreate the hidden vexle flag as accurately as you can. Instead of simply choosing a country from a list, you are asked to draw the flag from memory, reveal the re"
+    },
+    {
+      "aria": null,
+      "cls": "site-footer",
+      "id": "",
+      "rect": {
+        "height": 188,
+        "width": 1320,
+        "x": 52.5,
+        "y": 1821.734375
+      },
+      "role": null,
+      "tag": "footer",
+      "text": ""
+    }
+  ],
+  "viewport": {
+    "height": 1000,
+    "scrollHeight": 2009,
+    "width": 1440
+  }
+}

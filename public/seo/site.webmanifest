@@ -1,0 +1,16 @@
+{
+  "name": "Vexle",
+  "short_name": "Vexle",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#101216",
+  "background_color": "#101216",
+  "display": "standalone",
+  "start_url": "/"
+}

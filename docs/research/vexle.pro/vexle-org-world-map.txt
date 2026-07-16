@@ -1,0 +1,10 @@
+- banner:
+  - link "Vexle home":
+    - heading "VEXLE" [level=1]
+    - generic: world catalogue
+  - button "Back to game"
+- heading "Your world, one flag at a time" [level=2]
+- paragraph: Sign in and every country you draw at 85% or better fills in on your own world map.
+- button "Sign in"
+- list
+- button "导出外链"

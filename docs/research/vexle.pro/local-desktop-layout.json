@@ -1,0 +1,123 @@
+{
+  "body": {
+    "height": 2009.734375,
+    "width": 1425
+  },
+  "sections": [
+    {
+      "cls": "site-header",
+      "display": "block",
+      "grid": "none",
+      "rect": {
+        "height": 61,
+        "width": 1425,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "cls": "primary-nav",
+      "display": "flex",
+      "grid": "none",
+      "rect": {
+        "height": 60,
+        "width": 1320,
+        "x": 52.5,
+        "y": 0
+      }
+    },
+    {
+      "cls": "app-shell",
+      "display": "block",
+      "grid": "none",
+      "rect": {
+        "height": 1760.734375,
+        "width": 1320,
+        "x": 52.5,
+        "y": 61
+      }
+    },
+    {
+      "cls": "board vexle-board",
+      "display": "grid",
+      "grid": "1320px",
+      "rect": {
+        "height": 1166.5,
+        "width": 1320,
+        "x": 52.5,
+        "y": 125
+      }
+    },
+    {
+      "cls": "game-panel vexle-game",
+      "display": "grid",
+      "grid": "832px 330px",
+      "rect": {
+        "height": 1166.5,
+        "width": 1220,
+        "x": 52.5,
+        "y": 125
+      }
+    },
+    {
+      "cls": "draw-stage",
+      "display": "block",
+      "grid": "none",
+      "rect": {
+        "height": 500,
+        "width": 832,
+        "x": 73.5,
+        "y": 375.6015625
+      }
+    },
+    {
+      "cls": "tool-panel",
+      "display": "grid",
+      "grid": "300px",
+      "rect": {
+        "height": 300,
+        "width": 330,
+        "x": 921.5,
+        "y": 375.6015625
+      }
+    },
+    {
+      "cls": "result-panel hidden",
+      "display": "grid",
+      "grid": "864px 300px",
+      "rect": {
+        "height": 378.8984375,
+        "width": 1178,
+        "x": 73.5,
+        "y": 891.6015625
+      }
+    },
+    {
+      "cls": "seo-content faq-accordion",
+      "display": "block",
+      "grid": "none",
+      "rect": {
+        "height": 452.234375,
+        "width": 1080,
+        "x": 172.5,
+        "y": 1333.5
+      }
+    },
+    {
+      "cls": "site-footer",
+      "display": "flex",
+      "grid": "none",
+      "rect": {
+        "height": 188,
+        "width": 1320,
+        "x": 52.5,
+        "y": 1821.734375
+      }
+    }
+  ],
+  "viewport": {
+    "height": 1000,
+    "scrollHeight": 2009,
+    "width": 1440
+  }
+}

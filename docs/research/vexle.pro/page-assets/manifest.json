@@ -1,0 +1,128 @@
+{
+  "assets": [
+    {
+      "contentType": "text/css",
+      "id": "8a897578f37825ae",
+      "kind": "stylesheet",
+      "name": "styles.css",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/8a897578f37825ae.css",
+      "url": "https://www.vexle.pro/styles.css"
+    },
+    {
+      "contentType": "image/png",
+      "id": "053425281fc07d2b",
+      "kind": "image",
+      "name": "badge_dark.png",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/053425281fc07d2b.png",
+      "url": "https://saasdance.com/badge/badge_dark.png"
+    },
+    {
+      "contentType": "image/svg+xml",
+      "id": "3b225366ab486cc1",
+      "kind": "image",
+      "name": "findly-tools-badge-dark.svg",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/3b225366ab486cc1.svg",
+      "url": "https://findly.tools/badges/findly-tools-badge-dark.svg"
+    },
+    {
+      "contentType": "image/svg+xml",
+      "id": "ad412ed3d2810d7f",
+      "kind": "image",
+      "name": "badge_dark.svg",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/ad412ed3d2810d7f.svg",
+      "url": "https://deeplaunch.io/badge/badge_dark.svg"
+    },
+    {
+      "contentType": "image/svg+xml",
+      "id": "795eb60fa056b378",
+      "kind": "image",
+      "name": "badge",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/795eb60fa056b378",
+      "url": "https://www.puthusu.com/products/vexle/badge"
+    },
+    {
+      "contentType": "image/svg+xml",
+      "id": "f34b57efbc3f5f75",
+      "kind": "image",
+      "name": "badge-featured-dark.svg",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/f34b57efbc3f5f75.svg",
+      "url": "https://launchbuff.com/badge-featured-dark.svg"
+    },
+    {
+      "contentType": "image/svg+xml",
+      "id": "72442ef6322108ea",
+      "kind": "image",
+      "name": "neeed-badge-light.svg",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/72442ef6322108ea.svg",
+      "url": "https://neeed.directory/badges/neeed-badge-light.svg"
+    },
+    {
+      "contentType": "image/png",
+      "id": "094c6e54c32e9321",
+      "kind": "image",
+      "name": "badge-dark.png",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/094c6e54c32e9321.png",
+      "url": "https://goodaitools.com/assets/images/badge-dark.png"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "3667b2636ff81e0d",
+      "kind": "image",
+      "name": "0",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/3667b2636ff81e0d",
+      "url": "https://wx.qlogo.cn/mmopen/PiajxSqBRaEJfe4AafgVTYDk1T889hsLZv3wOiaSqlrhw5Zh5hFWbeMnbx4OsicicdWZc3eytBibeQelQ62QFWH38U5Fm5iaQdp8j6GVTC3e78xEN7jgcxAb521QPA17pZn868/0"
+    },
+    {
+      "contentType": "image/png",
+      "id": "d374b24e64860932",
+      "kind": "image",
+      "name": "deepseek.png",
+      "path": "/var/folders/bc/rdk6ccb544b01yccr_q1c23h0000gn/T/browser-use/assets/f30a3c56-6791-4990-9d89-68890f746ee2/d374b24e64860932.png",
+      "url": "https://mpa.oss-cn-hangzhou.aliyuncs.com/web/pt-web/model_logo/deepseek.png"
+    }
+  ],
+  "failures": [
+    {
+      "contentType": null,
+      "id": "997743cab3b15ed2",
+      "name": "badge.svg",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at hH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://dailypings.com/badge.svg"
+    },
+    {
+      "contentType": null,
+      "id": "4c9fefdeb2c9be89",
+      "name": "a",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at hH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.googletagmanager.com/a?id=G-KRXXND343R&v=3&t=t&pid=1298778872&gtm=45je67e0h1v9258193931za200zd9258193931&cv=1&rv=67e0&tc=16&x=1&tag_exp=115616985~115938465~115938468~118395335~118897920~118897930&es=1&e=gtm.init&eid=2&u=AAAAAAAAAAAAAACA&h=Ag&tr=1ogtautoevents.1ogt1pdatav2.1ccdgafirst.1setproductsettings.1ccdgaregscope.1ccdemdownload.1ccdemform.1ccdemoutboundclick.1ccdempageview.1ccdemscroll.1ccdemsitesearch.1ccdemvideo.1ccdconversionmarking.1ccdautoredact.1ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0"
+    },
+    {
+      "contentType": null,
+      "id": "fc5f0f531ba08673",
+      "name": "a",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at hH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.googletagmanager.com/a?id=G-KRXXND343R&v=3&t=t&pid=1298778872&gtm=45je67e0h1v9258193931za200zd9258193931&cv=1&rv=67e0&tc=16&x=1&tag_exp=115616985~115938465~115938468~118395335~118897920~118897930&es=1&e=gtm.js&eid=3&u=AAAAAAAAAAAAAACA&h=Ag&tr=1gct&ti=2gct&z=0"
+    },
+    {
+      "contentType": null,
+      "id": "308b3b74b10ec3af",
+      "name": "a",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at hH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.googletagmanager.com/a?id=G-KRXXND343R&v=3&t=t&pid=1298778872&gtm=45je67e0h1v9258193931za200zd9258193931&cv=1&rv=67e0&tc=16&x=1&tag_exp=115616985~115938465~115938468~118395335~118897920~118897930&es=1&e=gtag.config&eid=11&u=AAAAAAAAAAAAACCA&h=Ag&epr=1G.2G&z=0"
+    },
+    {
+      "contentType": null,
+      "id": "d79f11b82c2c46d6",
+      "name": "a",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at hH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.googletagmanager.com/a?id=G-KRXXND343R&v=3&t=t&pid=1298778872&gtm=45je67e0h1v9258193931za200zd9258193931&cv=1&rv=67e0&tc=16&x=1&tag_exp=115616985~115938465~115938468~118395335~118897920~118897930&e=gtm.init&eid=2&u=AAAAAAAAAAAAACCA&h=Ag&tr=5ogtautoevents.5ogt1pdatav2.5ccdgafirst.5setproductsettings.5ccdgaregscope.5ccdemdownload.5ccdemform.5ccdemoutboundclick.5ccdempageview.5ccdemscroll.5ccdemsitesearch.5ccdemvideo.5ccdconversionmarking.5ccdautoredact.5ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0"
+    },
+    {
+      "contentType": null,
+      "id": "79ebe5298f7e4d27",
+      "name": "a",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at hH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.googletagmanager.com/a?id=G-KRXXND343R&v=3&t=t&pid=1298778872&gtm=45je67e0h1v9258193931za200zd9258193931&cv=1&rv=67e0&tc=16&x=1&tag_exp=115616985~115938465~115938468~118395335~118897920~118897930&e=gtm.js&eid=3&u=AAAAAAAAAAAAACCA&h=Ag&tr=5gct&ti=2gct&z=0"
+    }
+  ]
+}

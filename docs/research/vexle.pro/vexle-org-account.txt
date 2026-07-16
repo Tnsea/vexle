@@ -1,0 +1,36 @@
+- banner:
+  - link "Vexle home":
+    - heading "VEXLE" [level=1]
+    - generic: account
+  - button "Back to game"
+- generic: Free account
+- heading "Make your flags count" [level=2]
+- paragraph: One free account keeps everything you play, on every device.
+- generic: 
+- generic: Keep your streaks
+- paragraph: Your progress and stats are never lost, even on a new phone
+- generic: 
+- generic: Daily ranking
+- paragraph: See how your drawing stacks up against every player
+- generic: 
+- generic: Your gallery
+- paragraph: Every daily drawing saved to your own collection
+- generic: 
+- generic: Duel friends
+- paragraph: Send challenge links and settle who knows their flags
+- link "Continue with Google":
+  - /url: https://api.vexle.org/auth/google?return=https%3A%2F%2Fvexle.org
+  - text: Continue with Google
+- link "Continue with Apple":
+  - /url: https://api.vexle.org/auth/apple?return=https%3A%2F%2Fvexle.org
+  - text: Continue with Apple
+- paragraph:
+  - text: By signing in you agree to our
+  - link "Terms":
+    - /url: "#/terms"
+  - text: and
+  - link "Privacy Policy":
+    - /url: "#/privacy"
+  - text: .
+- list
+- button "导出外链"

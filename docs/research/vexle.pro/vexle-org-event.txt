@@ -1,0 +1,61 @@
+- banner:
+  - link "Vexle home":
+    - heading "VEXLE" [level=1]
+    - generic: 2026 world cup
+  - button "All packs"
+- text: Draw the flag of
+- generic: Germany
+- generic: 2026 World Cup · 1 of 48 · 7d left
+- button "Red"
+- button "White"
+- button "Blue"
+- button "Sky blue"
+- button "Yellow"
+- button "Green"
+- button "Black"
+- button "Orange"
+- generic "Custom shade":
+  - textbox "Custom shade": "#d7141a"
+- button "Brush":
+  - generic: 
+- button "Fill":
+  - generic: 
+- button "Eraser":
+  - generic: 
+- button "Rectangle":
+- button "Circle":
+- button "Triangle":
+- button "Line":
+- button "Star":
+- button "Undo":
+  - generic: 
+- button "Redo":
+  - generic: 
+- button "Clear":
+  - generic: 
+- generic: Size
+- slider "Size": "16"
+- generic: "16"
+- button "Reveal & compare"
+- generic: Sticker book
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: "?"
+- generic: Sign in to start collecting
+- generic: Every flag you draw at 85% or better gets stamped into this book, saved to your account on any device. Stamped flags become stickers you can wear on your profile, and a full book earns a trophy.
+- button "Sign in"
+- list
+- button "导出外链"

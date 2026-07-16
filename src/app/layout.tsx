@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vexle.pro"),
+  title: "Vexle - Daily Flag Drawing Game",
+  description:
+    "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
+  alternates: { canonical: "/" },
+  icons: {
+    icon: "/seo/icon.png",
+    apple: "/seo/icon.png",
+  },
+  manifest: "/seo/site.webmanifest",
+  openGraph: {
+    title: "Vexle - Daily Flag Drawing Game",
+    description:
+      "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch.",
+    type: "website",
+    url: "/",
+    siteName: "Vexle",
+    locale: "en_US",
+    images: [{ url: "/seo/og-image.svg", alt: "Vexle daily flag drawing game preview" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vexle - Daily Flag Drawing Game",
+    description: "Vexle is a daily flag drawing game you can play in your browser.",
+    images: ["/seo/og-image.svg"],
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}

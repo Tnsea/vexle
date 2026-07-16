@@ -1,0 +1,43 @@
+{
+  "canonical": "https://www.vexle.pro/",
+  "description": "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "Vexle - Daily Flag Drawing Game"
+    },
+    {
+      "tag": "H2",
+      "text": "Vexle FAQ"
+    },
+    {
+      "tag": "H2",
+      "text": "What is Vexle?"
+    },
+    {
+      "tag": "H2",
+      "text": "How to play Vexle?"
+    },
+    {
+      "tag": "H2",
+      "text": "What drawing tools are included?"
+    },
+    {
+      "tag": "H2",
+      "text": "Why play a flag drawing game?"
+    },
+    {
+      "tag": "H2",
+      "text": "Is there a new Vexle puzzle every day?"
+    },
+    {
+      "tag": "H2",
+      "text": "Does Vexle work on mobile?"
+    }
+  ],
+  "robots": "index, follow",
+  "title": "Vexle - Daily Flag Drawing Game",
+  "vexleCount": 23,
+  "vexleDensityPercent": 3.07,
+  "wordCount": 748
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "url": "https://www.vexle.pro/terms/",
+    "relativePath": "docs/research/vexle.pro/original-terms.html",
+    "ok": true,
+    "bytes": 7946,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/",
+    "relativePath": "docs/research/vexle.pro/original-home.html",
+    "ok": true,
+    "bytes": 21646,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/privacy/",
+    "relativePath": "docs/research/vexle.pro/original-privacy.html",
+    "ok": true,
+    "bytes": 8377,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/about/",
+    "relativePath": "docs/research/vexle.pro/original-about.html",
+    "ok": true,
+    "bytes": 7271,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/styles.css",
+    "relativePath": "docs/research/vexle.pro/original-styles.css",
+    "ok": true,
+    "bytes": 21421,
+    "contentType": "text/css; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/app.js",
+    "relativePath": "docs/research/vexle.pro/original-app.js",
+    "ok": true,
+    "bytes": 17238,
+    "contentType": "application/javascript; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/data/game-data.json",
+    "relativePath": "public/data/game-data.json",
+    "ok": true,
+    "bytes": 64,
+    "contentType": "application/json; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/icon.png",
+    "relativePath": "public/seo/icon.png",
+    "ok": true,
+    "bytes": 619802,
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://www.vexle.pro/robots.txt",
+    "relativePath": "docs/research/vexle.pro/robots.txt",
+    "ok": true,
+    "bytes": 67,
+    "contentType": "text/plain; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/site.webmanifest",
+    "relativePath": "public/seo/site.webmanifest",
+    "ok": true,
+    "bytes": 298,
+    "contentType": "application/manifest+json; charset=utf-8"
+  },
+  {
+    "url": "https://www.vexle.pro/sitemap.xml",
+    "relativePath": "docs/research/vexle.pro/sitemap.xml",
+    "ok": true,
+    "bytes": 486,
+    "contentType": "application/xml"
+  },
+  {
+    "url": "https://www.vexle.pro/og-image.svg",
+    "relativePath": "public/seo/og-image.svg",
+    "ok": true,
+    "bytes": 2240,
+    "contentType": "image/svg+xml"
+  },
+  {
+    "url": "https://goodaitools.com/assets/images/badge-dark.png",
+    "relativePath": "public/assets/badges/good-ai-tools.png",
+    "ok": true,
+    "bytes": 4519,
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://deeplaunch.io/badge/badge_dark.svg",
+    "relativePath": "public/assets/badges/deeplaunch.svg",
+    "ok": true,
+    "bytes": 47038,
+    "contentType": "image/svg+xml"
+  },
+  {
+    "url": "https://saasdance.com/badge/badge_dark.png",
+    "relativePath": "public/assets/badges/saasdance.png",
+    "ok": true,
+    "bytes": 14693,
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://findly.tools/badges/findly-tools-badge-dark.svg",
+    "relativePath": "public/assets/badges/findly.svg",
+    "ok": true,
+    "bytes": 368202,
+    "contentType": "image/svg+xml"
+  },
+  {
+    "url": "https://neeed.directory/badges/neeed-badge-light.svg",
+    "relativePath": "public/assets/badges/neeed.svg",
+    "ok": true,
+    "bytes": 10820,
+    "contentType": "image/svg+xml"
+  },
+  {
+    "url": "https://launchbuff.com/badge-featured-dark.svg",
+    "relativePath": "public/assets/badges/launchbuff.svg",
+    "ok": true,
+    "bytes": 1276,
+    "contentType": "image/svg+xml"
+  },
+  {
+    "url": "https://dailypings.com/badge.svg",
+    "relativePath": "public/assets/badges/dailypings.svg",
+    "ok": true,
+    "bytes": 9169,
+    "contentType": "image/svg+xml"
+  },
+  {
+    "url": "https://www.puthusu.com/products/vexle/badge",
+    "relativePath": "public/assets/badges/puthusu.svg",
+    "ok": true,
+    "bytes": 11108,
+    "contentType": "image/svg+xml"
+  }
+]
