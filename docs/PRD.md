@@ -3,7 +3,7 @@
 - 文档版本：1.1 Implementation Baseline
 - 日期：2026-07-16
 - 产品类型：浏览器在线游戏
-- 视觉基线：`https://www.vexle.pro/`
+- 产品域名：`https://vexle.net/`
 - 功能参考：`https://vexle.org/`
 - 已确认前提：不做游戏下载平台；当前没有既定成功指标、预算、截止日期或强制技术栈。
 - 约束处理：下文指标为建议验收线；预算、上线日期与未来规模化基础设施仍为 TBD。当前后端实现以匿名会话、Next.js Route Handlers 和 SQLite 为基线。

@@ -4,6 +4,7 @@ import { HowToPlay } from "@/components/HowToPlay";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HOW_TO_STEPS } from "@/lib/how-to";
+import { SITE_URL } from "@/lib/site";
 
 export default function Page() {
   const structuredData = {
@@ -11,17 +12,17 @@ export default function Page() {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://www.vexle.pro/#website",
-        url: "https://www.vexle.pro/",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
         name: "Vexle",
         description: "Vexle is a daily flag drawing game played in the browser.",
         inLanguage: "en-US",
       },
       {
         "@type": "WebApplication",
-        "@id": "https://www.vexle.pro/#game",
+        "@id": `${SITE_URL}/#game`,
         name: "Vexle - Daily Flag Drawing Game",
-        url: "https://www.vexle.pro/",
+        url: `${SITE_URL}/`,
         applicationCategory: "GameApplication",
         operatingSystem: "Any",
         browserRequirements: "Requires a modern browser with Canvas support.",
@@ -30,7 +31,7 @@ export default function Page() {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://www.vexle.pro/#faq",
+        "@id": `${SITE_URL}/#faq`,
         mainEntity: faqs.map(({ question, answers }) => ({
           "@type": "Question",
           name: question,
@@ -39,7 +40,7 @@ export default function Page() {
       },
       {
         "@type": "HowTo",
-        "@id": "https://www.vexle.pro/#how-to-play",
+        "@id": `${SITE_URL}/#how-to-play`,
         name: "How to play Vexle",
         description:
           "Learn how to play Vexle: read the country, draw its flag from memory, then reveal and compare your server score.",

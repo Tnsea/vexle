@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+import { SITE_URL } from "@/lib/site";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.vexle.pro"),
+  metadataBase: new URL(SITE_URL),
   title: "Vexle - Daily Flag Drawing Game",
   description:
     "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
