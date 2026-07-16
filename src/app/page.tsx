@@ -1,7 +1,9 @@
 import { FaqSection, faqs } from "@/components/FaqSection";
 import { FlagGame } from "@/components/FlagGame";
+import { HowToPlay } from "@/components/HowToPlay";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { HOW_TO_STEPS } from "@/lib/how-to";
 
 export default function Page() {
   const structuredData = {
@@ -35,6 +37,20 @@ export default function Page() {
           acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
         })),
       },
+      {
+        "@type": "HowTo",
+        "@id": "https://www.vexle.pro/#how-to-play",
+        name: "How to play Vexle",
+        description:
+          "Learn how to play Vexle: read the country, draw its flag from memory, then reveal and compare your server score.",
+        totalTime: "PT2M",
+        step: HOW_TO_STEPS.map((step, index) => ({
+          "@type": "HowToStep",
+          position: index + 1,
+          name: step.title,
+          text: `${step.summary} ${step.detail}`,
+        })),
+      },
     ],
   };
 
@@ -58,6 +74,7 @@ export default function Page() {
             <strong> A new prompt arrives every UTC day.</strong>
           </p>
         </header>
+        <HowToPlay />
         <FlagGame />
         <FaqSection />
       </main>

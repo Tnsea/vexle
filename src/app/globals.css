@@ -274,6 +274,352 @@ a {
   font-weight: 700;
 }
 
+/* How to play */
+
+.how-to-module {
+  margin-top: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.how-to-module-head {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(320px, 1.25fr) auto;
+  gap: 28px;
+  align-items: center;
+  padding: 20px 22px;
+  border-bottom: 1px solid #4a4c43;
+}
+
+.how-to-module-label {
+  margin: 0 0 3px;
+  color: #babdb1;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.how-to-module h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.how-to-module-summary {
+  max-width: 62ch;
+  margin: 0;
+  color: #d1d3c9;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.how-to-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #777a6d;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.how-to-open span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+}
+
+.how-to-open:hover {
+  border-color: var(--surface);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.how-to-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-to-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  min-height: 106px;
+  padding: 18px 22px;
+}
+
+.how-to-steps li + li {
+  border-left: 1px solid #4a4c43;
+}
+
+.how-to-step-number {
+  padding-top: 1px;
+  color: var(--yellow);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.how-to-steps strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.how-to-steps p {
+  max-width: 34ch;
+  margin: 5px 0 0;
+  color: #bfc1b7;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.how-to-dialog {
+  width: min(860px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.32);
+}
+
+.how-to-dialog:not([open]) {
+  display: none;
+}
+
+.how-to-dialog[open] {
+  animation: how-to-enter 220ms var(--ease) both;
+}
+
+.how-to-dialog::backdrop {
+  background: rgba(14, 15, 12, 0.76);
+}
+
+.how-to-dialog-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.how-to-dialog-intro {
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  padding: 44px 36px 34px;
+  border-right: 1px solid var(--line-strong);
+  background: var(--prompt);
+}
+
+.how-to-dialog-tag {
+  margin: 0 0 32px;
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.how-to-dialog-intro h2 {
+  max-width: 9ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3.8rem;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.how-to-dialog-intro > p:last-of-type {
+  max-width: 36ch;
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.how-to-score-note {
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.how-to-score-note strong {
+  font-size: 0.78rem;
+}
+
+.how-to-score-note span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.how-to-dialog-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 520px;
+  padding: 68px 34px 30px;
+}
+
+.how-to-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.45rem;
+  line-height: 1;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.how-to-close:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.how-to-dialog-guide > ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-to-dialog-guide li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.how-to-dialog-guide li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.how-to-dialog-guide li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+}
+
+.how-to-dialog-guide strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.how-to-dialog-guide li p {
+  max-width: 43ch;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.how-to-dialog-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.how-to-dialog-actions > p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.how-to-primary,
+.how-to-skip {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 0;
+  font-weight: 750;
+}
+
+.how-to-primary {
+  border: 1px solid var(--line-strong);
+  background: var(--accent-dark);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: #ffffff;
+  transition: background-color 150ms var(--ease), box-shadow 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.how-to-primary:hover {
+  background: var(--ink);
+}
+
+.how-to-primary:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+.how-to-skip {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.how-to-skip:hover {
+  color: var(--ink);
+}
+
+@keyframes how-to-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Game workspace */
 
 .board {
@@ -1089,6 +1435,15 @@ a {
     gap: 36px;
   }
 
+  .how-to-module-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .how-to-module-summary {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
   .game-workspace {
     grid-template-columns: 1fr;
   }
@@ -1135,6 +1490,47 @@ a {
   .topbar-note {
     max-width: 50ch;
     margin: 0;
+  }
+
+  .how-to-module-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .how-to-module-summary {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .how-to-open {
+    justify-self: start;
+  }
+
+  .how-to-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .how-to-steps li {
+    min-height: 0;
+  }
+
+  .how-to-steps li + li {
+    border-top: 1px solid #4a4c43;
+    border-left: 0;
+  }
+
+  .how-to-dialog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .how-to-dialog-intro {
+    min-height: 390px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .how-to-dialog-guide {
+    min-height: 470px;
   }
 
   .prompt-card {
@@ -1244,6 +1640,64 @@ a {
 
   .topbar h1 {
     font-size: clamp(2.5rem, 14vw, 4.2rem);
+  }
+
+  .how-to-module {
+    margin-top: 16px;
+  }
+
+  .how-to-module-head,
+  .how-to-steps li {
+    padding-inline: 16px;
+  }
+
+  .how-to-module h2 {
+    font-size: 1.55rem;
+  }
+
+  .how-to-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.32);
+  }
+
+  .how-to-dialog-intro {
+    min-height: 0;
+    padding: 26px 22px 22px;
+  }
+
+  .how-to-dialog-tag {
+    max-width: 34ch;
+    margin-bottom: 18px;
+    padding-right: 44px;
+  }
+
+  .how-to-dialog-intro h2 {
+    font-size: 2.55rem;
+  }
+
+  .how-to-dialog-intro > p:last-of-type {
+    margin-top: 16px;
+    line-height: 1.52;
+  }
+
+  .how-to-score-note {
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+
+  .how-to-dialog-guide {
+    min-height: 0;
+    padding: 18px 22px 22px;
+  }
+
+  .how-to-dialog-guide li {
+    padding-block: 14px;
+  }
+
+  .how-to-dialog-actions {
+    margin-top: 16px;
+    padding-top: 0;
   }
 
   .game-panel {

@@ -44,9 +44,9 @@ Vexle 首版提供每日一题、完整画布工具、揭晓对比、服务端 0
 
 | 层级 | 页面/模块 | 首版 | 后续 |
 |---|---|---:|---:|
-| 核心游戏 | `/` 每日 Draw、Practice、工具、评分、统计、FAQ | 是 | 持续优化 |
+| 核心游戏 | `/` 每日 Draw、Practice、首次玩法引导、常驻三步说明、工具、评分、统计、FAQ | 是 | 持续优化 |
 | 信任页 | `/about/`、`/privacy/`、`/terms/` | 是 | 持续更新 |
-| 学习内容 | `/how-to-play/`、`/flags/[country]/`、策略/地理文章 | 否 | v1.1 |
+| 学习内容 | 首版首页含 How to Play 模块；独立 `/how-to-play/`、`/flags/[country]/`、策略/地理文章 | 部分 | v1.1 |
 | 拼旗玩法 | `/build/`：选模板、给区域上色、6 次反馈 | 否 | v1.1/v2 |
 | 题包与活动 | `/packs/`、`/events/[slug]/`、贴纸册 | 否 | v2 |
 | 账户与进度 | `/account/`、`/map/`、`/gallery/`、`/leaderboard/` | 否 | v2 |
@@ -58,7 +58,10 @@ Vexle 首版提供每日一题、完整画布工具、揭晓对比、服务端 0
 
 ```mermaid
 flowchart TD
-  A["进入 Vexle 首页"] --> B["看到今日国家提示"]
+  A["进入 Vexle 首页"] --> A1{"首次访问？"}
+  A1 -->|是| A2["查看可跳过的三步玩法引导"]
+  A1 -->|否| B["看到常驻玩法说明与今日国家提示"]
+  A2 --> B
   B --> C["选择颜色与绘图工具"]
   C --> D["在 Canvas 绘制国旗"]
   D --> E["Reveal & compare"]
@@ -71,6 +74,14 @@ flowchart TD
 ```
 
 ### 功能框架与需求
+
+#### 0. How to Play Onboarding（MVP）
+
+- 首次访问自动展示简短玩法对话框，说明产品用途及 Read the country、Draw from memory、Reveal & compare 三步核心循环。
+- 引导不得阻塞有经验用户：支持关闭按钮、Esc、点击遮罩和 Skip；关闭后通过本地存储记录，不在后续访问中重复自动弹出。
+- 首页首屏与游戏区之间常驻三步玩法模块；提供 `How to play` 按钮，任何时候都可重新打开引导。
+- 对话框说明评分关注颜色位置和大色块、Daily 只计一次、Practice 不限次数；高级工具和快捷键留在上下文或 FAQ 中渐进披露。
+- 使用原生 `dialog` 语义、焦点管理、键盘关闭、移动端滚动和 `prefers-reduced-motion` 降级。
 
 #### A. Daily Draw（MVP）
 
@@ -271,6 +282,7 @@ flowchart LR
 | 前端组件 | 职责 |
 |---|---|
 | `SiteHeader` | 品牌、Play、About、Privacy、Terms、移动横向导航 |
+| `HowToPlay` | 首次访问对话框、常驻三步玩法说明、本地已读状态、可重复打开与无障碍交互 |
 | `FlagGame` | 每日/练习 API 状态、提交与恢复、错误处理、键盘与画布调度 |
 | `DrawingCanvas` | 响应式 Canvas 与 Pointer Events |
 | `DrawingTools` | 颜色、工具、Undo/Clear、尺寸 |
@@ -409,7 +421,7 @@ flowchart LR
 
 | 页面 | JSON-LD | 关键技术项 |
 |---|---|---|
-| 首页 | WebSite、WebApplication、FAQPage | canonical、OG、Twitter、唯一 H1 |
+| 首页 | WebSite、WebApplication、FAQPage、HowTo | canonical、OG、Twitter、唯一 H1、玩法步骤可见且与 JSON-LD 一致 |
 | About | AboutPage/Organization（有真实主体后） | 编辑团队、更新时间、联系 |
 | Privacy/Terms | WebPage | no 虚构主体，版本日期 |
 | How to Play | HowTo（满足内容规则时） | 步骤可见、图文一致 |
