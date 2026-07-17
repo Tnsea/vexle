@@ -9,9 +9,9 @@ const GOOGLE_ANALYTICS_ID = "G-WRX89X8LF1";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Vexle - Daily Flag Drawing Game",
+  title: "Vexle – Daily Flag Drawing Game, No Sign Up",
   description:
-    "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
+    "Vexle is a daily flag drawing game with no sign up required: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
   alternates: { canonical: "/" },
   icons: {
     icon: [
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   manifest: "/seo/site.webmanifest",
   openGraph: {
-    title: "Vexle - Daily Flag Drawing Game",
+    title: "Vexle – Daily Flag Drawing Game, No Sign Up",
     description:
-      "Vexle is a daily flag drawing game: draw a flag from memory, reveal the official answer, and compare your sketch.",
+      "Vexle is a daily flag drawing game with no sign up required: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
     type: "website",
     url: "/",
     siteName: "Vexle",
@@ -34,8 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vexle - Daily Flag Drawing Game",
-    description: "Vexle is a daily flag drawing game you can play in your browser.",
+    title: "Vexle – Daily Flag Drawing Game, No Sign Up",
+    description:
+      "Vexle is a daily flag drawing game with no sign up required: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.",
     images: ["/seo/og-image.svg"],
   },
   robots: { index: true, follow: true },
