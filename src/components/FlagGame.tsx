@@ -7,6 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
+import { BuildMode } from "@/components/BuildMode";
 import { DrawingCanvas } from "@/components/DrawingCanvas";
 import { DrawingTools, palette } from "@/components/DrawingTools";
 import { ResultPanel } from "@/components/ResultPanel";
@@ -31,6 +32,7 @@ import type {
 } from "@/types/game";
 
 type GameMode = "daily" | "practice";
+type Experience = "draw" | "build";
 type StatusTone = "" | "good" | "warn" | "bad";
 type LoadingKind = "daily" | "practice" | null;
 
@@ -72,6 +74,7 @@ export function FlagGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const yourResultRef = useRef<HTMLCanvasElement>(null);
   const answerResultRef = useRef<HTMLCanvasElement>(null);
+  const resultSectionRef = useRef<HTMLElement>(null);
   const historyRef = useRef<ImageData[]>([]);
   const drawingRef = useRef(false);
   const startRef = useRef<Point | null>(null);
@@ -83,6 +86,7 @@ export function FlagGame() {
   const initializedRef = useRef(false);
 
   const [flag, setFlag] = useState(initialFlag);
+  const [experience, setExperience] = useState<Experience>("draw");
   const [mode, setMode] = useState<GameMode>("daily");
   const [activeColor, setActiveColor] = useState<string>(palette[0][1]);
   const [activeTool, setActiveTool] = useState<DrawingTool>("brush");
@@ -94,7 +98,7 @@ export function FlagGame() {
   const [isEmpty, setIsEmpty] = useState(true);
   const [revealed, setRevealed] = useState(false);
   const [revealDisabled, setRevealDisabled] = useState(true);
-  const [isDailyComplete, setIsDailyComplete] = useState(false);
+  const [hasDailyResult, setHasDailyResult] = useState(false);
   const [loadingKind, setLoadingKind] = useState<LoadingKind>("daily");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [stats, setStats] = useState<GameStats>({ today: null, best: 0, streak: 0 });
@@ -327,12 +331,12 @@ export function FlagGame() {
       setRevealed(true);
       setIsEmpty(false);
       setRevealDisabled(true);
-      setIsDailyComplete(true);
+      if (response.puzzle.mode === "daily") setHasDailyResult(true);
       loadStoredDrawing(response.result);
       return;
     }
 
-    setIsDailyComplete(false);
+    if (response.puzzle.mode === "daily") setHasDailyResult(false);
     setRevealed(false);
     setIsEmpty(true);
     setScore(0);
@@ -371,7 +375,7 @@ export function FlagGame() {
       setStatus(`Server score: you matched ${nextScore}% of ${flagRef.current.country}.`);
       setTone(nextScore >= 70 ? "good" : nextScore >= 40 ? "warn" : "bad");
       updateStats(response.stats);
-      if (modeRef.current === "daily") setIsDailyComplete(true);
+      if (modeRef.current === "daily") setHasDailyResult(true);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "The result could not be saved.");
       setTone("bad");
@@ -400,6 +404,23 @@ export function FlagGame() {
     }
   }
 
+  async function returnToDaily() {
+    if (isLoading || isSubmitting) return;
+    setLoadingKind("daily");
+    setRevealDisabled(true);
+    setStatus("Loading today's flag…");
+    setTone("");
+    try {
+      const response = await apiRequest<PuzzleResponse>("/api/v1/puzzles/daily");
+      applyPuzzle(response);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Today's flag could not be loaded.");
+      setTone("bad");
+    } finally {
+      setLoadingKind(null);
+    }
+  }
+
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
@@ -417,6 +438,15 @@ export function FlagGame() {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    if (experience !== "draw" || !revealed || isSubmitting) return;
+    const frame = window.requestAnimationFrame(() => {
+      resultSectionRef.current?.focus({ preventScroll: true });
+      resultSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [experience, revealed, isSubmitting, flag.code]);
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
@@ -441,125 +471,143 @@ export function FlagGame() {
   }, [revealDisabled]);
 
   return (
-    <section className="board vexle-board" aria-label="Vexle draw game">
+    <section className="board vexle-board" aria-label="Vexle flag game">
       <section
         className="game-panel vexle-game"
-        aria-label="Daily flag drawing game"
+        aria-label="Daily flag memory game"
         aria-busy={isLoading || isSubmitting}
       >
         <div className="game-head">
           <div>
             <p className="eyebrow">
-              {mode === "daily" ? "Daily draw / Round 01" : "Practice / Unlimited"}
+              {experience === "build"
+                ? "Structured memory / Local prototype"
+                : mode === "daily"
+                  ? "Daily draw / Round 01"
+                  : "Practice / Unlimited"}
             </p>
-            <p className="game-title">The drawing desk</p>
+            <p className="game-title">
+              {experience === "draw" ? "The drawing desk" : "The build desk"}
+            </p>
           </div>
           <p className="game-rule">
-            {isDailyComplete
-              ? "Daily saved. Practice open."
+            {experience === "build"
+              ? "Pick. Paint. Review."
+              : revealed && mode === "daily"
+                ? "Daily saved. Practice open."
+                : revealed
+                  ? "Review. Repeat."
               : mode === "practice"
                 ? "Draw. Reveal. Repeat."
                 : "Draw first. Reveal once."}
           </p>
         </div>
 
-        <div className="prompt-card">
-          <p className="prompt-kicker">Draw the flag of</p>
-          <p className="prompt-country" id="countryName">
-            {flag.country}
-          </p>
-          <p className="status-line" id="statusLine" aria-live="polite" data-tone={tone}>
-            {status}
-          </p>
+        <div className="experience-tabs" role="tablist" aria-label="Game mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={experience === "draw"}
+            className={experience === "draw" ? "is-active" : ""}
+            onClick={() => setExperience("draw")}
+            disabled={isSubmitting}
+          >
+            <span>Draw</span>
+            <small>Freehand canvas</small>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={experience === "build"}
+            className={experience === "build" ? "is-active" : ""}
+            onClick={() => setExperience("build")}
+            disabled={isLoading || isSubmitting}
+          >
+            <span>Build</span>
+            <small>Structure + regions</small>
+          </button>
         </div>
 
-        {isDailyComplete && (
-          <section className="daily-complete" aria-labelledby="daily-complete-title">
-            <div className="daily-complete-copy">
-              <span className="daily-complete-mark" aria-hidden="true">
-                ✓
-              </span>
-              <div>
-                <p className="daily-complete-label">Daily draw complete</p>
-                <h2 id="daily-complete-title">Today&apos;s result is saved.</h2>
-                <p>
-                  You scored <strong>{score}%</strong> on {flag.country}. Daily scores lock after
-                  the first reveal so everyone gets one fair attempt.
-                </p>
-              </div>
+        <div className={experience === "draw" ? "draw-experience" : "draw-experience hidden"}>
+          {!revealed && (
+            <div className="prompt-card">
+              <p className="prompt-kicker">Draw the flag of</p>
+              <p className="prompt-country" id="countryName">
+                {flag.country}
+              </p>
+              <p className="status-line" id="statusLine" aria-live="polite" data-tone={tone}>
+                {status}
+              </p>
             </div>
+          )}
 
-            <div className="daily-complete-next">
-              <p>Your drawing and the official flag are below.</p>
-              <button
-                className="submit daily-practice-button"
-                type="button"
-                onClick={startPractice}
-                disabled={isLoading || isSubmitting}
-              >
-                {loadingKind === "practice" ? "Loading practice…" : "Start practice"}
-              </button>
-              <span>Practice is unlimited and never changes today&apos;s score.</span>
-            </div>
-          </section>
-        )}
-
-        <div className={`game-workspace${isDailyComplete ? " hidden" : ""}`}>
-          <DrawingCanvas
-            ref={canvasRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={endDrawing}
-            onPointerCancel={endDrawing}
-          />
-
-          <aside className="control-dock" aria-label="Canvas controls">
-            <DrawingTools
-              activeColor={activeColor}
-              activeTool={activeTool}
-              size={size}
-              onColorSelect={setActiveColor}
-              onCustomColor={setActiveColor}
-              onToolSelect={setActiveTool}
-              onUndo={undo}
-              onClear={() => clearCanvas(true)}
-              onSizeChange={setSize}
-              disabled={isLoading || isSubmitting || revealDisabled}
+          <div className={`game-workspace${revealed ? " hidden" : ""}`}>
+            <DrawingCanvas
+              ref={canvasRef}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={endDrawing}
+              onPointerCancel={endDrawing}
             />
 
-            <div className="action-row">
-              <button
-                className="submit"
-                id="revealButton"
-                type="button"
-                onClick={reveal}
-                disabled={revealDisabled || isLoading || isSubmitting}
-              >
-                {isSubmitting ? "Saving & scoring…" : "Reveal & compare"}
-              </button>
-              <button
-                className="ghost-button"
-                id="practiceButton"
-                type="button"
-                onClick={startPractice}
-                disabled={isLoading || isSubmitting}
-              >
-                {loadingKind === "practice" ? "Loading next flag…" : "Practice another"}
-              </button>
-            </div>
-          </aside>
+            <aside className="control-dock" aria-label="Canvas controls">
+              <DrawingTools
+                activeColor={activeColor}
+                activeTool={activeTool}
+                size={size}
+                onColorSelect={setActiveColor}
+                onCustomColor={setActiveColor}
+                onToolSelect={setActiveTool}
+                onUndo={undo}
+                onClear={() => clearCanvas(true)}
+                onSizeChange={setSize}
+                disabled={isLoading || isSubmitting || revealDisabled}
+              />
+
+              <div className="action-row">
+                <button
+                  className="submit"
+                  id="revealButton"
+                  type="button"
+                  onClick={reveal}
+                  disabled={revealDisabled || isLoading || isSubmitting}
+                >
+                  {isSubmitting ? "Saving & scoring…" : "Reveal & compare"}
+                </button>
+                <button
+                  className="ghost-button"
+                  id="practiceButton"
+                  type="button"
+                  onClick={startPractice}
+                  disabled={isLoading || isSubmitting}
+                >
+                  {loadingKind === "practice" ? "Loading next flag…" : "Practice another"}
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <ResultPanel
+            country={flag.country}
+            score={score}
+            message={message}
+            mode={mode}
+            stats={stats}
+            isEmpty={isEmpty}
+            hidden={!revealed}
+            hasDailyResult={hasDailyResult}
+            isLoading={isLoading || isSubmitting}
+            yourCanvasRef={yourResultRef}
+            answerCanvasRef={answerResultRef}
+            sectionRef={resultSectionRef}
+            onPractice={startPractice}
+            onDaily={returnToDaily}
+          />
         </div>
 
-        <ResultPanel
-          country={flag.country}
-          score={score}
-          message={message}
-          stats={stats}
-          isEmpty={isEmpty}
-          hidden={!revealed}
-          yourCanvasRef={yourResultRef}
-          answerCanvasRef={answerResultRef}
-        />
+        {experience === "build" && (
+          <BuildMode flag={flag} onSwitchToDraw={() => setExperience("draw")} />
+        )}
       </section>
     </section>
   );
