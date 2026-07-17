@@ -23,6 +23,13 @@ const featuredDirectories = [
     height: 80,
   },
   {
+    name: "MarketingDB",
+    href: "https://marketingdb.live",
+    image: "https://marketingdb.live/badge.svg",
+    width: 190,
+    height: 44,
+  },
+  {
     name: "Findly.tools",
     href: "https://findly.tools",
     image: "/assets/badges/findly.svg",
