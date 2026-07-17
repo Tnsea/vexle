@@ -30,6 +30,13 @@ const featuredDirectories = [
     height: 44,
   },
   {
+    name: "SaaSTool",
+    href: "https://saastool.site/item/vexle-vexlenet",
+    image: "https://saastool.site/badges/saastool-light.svg",
+    width: 180,
+    height: 54,
+  },
+  {
     name: "Findly.tools",
     href: "https://findly.tools",
     image: "/assets/badges/findly.svg",
