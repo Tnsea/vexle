@@ -481,7 +481,7 @@ export function FlagGame() {
           <div>
             <p className="eyebrow">
               {experience === "build"
-                ? "Structured memory / Local prototype"
+                ? "Structured memory / Build mode"
                 : mode === "daily"
                   ? "Daily draw / Round 01"
                   : "Practice / Unlimited"}
