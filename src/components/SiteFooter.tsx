@@ -55,6 +55,8 @@ export function SiteFooter() {
         </div>
         <nav className="footer-nav" aria-label="footer">
           <Link href="/">Play</Link>
+          <Link href="/flags/">Flag Drawing</Link>
+          <Link href="/flag-drawing-website/">Drawing Website</Link>
           <Link href="/about/">About</Link>
           <Link href="/privacy/">Privacy</Link>
           <Link href="/terms/">Terms</Link>

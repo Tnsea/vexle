@@ -79,9 +79,14 @@ export async function getDailyPuzzle(sessionId: string, now = new Date()): Promi
   };
 }
 
-export async function getPracticePuzzle(sessionId: string, exclude?: string): Promise<PuzzleResponse> {
+export async function getPracticePuzzle(
+  sessionId: string,
+  exclude?: string,
+  requestedCode?: string,
+): Promise<PuzzleResponse> {
+  const requestedFlag = requestedCode ? findFlag(requestedCode) : undefined;
   const candidates = flagCatalog.filter((flag) => flag.code !== exclude);
-  const flag = candidates[randomInt(candidates.length)] ?? flagCatalog[0];
+  const flag = requestedFlag ?? candidates[randomInt(candidates.length)] ?? flagCatalog[0];
   return {
     puzzle: {
       id: `practice:${flag.code}`,

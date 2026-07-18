@@ -1,3 +1,40 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "vexle";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #fbfaf6;
+  --color-base-200: #f1eee6;
+  --color-base-300: #e7e3d8;
+  --color-base-content: #171814;
+  --color-primary: #a83222;
+  --color-primary-content: #ffffff;
+  --color-secondary: #dce4d5;
+  --color-secondary-content: #171814;
+  --color-accent: #d64b35;
+  --color-accent-content: #ffffff;
+  --color-neutral: #25261f;
+  --color-neutral-content: #fbfaf6;
+  --color-info: #dce4d5;
+  --color-info-content: #171814;
+  --color-success: #2b6b4b;
+  --color-success-content: #ffffff;
+  --color-warning: #e5b93d;
+  --color-warning-content: #171814;
+  --color-error: #aa2d22;
+  --color-error-content: #ffffff;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 :root {
   color-scheme: light;
   --paper: #f1eee6;

@@ -69,8 +69,19 @@ function resultMessage(score: number) {
   return "Bold. Wrong, but bold.";
 }
 
-export function FlagGame() {
-  const initialFlag = flags[0];
+export interface PracticeGameContext {
+  initialFlagCode?: string;
+  focused?: boolean;
+}
+
+interface FlagGameProps {
+  practice?: PracticeGameContext;
+}
+
+export function FlagGame({ practice }: FlagGameProps = {}) {
+  const initialMode: GameMode = practice ? "practice" : "daily";
+  const initialFlag =
+    flags.find((candidate) => candidate.code === practice?.initialFlagCode) ?? flags[0];
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const yourResultRef = useRef<HTMLCanvasElement>(null);
   const answerResultRef = useRef<HTMLCanvasElement>(null);
@@ -80,18 +91,20 @@ export function FlagGame() {
   const startRef = useRef<Point | null>(null);
   const lastRef = useRef<Point | null>(null);
   const snapshotRef = useRef<ImageData | null>(null);
-  const modeRef = useRef<GameMode>("daily");
+  const modeRef = useRef<GameMode>(initialMode);
   const flagRef = useRef<FlagDefinition>(initialFlag);
   const puzzleIdRef = useRef("");
   const initializedRef = useRef(false);
 
   const [flag, setFlag] = useState(initialFlag);
   const [experience, setExperience] = useState<Experience>("draw");
-  const [mode, setMode] = useState<GameMode>("daily");
+  const [mode, setMode] = useState<GameMode>(initialMode);
   const [activeColor, setActiveColor] = useState<string>(palette[0][1]);
   const [activeTool, setActiveTool] = useState<DrawingTool>("brush");
   const [size, setSize] = useState(16);
-  const [status, setStatus] = useState("Loading today's flag…");
+  const [status, setStatus] = useState(
+    practice ? "Loading a practice flag…" : "Loading today's flag…",
+  );
   const [tone, setTone] = useState<StatusTone>("");
   const [score, setScore] = useState(0);
   const [message, setMessage] = useState("Ready for the next one.");
@@ -99,7 +112,9 @@ export function FlagGame() {
   const [revealed, setRevealed] = useState(false);
   const [revealDisabled, setRevealDisabled] = useState(true);
   const [hasDailyResult, setHasDailyResult] = useState(false);
-  const [loadingKind, setLoadingKind] = useState<LoadingKind>("daily");
+  const [loadingKind, setLoadingKind] = useState<LoadingKind>(
+    practice ? "practice" : "daily",
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [stats, setStats] = useState<GameStats>({ today: null, best: 0, streak: 0 });
   const isLoading = loadingKind !== null;
@@ -427,7 +442,14 @@ export function FlagGame() {
     clearCanvas(false);
     void (async () => {
       try {
-        const response = await apiRequest<PuzzleResponse>("/api/v1/puzzles/daily");
+        const practiceQuery = practice?.initialFlagCode
+          ? `?code=${encodeURIComponent(practice.initialFlagCode)}`
+          : "";
+        const response = await apiRequest<PuzzleResponse>(
+          practice
+            ? `/api/v1/puzzles/practice${practiceQuery}`
+            : "/api/v1/puzzles/daily",
+        );
         applyPuzzle(response);
       } catch (error) {
         setStatus(error instanceof Error ? error.message : "Today's flag could not be loaded.");
@@ -437,7 +459,7 @@ export function FlagGame() {
         setLoadingKind(null);
       }
     })();
-  }, []);
+  }, [practice?.initialFlagCode]);
 
   useEffect(() => {
     if (experience !== "draw" || !revealed || isSubmitting) return;
@@ -474,7 +496,7 @@ export function FlagGame() {
     <section className="board vexle-board" aria-label="Vexle flag game">
       <section
         className="game-panel vexle-game"
-        aria-label="Daily flag memory game"
+        aria-label={practice ? "Practice flag memory game" : "Daily flag memory game"}
         aria-busy={isLoading || isSubmitting}
       >
         <div className="game-head">
@@ -503,7 +525,7 @@ export function FlagGame() {
           </p>
         </div>
 
-        <div className="experience-tabs" role="tablist" aria-label="Game mode">
+        {!practice?.focused && <div className="experience-tabs" role="tablist" aria-label="Game mode">
           <button
             type="button"
             role="tab"
@@ -526,7 +548,7 @@ export function FlagGame() {
             <span>Build</span>
             <small>Structure + regions</small>
           </button>
-        </div>
+        </div>}
 
         <div className={experience === "draw" ? "draw-experience" : "draw-experience hidden"}>
           {!revealed && (
@@ -605,7 +627,7 @@ export function FlagGame() {
           />
         </div>
 
-        {experience === "build" && (
+        {!practice?.focused && experience === "build" && (
           <BuildMode flag={flag} onSwitchToDraw={() => setExperience("draw")} />
         )}
       </section>

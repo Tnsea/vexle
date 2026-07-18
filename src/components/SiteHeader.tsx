@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export interface SiteHeaderProps {
-  active?: "play" | "about" | "privacy" | "terms";
+  active?: "play" | "flags" | "website" | "about" | "privacy" | "terms";
 }
 
 export function SiteHeader({ active = "play" }: SiteHeaderProps) {
@@ -31,6 +31,13 @@ export function SiteHeader({ active = "play" }: SiteHeaderProps) {
             aria-current={active === "play" ? "page" : undefined}
           >
             Play
+          </Link>
+          <Link
+            className={active === "flags" || active === "website" ? "nav-active" : undefined}
+            href="/flags/"
+            aria-current={active === "flags" ? "page" : undefined}
+          >
+            Flags
           </Link>
           <Link
             className={active === "about" ? "nav-active" : undefined}
