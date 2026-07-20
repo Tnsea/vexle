@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:unit": "node --import tsx --test tests/backend.test.ts",
-    "test:api": "node --import tsx --test tests/api.integration.test.ts"
+    "test:api": "node --import tsx --test tests/api.integration.test.ts",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "verify": "npm run typecheck && npm run build && npm test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.6",
