@@ -1,5 +1,11 @@
 # Vexle SEO Content Calendar
 
+- Status: planned editorial backlog, not a publication record
+- Last reconciled: 2026-07-20
+- Published-route evidence: `docs/SITE-STRUCTURE.md`
+
+The numbered weeks express sequence, not committed calendar dates. `/flags/` and `/flag-drawing-website/` are implemented; the guide and country-detail deliverables below remain unpublished unless a canonical URL, sitemap entry, source/review record, and live 200 response prove otherwise.
+
 ## Cadence
 
 - First 12 weeks: one high-quality guide and two reviewed flag pages per week.

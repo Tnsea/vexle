@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ContentPage } from "@/components/ContentPage";
 
@@ -25,12 +26,16 @@ export default function AboutPage() {
       <h2>What We Care About</h2>
       <p>
         Vexle is designed to make flag learning more visual and active. Instead of only guessing a country
-        name, you pay attention to proportions, color placement, symbols, and the small details that make a
+        name, you notice proportions, color placement, symbols, and the small details that make a
         flag recognizable.
       </p>
       <p>
         We aim to keep Vexle lightweight, accessible, and easy to play without an account. The site is built
         around quick daily play rather than complicated progression systems.
+      </p>
+      <p>
+        Explore the complete <Link href="/flags">country flag drawing practice</Link>, or learn how
+        Vexle works as a <Link href="/flag-drawing-website/">browser-based flag drawing website</Link>.
       </p>
     </ContentPage>
   );

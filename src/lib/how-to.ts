@@ -1,3 +1,5 @@
+import { DRAWING_TOOL_HELP, HISTORY_SHORTCUT_HELP } from "@/lib/drawing-tools";
+
 export const HOW_TO_STEPS = [
   {
     title: "Read the country",
@@ -6,8 +8,8 @@ export const HOW_TO_STEPS = [
   },
   {
     title: "Draw from memory",
-    summary: "Use Vexle's brush, fill bucket, and shapes to rebuild what you remember.",
-    detail: "In Vexle, big colour regions matter more than perfect tiny details.",
+    summary: `Use ${DRAWING_TOOL_HELP} to rebuild what you remember.`,
+    detail: `Big colour regions matter more than perfect tiny details. ${HISTORY_SHORTCUT_HELP}`,
   },
   {
     title: "Reveal & compare",

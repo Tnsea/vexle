@@ -1,5 +1,9 @@
 # Vexle SEO Strategy
 
+- Status: current strategy with separate local and production evidence
+- Last verified: 2026-07-20
+- Route authority: `docs/SITE-STRUCTURE.md`
+
 ## Scope and assumptions
 
 - Product: browser-based online daily flag drawing game.
@@ -10,12 +14,14 @@
 
 ## Current implementation baseline
 
-- Homepage title: `Vexle - Daily Flag Drawing Game`.
-- Homepage description starts with `Vexle` and explains the daily draw/reveal loop.
-- One H1: `Vexle — the daily flag drawing game.`.
-- Rendered homepage body copy: 1,334 words, 48 `Vexle` occurrences, 3.60% density.
-- Canonical, robots, sitemap, favicon, OG/Twitter metadata and WebSite/WebApplication/FAQPage JSON-LD implemented.
-- About, Privacy and Terms each have unique metadata and canonical URLs.
+- Homepage title: `Vexle – Daily Flag Drawing Game, No Sign Up`.
+- Homepage description: `Vexle is a daily flag drawing game with no sign up required: draw a flag from memory, reveal the official answer, and compare your sketch in a quick geography challenge.`
+- One H1: `Vexle — the daily flag drawing game.`
+- Current audited visible homepage copy: 748 English words and 23 case-insensitive `Vexle` occurrences, or 3.07% density, using the formula in `docs/PRD.md`.
+- Canonical `https://vexle.net`, `index, follow`, favicon/manifest, OG/Twitter metadata, and one JSON-LD graph are implemented and were live-verified on 2026-07-20.
+- Locally, `/flags` exposes ten reviewed country guides and all 90 canonical countries have direct `/flags/{country-slug}` routes. Only the ten reviewed guides are indexable and present in the sitemap; the other 80 are explicit noindex direct pages.
+- Local implementation is not a production claim. The live sitemap observation from earlier on 2026-07-20 contained only the older six-URL set; see `docs/SITE-STRUCTURE.md`.
+- About, Privacy, Terms, the two flag-drawing landing pages, and the homepage have distinct metadata. Private/capability/operator routes use noindex and are excluded from sitemap; analytics exclusions are enforced by `analyticsPagePath` and route contracts.
 
 ## Keyword and intent map
 
@@ -23,17 +29,17 @@
 |---|---|---|---|
 | Brand/play | Vexle | `/` | Play today's flag |
 | Category | daily flag drawing game | `/` | Start drawing |
-| How-to | how to play Vexle | `/how-to-play/` | Try the daily game |
-| Tools | flag drawing tools online | `/how-to-play/drawing-tools/` | Open canvas |
+| How-to | how to play Vexle | `/` | Try the daily game |
+| Tools | flag drawing tools online | `/flag-drawing-website/` | Open canvas |
 | Country | draw the flag of Ireland | `/flags/ireland/` | Practice Ireland |
-| Collection | World Cup flag game | `/packs/world-cup-2026/` | Open pack |
-| Comparison | Vexle score / flag drawing score | `/how-to-play/scoring/` | Test a drawing |
+| Country directory | country flag drawing practice | `/flags/` | Choose a reviewed guide |
+| Comparison | Vexle score / flag drawing score | `/` | Test a drawing |
 
 ## On-page rules
 
 1. Title and description start naturally with `Vexle` on brand/core pages; other pages start with their page-specific intent when more relevant.
 2. Every indexable page has one unique H1; H2/H3 cover user questions, tools, countries and related concepts.
-3. Homepage `Vexle` density must remain 3%–5%; CI computes visible-main-text density and blocks >5%.
+3. Homepage `Vexle` density targets 3%–5%. The current value is recorded by the audited formula above; there is no dedicated repository density-check script, so a future CI claim requires an actual executable gate rather than documentation alone.
 4. Density is not a ranking guarantee. Do not repeat variants mechanically; Google explicitly warns against keyword stuffing.
 5. Meta keywords are omitted because Google does not use them.
 6. Country/detail content must include unique learning value, source/review date, related flags and a playable action; no thin templated pages.
@@ -50,7 +56,7 @@
 
 ## Content pillars
 
-1. Play: daily draw, practice, Build, Packs and events.
+1. Play: core Daily Draw and Practice; advanced Build, Packs and events remain future release surfaces.
 2. Learn flags: country pages, patterns, colors, crosses, tricolors, symbols.
 3. Improve: drawing tools, scoring, visual-memory strategies.
 4. Trust: About, editorial policy, sources, privacy, terms, changelog and contact.
@@ -70,13 +76,13 @@
 |---|---:|---:|---:|---:|
 | Organic clicks/month | TBD | establish baseline | +50% vs month 3 | +150% vs month 3 |
 | Non-brand top-20 keywords | TBD | 5 | 20 | 50 |
-| Valid indexed quality pages | 4 | 12 | 40 | 100 |
+| Valid indexed quality pages | 6 live sitemap URLs | 12 | 40 | 100 |
 | Search CTR on homepage | TBD | ≥4% target | ≥5% | ≥5% |
 | CWV passing URL groups | TBD | 100% core pages | 100% | 100% |
 
 ## Quality gates
 
 - No publish if title, H1, canonical or description is missing/duplicated.
-- No publish if homepage primary density is outside 3%–5% without editorial waiver.
+- No publish if a current rendered-copy audit places homepage primary density outside 3%–5% without editorial waiver; add a deterministic script before describing this as a CI-enforced gate.
 - No index if a generated country page has fewer than 300 useful unique words, no playable action or no source/review data.
 - Broken internal links, redirect chains, invalid JSON-LD and sitemap non-200 URLs block release.

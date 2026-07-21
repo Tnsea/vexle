@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "flag-path-asset-manifest-v1",
+  "entries": [
+    {
+      "assetId": "pt-national-emblem-v1",
+      "flagCode": "pt",
+      "revision": 1,
+      "contentSha256": "sha256:9e8cad8d5fc1cbad1d715be64eefd3936db43d9c342a98cd7f0932ebf7809740",
+      "sourceUrl": "https://www.presidencia.pt/media/povd31yj/bandeiranacional.svg",
+      "sourceSha256": "sha256:36523f878f9b6731b217dd33d155f65039cf6d039502ca7aa0b7280574652b9f",
+      "retrievedAt": "2026-07-18",
+      "licenseName": "Portuguese Presidency legal notice — attributed non-commercial reuse",
+      "reviewedAt": "2026-07-18"
+    }
+  ]
+}

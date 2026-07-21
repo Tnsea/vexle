@@ -1,5 +1,10 @@
 .next/
+.next-codex/
+.next-advanced/
 node_modules/
 .data/
 tsconfig.tsbuildinfo
 .DS_Store
+.env
+.env.local
+.env.*.local

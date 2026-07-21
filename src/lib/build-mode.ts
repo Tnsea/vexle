@@ -1,4 +1,16 @@
-import type { FlagPattern } from "@/lib/flag-catalog";
+import {
+  flagPatternColors,
+  flagPatternTemplateId,
+  type FlagPattern,
+} from "@/lib/flag-catalog";
+import {
+  FLAG_TEMPLATE_SET_V1_IDS,
+  FLAG_TEMPLATE_SET_V1_VERSION,
+  getFlagTemplate,
+  type FlagTemplateDefinition,
+  type FlagTemplateSetV1Id,
+  type FlagTemplateRegion,
+} from "@/lib/flag-templates";
 
 export const buildPalette = [
   { name: "Red", value: "#d7141a" },
@@ -11,24 +23,11 @@ export const buildPalette = [
   { name: "Orange", value: "#f77f00" },
 ] as const;
 
-export type BuildTemplateId =
-  | "horizontal-2"
-  | "horizontal-3"
-  | "vertical-3"
-  | "disc"
-  | "nordic"
-  | "czechia";
-
-export interface BuildRegion {
-  id: string;
-  label: string;
-}
-
-export interface BuildTemplate {
-  id: BuildTemplateId;
-  label: string;
-  regions: BuildRegion[];
-}
+export type BuildTemplateId = FlagTemplateSetV1Id | "czechia";
+export type BuildRegion = FlagTemplateRegion;
+export type BuildTemplate = Omit<FlagTemplateDefinition, "id"> & {
+  id: FlagTemplateSetV1Id;
+};
 
 export type BuildFeedbackStatus = "correct" | "misplaced" | "absent";
 
@@ -43,49 +42,42 @@ export interface BuildEvaluation {
   }>;
 }
 
-const regions = (...labels: string[]): BuildRegion[] =>
-  labels.map((label, index) => ({ id: `region-${index + 1}`, label }));
+export const BUILD_TEMPLATE_SET_VERSION = FLAG_TEMPLATE_SET_V1_VERSION;
+export const buildTemplates: readonly BuildTemplate[] = FLAG_TEMPLATE_SET_V1_IDS.map(
+  (templateId) => getFlagTemplate(templateId) as BuildTemplate,
+);
 
-export const buildTemplates: BuildTemplate[] = [
-  { id: "horizontal-2", label: "2 stripes across", regions: regions("Top", "Bottom") },
-  {
-    id: "horizontal-3",
-    label: "3 stripes across",
-    regions: regions("Top", "Middle", "Bottom"),
-  },
-  {
-    id: "vertical-3",
-    label: "3 stripes down",
-    regions: regions("Left", "Centre", "Right"),
-  },
-  { id: "disc", label: "Disc on a field", regions: regions("Field", "Disc") },
-  { id: "nordic", label: "Nordic cross", regions: regions("Field", "Cross") },
-  {
-    id: "czechia",
-    label: "2 stripes + triangle",
-    regions: regions("Top", "Bottom", "Triangle"),
-  },
-];
+export function isBuildTemplateId(value: string): value is BuildTemplateId {
+  return value === "czechia" ||
+    (FLAG_TEMPLATE_SET_V1_IDS as readonly string[]).includes(value);
+}
 
-export function getBuildTemplate(id: BuildTemplateId) {
-  const template = buildTemplates.find((item) => item.id === id);
-  if (!template) throw new Error(`Unsupported build template: ${id}`);
-  return template;
+export function isBuildPaletteColor(value: string) {
+  return buildPalette.some((color) => color.value === value.toLowerCase());
+}
+
+export function getBuildTemplate(id: BuildTemplateId): BuildTemplate {
+  return getFlagTemplate(id === "czechia" ? "triangle-bands-2" : id) as BuildTemplate;
+}
+
+export function normalizeBuildTemplateId(id: BuildTemplateId): FlagTemplateSetV1Id {
+  return id === "czechia" ? "triangle-bands-2" : id;
+}
+
+export function isBuildPatternSupported(pattern: FlagPattern) {
+  return isBuildTemplateId(flagPatternTemplateId(pattern));
 }
 
 export function buildTemplateForPattern(pattern: FlagPattern): BuildTemplateId {
-  if (pattern.kind === "horizontal") {
-    return pattern.colors.length === 2 ? "horizontal-2" : "horizontal-3";
+  const templateId = flagPatternTemplateId(pattern);
+  if (!isBuildTemplateId(templateId)) {
+    throw new RangeError(`Template ${templateId} is not part of the frozen Build v1 set.`);
   }
-  if (pattern.kind === "vertical") return "vertical-3";
-  return pattern.kind;
+  return templateId;
 }
 
 function patternColors(pattern: FlagPattern) {
-  if (pattern.kind === "horizontal" || pattern.kind === "vertical") return pattern.colors;
-  if (pattern.kind === "disc") return [pattern.field, pattern.dot];
-  if (pattern.kind === "nordic") return [pattern.field, pattern.cross];
-  return ["#ffffff", "#d7141a", "#11457e"];
+  return flagPatternColors(pattern);
 }
 
 function hexToRgb(hex: string) {
@@ -121,11 +113,12 @@ export function evaluateBuild(
   colorsByRegion: Record<string, string>,
 ): BuildEvaluation {
   const guessedTemplate = getBuildTemplate(templateId);
+  const normalizedTemplateId = normalizeBuildTemplateId(templateId);
   const targetTemplateId = buildTemplateForPattern(pattern);
   const targetTemplate = getBuildTemplate(targetTemplateId);
   const targetColors = patternColors(pattern).map(nearestBuildColor);
   const guesses = guessedTemplate.regions.map((region) => colorsByRegion[region.id] ?? "");
-  const shapeCorrect = templateId === targetTemplateId;
+  const shapeCorrect = normalizedTemplateId === targetTemplateId;
   const statuses: BuildFeedbackStatus[] = guesses.map(() => "absent");
   const remaining = new Map<string, number>();
 
