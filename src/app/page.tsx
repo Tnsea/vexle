@@ -56,14 +56,14 @@ export default function Page() {
           <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flags">
             <div className="card-body p-5">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Choose a country</span>
-              <h2 className="card-title font-serif text-2xl">Flag drawing practice</h2>
-              <p className="text-sm text-base-content/70">Browse ten starting countries or open a random memory challenge.</p>
+              <h2 className="card-title font-serif text-2xl">Vexle drawing practice</h2>
+              <p className="text-sm text-base-content/70">Browse ten reviewed Vexle country guides or open a random memory challenge.</p>
             </div>
           </Link>
           <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flag-drawing-website/">
             <div className="card-body p-5">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Evaluate the tool</span>
-              <h2 className="card-title font-serif text-2xl">Browser-based flag drawing website</h2>
+              <h2 className="card-title font-serif text-2xl">Vexle browser-based flag drawing website</h2>
               <p className="text-sm text-base-content/70">Try a focused Japan demo and learn how Vexle works across devices.</p>
             </div>
           </Link>
