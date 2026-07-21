@@ -1,7 +1,7 @@
 # Flag Drawing Hub Page PRD
 
 **Page:** `/flags/`
-**Status:** Implemented locally and deployed at `/flags`; country-detail pages remain separate unpublished targets (live 200 verified 2026-07-20)
+**Status:** Implemented and deployed at `/flags`; twenty detail pages are live and the complete ninety-page guide set is the current local release candidate
 **Language:** English (`en-US`)
 **Primary keyword:** `flag drawing`
 **Primary user intent:** Draw a country flag online or learn how to draw flags
@@ -27,7 +27,7 @@ The SERP does not have a page-type consensus above 60%. It is best treated as a 
 
 ### Proposed Solution
 
-Create `/flags/` as Vexle's central flag drawing hub. The page lets visitors choose a country or start a random memory challenge above the fold, use the existing Vexle drawing tools, reveal and score the result, then continue through a 1,200–1,500-word guide, twenty country pages, pattern-led practice paths, and original drawing examples.
+Create `/flags/` as Vexle's central flag drawing hub. The page lets visitors choose a country or start a random memory challenge above the fold, use the existing Vexle drawing tools, reveal and score the result, then continue through a 1,200–1,500-word guide, ninety country pages, pattern-led practice paths, and original drawing examples.
 
 ### Success Criteria
 
@@ -65,11 +65,11 @@ As an online tool seeker, I want to choose a country or receive a random flag ch
 
 #### Story B: Find a flag worth drawing
 
-As an inspiration browser, I want to scan ten launch countries by difficulty and pattern so that I can choose an appealing challenge.
+As an inspiration browser, I want to search and scan the complete ninety-country catalogue by name, difficulty, and pattern so that I can choose an appealing challenge.
 
 **Acceptance Criteria**
 
-- The launch grid includes France, Germany, Japan, Sweden, Czechia, Switzerland, Jamaica, Trinidad and Tobago, Brazil, and The Bahamas.
+- The searchable directory contains every published catalogue country in alphabetical order.
 - Each card exposes country name, pattern family, difficulty label, and a `Draw` action.
 - Country-card links lead to the canonical country page when it is published.
 - The page never links to an unpublished country URL.
@@ -127,7 +127,7 @@ As an inspiration browser, I want to see authentic examples so that I understand
 | 2 | Hero and quick start | 70–90 words | Confirm query match and start play | Random challenge or country select |
 | 3 | Interactive drawing workspace | 70–90 words of UI copy | Complete the primary task | Draw, undo, clear, submit |
 | 4 | Reveal and score | 50–70 words | Reward and continue | Retry, country page, Daily |
-| 5 | Choose a country flag | 90–110 words | Browse twenty reviewed challenges | Country cards and search |
+| 5 | Choose a country flag | 90–110 words | Browse ninety reviewed challenges | Country cards and search |
 | 6 | How flag drawing works | 120–140 words | Satisfy beginner tutorial intent | Three steps and How to Play link |
 | 7 | Flag drawing tools | 130–150 words | Explain the online-tool value | Tool demo and canvas return CTA |
 | 8 | Easy flags to draw first | 150–170 words | Serve beginner and ideas intent | Japan, France, Germany, Sweden cards |
@@ -234,7 +234,7 @@ Metadata occurrences support relevance but are excluded from visible-copy densit
 | Destination | Placement | Preferred anchor |
 |---|---|---|
 | `/` | Hero secondary CTA and result state | `Play today's Vexle flag` |
-| Twenty published country pages | Country grid and results | Country-specific phrases |
+| Ninety published country pages | Country grid and results | Country-specific phrases |
 | `/packs/flag-foundations/` | Beginner and result sections | `Flag Foundations` |
 | `/` | Three-step section | `How to play Vexle` |
 | `/` | Scoring section | `How Vexle scoring works` |
@@ -357,13 +357,13 @@ Do not add aggregate ratings, reviews, download counts, or author credentials th
 
 - Build the hero, random challenge, country selector, canvas, reveal, and score path.
 - Publish reviewed metadata, headings, 1,200–1,500 words of guide content, FAQ, and self-canonical.
-- Add twenty country cards but link only the country pages that are live.
+- Add ninety country cards and link only the country pages that have passed the publication gate.
 - Add inbound links from homepage, navigation, footer, Packs, and How to Play.
 - Add sitemap entry, structured data, analytics, and QA checks.
 
-#### v1.1: Ten country pages
+#### v1.1: Country pages
 
-- Publish the twenty country pages with self-canonicals and unique content.
+- Publish the ninety country pages with self-canonicals and unique content.
 - Activate all country-card and result-state links.
 - Add reciprocal links from country pages and Flag Foundations back to `/flags/`.
 

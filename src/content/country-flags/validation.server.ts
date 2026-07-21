@@ -1,4 +1,4 @@
-import { findFlag } from "@/lib/flag-catalog";
+import { findFlag, flagCountrySlug } from "@/lib/flag-catalog";
 
 import { countryFlagPages } from "./index.server";
 import {
@@ -78,7 +78,17 @@ export function validateCountryFlagPages(): readonly CountryFlagValidationSummar
     descriptions.add(page.metadata.description);
     h1s.add(page.metadata.h1);
 
-    if (!findFlag(page.code)) errors.push(`${page.slug}: flag code ${page.code} is not in the public catalog.`);
+    const catalogFlag = findFlag(page.code);
+    if (!catalogFlag) {
+      errors.push(`${page.slug}: flag code ${page.code} is not in the public catalog.`);
+    } else {
+      if (catalogFlag.country !== page.country) {
+        errors.push(`${page.slug}: country ${page.country} does not match catalog code ${page.code}.`);
+      }
+      if (flagCountrySlug(catalogFlag.country) !== page.slug) {
+        errors.push(`${page.slug}: slug does not match catalog country ${catalogFlag.country}.`);
+      }
+    }
     metadataContains(page, page.metadata.title, "title", errors);
     metadataContains(page, page.metadata.description, "meta description", errors);
     metadataContains(page, page.metadata.h1, "H1", errors);

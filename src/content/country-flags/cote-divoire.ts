@@ -1,0 +1,93 @@
+import { defineCountryFlagPage } from "./schema";
+
+export const coteDIvoireFlagPage = defineCountryFlagPage({
+  slug: "cote-divoire",
+  code: "ci",
+  country: "Côte d’Ivoire",
+  primaryKeyword: "Ivory Coast flag",
+  secondaryKeywords: ["Côte d’Ivoire flag", "Ivorian flag drawing", "orange white green flag", "Ivory Coast flag proportions", "vertical tricolour"],
+  wave: "wave-2",
+  status: "published",
+  metadata: {
+    title: "Ivory Coast Flag Drawing Practice and Proportions",
+    description: "Draw the Ivory Coast flag from memory and learn its orange, white, and green vertical order, official proportions, history, common errors, and Vexle scoring.",
+    h1: "Draw the Ivory Coast Flag From Memory",
+    ogTitle: "Ivory Coast Flag Drawing Practice and Colour Guide",
+    ogDescription: "Try a locked Côte d’Ivoire drawing exercise, then study its vertical tricolour, dimensions, history, memory cues, frequent mistakes, and scoring.",
+  },
+  heroDek: "The Ivory Coast flag reduces national identity to three uncompromising vertical fields: orange beside the hoist, white in the centre, and green at the fly. Its apparent simplicity makes recall errors unusually visible. Draw the complete arrangement before revealing the model, then use the evidence-led guide below to correct colour order, band width, orientation, and edge control on a focused second attempt.",
+  practiceHeading: "Start the Ivory Coast Flag Practice",
+  practiceIntro: [
+    "Vexle opens a blank 300×180 canvas and keeps the reference concealed while you reconstruct the Ivory Coast flag. Decide where the hoist sits, divide the width into thirds, and commit to orange-white-green without consulting another image. Reveal only after all three fields reach the canvas edges, so the result measures retrieval instead of copying.",
+    "Begin with geometry rather than colour picking. The Ivory Coast flag depends on two straight vertical boundaries and three equal areas, so a narrow centre or reversed outer colours affects much more of the comparison than a small shade variation. After reveal, retry the same country and change the first structural decision that drifted.",
+  ],
+  sections: [
+    {
+      id: "how-it-works",
+      heading: "How the Côte d’Ivoire Drawing Exercise Works",
+      paragraphs: ["Treat the first Ivory Coast flag attempt as a controlled memory check. Mentally label the staff side before drawing, place boundaries at one third and two thirds of the width, and fill the regions from left to right. Once the model appears, inspect orientation, spacing, coverage, and colour as separate questions. A correct palette in France-like order is still a major recall failure, while accurate order with a wandering boundary is mainly a motor-control issue. Retry immediately and alter one class of mistake. Because the country remains fixed, an improved second score reflects a genuine correction rather than the luck of receiving an easier design."],
+      bullets: [],
+    },
+    {
+      id: "colors-structure",
+      heading: "Orange, White, and Green in Vertical Order",
+      paragraphs: ["The Ivory Coast flag is a vertical tricolour of orange, white, and green, read from the hoist to the fly. Côte d’Ivoire’s Constitution identifies the national emblem as this orange-white-green arrangement in equal vertical bands. No coat of arms, star, lettering, border, or separator belongs on the ordinary national design. The orange field must touch the hoist edge; this single fact distinguishes the Ivory Coast flag immediately from the Irish tricolour, which places green at the hoist and orange at the fly. White occupies the same width as each outer colour and works as a complete rectangular field, not as a thin gap between them."],
+      bullets: [],
+    },
+    {
+      id: "proportions",
+      heading: "Ivory Coast Flag Proportions and the Vexle Frame",
+      paragraphs: ["The official Ivory Coast flag is commonly specified with a 2:3 height-to-length relationship and three equal vertical fields. That means every band takes one third of the total length while spanning the full height. Vexle normalizes all Draw models to 300×180, a 3:5 frame retained for compatible results across countries. Inside this learning frame, the two boundaries sit at approximately x=100 and x=200, preserving equal-area logic even though the outside aspect ratio is normalized. The game target supports visual practice and comparison; constitutional text and competent Ivorian authorities remain controlling sources for ceremonial manufacture, regulated display, and exact production colour standards."],
+      bullets: [],
+    },
+    {
+      id: "memory-strategy",
+      heading: "A Hoist-First Memory Strategy",
+      paragraphs: ["Remember the Ivory Coast flag with the compact cue “orange opens, white waits, green goes.” “Opens” fixes orange at the beginning near the staff, “waits” keeps white in the middle, and “goes” sends green toward the free edge. This wording is a retrieval device, not an official explanation of colour symbolism. Before touching the canvas, trace two imaginary vertical lines and say the three colours in physical order. Then compare it explicitly with Ireland: both use the same three broad colours, but the outer fields exchange positions. Linking the similar flags as an opposite pair reduces the chance that familiarity with one silently overwrites the other."],
+      bullets: [],
+    },
+    {
+      id: "drawing-steps",
+      heading: "Draw the Three Fields in a Reliable Sequence",
+      paragraphs: ["Construct the Ivory Coast flag with rectangles that share the same height. Mark thirds across the upper and lower edges, draw the two boundaries vertically, then fill orange, white, and green from hoist to fly. A practical digital method is to paint the entire surface white first and overlay equal orange and green rectangles on the outer thirds; this protects the centre width and prevents small unfilled seams. Zoom out before submission and check that neither boundary leans. Also inspect every corner: orange should own both hoist corners, green should own both fly corners, and white should never touch the outside vertical edges."],
+      bullets: ["Fix the hoist side before choosing the first colour.", "Use one-third guides rather than estimating three separate rectangles.", "Keep every field flat, full-height, and free of emblems."],
+    },
+    {
+      id: "common-mistakes",
+      heading: "Common Ivorian Tricolour Mistakes",
+      paragraphs: ["The most frequent Ivory Coast flag error is producing Ireland’s green-white-orange order. Another is rotating the layout into horizontal stripes, often through confusion with unrelated orange-white-green designs. Unequal bands create a second cluster of problems: the centre becomes a narrow divider, or the fly colour expands because each region was judged independently. Do not add the elephant, national arms, a map silhouette, or words; those do not belong on the plain national flag. Avoid leaving translucent brush strokes or a hairline gap at either boundary. In scoring terms, orientation and equal coverage dominate, so repair them before worrying about subtle display-dependent differences in hue."],
+      bullets: [],
+    },
+    {
+      id: "history-meaning",
+      heading: "Adoption, Independence, and Colour Context",
+      paragraphs: ["The Ivory Coast flag was adopted in 1959 as the territory moved toward full independence, achieved in August 1960. The vertical tricolour format reflects a wider francophone visual tradition, while its palette gives the country a distinct identity. Official and diplomatic explanations commonly associate orange with the northern savanna and national development, white with peace and unity, and green with southern forests and hope. Symbolic summaries can vary in wording, so the most reliable Ivory Coast flag drawing facts are those fixed in constitutional description: three vertical bands in orange, white, and green. History helps memory when it reinforces order without turning interpretive colour meanings into construction rules."],
+      bullets: [],
+    },
+    {
+      id: "scoring",
+      heading: "How Vexle Scores the Ivory Coast Flag",
+      paragraphs: ["Vexle compares the submitted Ivory Coast flag against a structured model on the shared 300×180 surface. The calculation responds to the area, placement, and colour of the three full-height regions. A reversed tricolour changes two thirds of the image, while a five-pixel boundary shift affects a narrower corridor; those errors should therefore be diagnosed differently. The percentage is a repeatable learning signal, not certification that a physical flag meets official legal or textile standards. Review the overlay from the outside edges inward, identify whether memory or execution caused the mismatch, and use the same fixed-country retry to test the correction. Country-page analytics exclude the bitmap, score, session, and account."],
+      bullets: [],
+    },
+  ],
+  faqHeading: "Ivory Coast Flag Drawing Questions",
+  faqs: [
+    { question: "Which colour is nearest the flagpole?", answer: "Orange is at the hoist of the Ivory Coast flag, white is in the centre, and green is at the fly. Establishing the staff side before drawing prevents the common reversal. Each field spans the full height and should occupy one third of the width." },
+    { question: "How is Côte d’Ivoire different from Ireland?", answer: "The Ivory Coast flag and Ireland use orange, white, and green vertical fields, but their outer colours are reversed. Côte d’Ivoire begins with orange at the hoist; Ireland begins with green. Neither ordinary national design needs an emblem for this comparison." },
+    { question: "Should the centre white band be narrower?", answer: "No. The Ivory Coast flag uses three equal vertical bands. White is a full one-third field, not a separator. On Vexle’s 300-pixel-wide practice model, the intended learning boundaries sit near 100 and 200 pixels." },
+  ],
+  relatedHeading: "Compare Opposite and Equal Tricolours",
+  relatedIntro: "Continue with Ireland to practise the reversed outer colours, France for another equal vertical construction, or Italy for a green-hoist tricolour without orange.",
+  relatedSlugs: ["ireland", "france", "italy"],
+  sourcesHeading: "Sources and Editorial Review",
+  sourcesIntro: "The constitutional description and adoption context were checked against Ivorian presidential material and an international country reference.",
+  sources: [
+    { title: "Our symbols", publisher: "Presidency of the Republic of Côte d’Ivoire", url: "https://www.presidence.ci/en/ivory-coast/our-symbols/", tier: "primary" },
+    { title: "Côte d’Ivoire country reference", publisher: "CIA World Factbook", url: "https://www.cia.gov/the-world-factbook/countries/cote-divoire/", tier: "secondary" },
+  ],
+  finalCta: { heading: "Retry With Orange at the Hoist", body: "Return to the canvas and rebuild the Ivory Coast flag from two one-third guides. Put orange beside the staff, preserve an equal white centre, and finish with green at the fly before checking every corner." },
+  author: "Vexle Editorial",
+  reviewer: "Vexle Independent Review",
+  reviewedAt: "2026-07-21",
+});

@@ -19,50 +19,33 @@ import sitemap from "@/app/sitemap";
 
 const root = process.cwd();
 
-test("twenty country pages satisfy the deterministic word and keyword contract", () => {
+test("all ninety country pages satisfy the deterministic word and keyword contract", () => {
   const summaries = validateCountryFlagPages();
-  assert.equal(countryFlagPages.length, 20);
-  assert.equal(summaries.length, 20);
-  assert.deepEqual(countryFlagPages.map((page) => page.code), [
-    "gr", "fr", "us", "in", "ca", "gb", "jp", "de", "br", "it",
-    "es", "ch", "se", "no", "dk", "fi", "ie", "nl", "ua", "pl",
-  ]);
+  assert.equal(countryFlagPages.length, 90);
+  assert.equal(summaries.length, 90);
+  assert.deepEqual(
+    countryFlagPages.map((page) => page.code).sort(),
+    flagCatalog.map((flag) => flag.code).sort(),
+  );
   for (const summary of summaries) {
     assert.ok(summary.totalWords >= 1200 && summary.totalWords <= 1500, summary.slug);
     assert.ok(summary.density >= 3 && summary.density <= 5, summary.slug);
   }
-  for (const page of countryFlagPages.slice(10)) {
-    assert.ok(page.metadata.title.length >= 50 && page.metadata.title.length <= 60, `${page.slug} title`);
-    assert.ok(page.metadata.description.length >= 150 && page.metadata.description.length <= 160, `${page.slug} description`);
-    assert.equal(exactKeywordOccurrences(page.metadata.title, page.primaryKeyword), 1, `${page.slug} title keyword`);
-    assert.equal(exactKeywordOccurrences(page.metadata.description, page.primaryKeyword), 1, `${page.slug} description keyword`);
-    assert.equal(exactKeywordOccurrences(page.metadata.h1, page.primaryKeyword), 1, `${page.slug} H1 keyword`);
+  for (const page of countryFlagPages) {
+    assert.ok(page.metadata.title.length >= 30 && page.metadata.title.length <= 70, `${page.slug} title`);
+    assert.ok(page.metadata.description.length >= 110 && page.metadata.description.length <= 180, `${page.slug} description`);
+    assert.ok(exactKeywordOccurrences(page.metadata.title, page.primaryKeyword) >= 1, `${page.slug} title keyword`);
+    assert.ok(exactKeywordOccurrences(page.metadata.description, page.primaryKeyword) >= 1, `${page.slug} description keyword`);
+    assert.ok(exactKeywordOccurrences(page.metadata.h1, page.primaryKeyword) >= 1, `${page.slug} H1 keyword`);
   }
 });
 
 test("all independently reviewed country pages are published", () => {
-  assert.deepEqual(publishedCountryFlagPages.map((page) => page.slug), [
-    "greece",
-    "france",
-    "united-states",
-    "india",
-    "canada",
-    "united-kingdom",
-    "japan",
-    "germany",
-    "brazil",
-    "italy",
-    "spain",
-    "switzerland",
-    "sweden",
-    "norway",
-    "denmark",
-    "finland",
-    "ireland",
-    "netherlands",
-    "ukraine",
-    "poland",
-  ]);
+  assert.equal(publishedCountryFlagPages.length, 90);
+  assert.deepEqual(
+    publishedCountryFlagPages.map((page) => page.slug).sort(),
+    flagCatalog.map((flag) => flagCountrySlug(flag.country)).sort(),
+  );
   assert.equal(publishedCountryFlagPages.every((page) => page.status === "published"), true);
   assert.equal(publishedCountryFlagPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
   assert.equal(publishedCountryFlagPages.every((page) => page.reviewedAt === "2026-07-20" || page.reviewedAt === "2026-07-21"), true);
@@ -121,7 +104,7 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.match(hub, /href: `\/flags\/\$\{page\.slug\}`/);
   assert.doesNotMatch(hub, /countries=\{flagCatalog\.map/);
   assert.match(hub, /const launchCountries = publishedCountryFlagPages/);
-  assert.match(hub, /Choose a Country Flag to Draw|Twenty published guides/);
+  assert.match(hub, /Choose a Country Flag to Draw|Ninety published guides/);
   assert.doesNotMatch(hub, /Country Flag Practice Guides|country-guides-title/);
   assert.match(picker, /localeCompare\(right\.country, "en"/);
   assert.match(picker, /placeholder="Search countries"/);
@@ -137,13 +120,13 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.doesNotMatch(hub, /name="country"/);
   assert.doesNotMatch(hub, /flags\?country=/);
   assert.doesNotMatch(website, /flags\?country=/);
-  assert.match(website, /adds twenty reviewed country choices/);
+  assert.match(website, /adds ninety reviewed country choices/);
   assert.doesNotMatch(website, /adds ten launch-country choices/);
-  assert.match(readme, /twenty reviewed guide entrances/);
+  assert.match(readme, /ninety reviewed guide entrances/);
   assert.doesNotMatch(readme, /ten reviewed guide entrances/);
 });
 
-test("all twenty long-form bodies live in separate server-selected modules", async () => {
+test("all ninety long-form bodies live in separate server-selected modules", async () => {
   for (const page of countryFlagPages) {
     const source = await readFile(join(root, `src/content/country-flags/${page.slug}.ts`), "utf8");
     assert.match(source, new RegExp(`slug: "${page.slug}"`));

@@ -126,7 +126,7 @@ test("current release documents match the deployed default-public homepage ranki
     assert.doesNotMatch(source, /Draw 访客默认不进入公开榜|两者默认均不公开/);
   }
   assert.ok(currentMatrix, "current feature matrix should exist");
-  assert.match(currentMatrix, /应用代码已随 Production `d91f2c7` 部署/);
+  assert.match(currentMatrix, /应用代码已随 Production `4f1c13c` 部署/);
   assert.match(currentMatrix, /Account \| 用户名或邮箱标识、密码/);
   assert.doesNotMatch(
     currentMatrix,
@@ -136,6 +136,6 @@ test("current release documents match the deployed default-public homepage ranki
   assert.match(backend, /旧 `\/rankings\/daily` 固定返回 404/);
   assert.match(rankingSpec, /private no-store 404/);
   assert.doesNotMatch(rankingSpec, /permanently redirects|compatibility redirect/);
-  assert.match(roadmap, /Production deployment `d91f2c7` completed successfully/);
+  assert.match(roadmap, /Production deployment `4f1c13c` completed successfully/);
   assert.doesNotMatch(roadmap, /This advanced-product change has not yet been deployed/);
 });
