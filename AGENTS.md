@@ -11,7 +11,7 @@
 - Install: `npm ci`
 - Local development without Supabase: `VEXLE_USE_MEMORY_DB=1 npm run dev`
 - Production build: `npm run build`; serve it with `npm run start`
-- Required local gates: `npm run typecheck`, `npm run content:validate`, `npm test`, and `git diff --check`
+- Required local gate: `npm run verify` (typecheck, content validation, documentation links, tests, production build, and diff check). CI additionally runs `npm run security:audit`.
 
 ## Stack and layout
 
@@ -39,6 +39,6 @@
 
 ## Current direction
 
-- Local implementation is Increment 67 plus the advanced product launch: Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges, social surfaces, ten reviewed country-guide entrances, 90 direct country slugs, password accounts, and the homepage Daily Top 100. Advanced surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is an emergency rollback only.
+- Local implementation is Increment 67 plus the advanced product launch: Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges, social surfaces, twenty reviewed country-guide entrances, 90 direct country slugs, password accounts, and the homepage Daily Top 100. Advanced surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is an emergency rollback only.
 - Each player account uses one username-or-email login identifier plus a password. The identifier is unverified; do not add email delivery, verification codes, magic links, or password-by-email recovery unless the product direction changes explicitly.
 - Next safe work is remote/worktree reconciliation followed by real Supabase migrations, secrets, staging, smoke, rollback, and authorization gates.

@@ -14,16 +14,14 @@ Open [http://localhost:3000](http://localhost:3000). Memory DB mode is for local
 To validate a local change:
 
 ```sh
-npm run typecheck
-npm run content:validate
-npm test
-npm run build
-git diff --check
+npm run verify
 ```
+
+CI also runs `npm run security:audit` against production dependencies.
 
 ## Current status
 
-- The launch surface includes Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges and social features alongside ten reviewed guide entrances, 90 direct `/flags/{country-slug}` pages, password accounts and the homepage Daily Top 100. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback.
+- The current worktree includes Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges and social features alongside twenty reviewed guide entrances, 90 direct `/flags/{country-slug}` pages, password accounts and the homepage Daily Top 100. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback. Production currently contains the first ten reviewed guides; the ten additional guides remain local until this branch is integrated, deployed and live-verified.
 - The chosen login identifier is normalized but unverified. No email provider, verification code, magic link, or email-based reset is part of this release.
 - Login and registration attempts are protected by server-authoritative digest-only rate limits; plaintext passwords are never stored.
 - Local completion is not a production claim. Verify Git, deployment, canonical URLs, cache, database migrations, and live user paths separately.

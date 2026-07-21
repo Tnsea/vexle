@@ -2,12 +2,12 @@
 
 ## Purpose
 
-The homepage `/#daily-ranking` sidebar provides server-scored Daily competition beside the drawing desk. Eligible Draw results are public by default before or after the current visitor completes the UTC Daily. A visitor can explicitly leave the public board. Custom public names are optional; unnamed entries use a bounded rank-local `Player NNN` label and never expose login identifiers. The legacy `/rankings/daily/` path permanently redirects to the homepage anchor and is not a standalone presentation surface.
+The homepage `/#daily-ranking` sidebar provides server-scored Daily competition beside the drawing desk. Eligible Draw results are public by default before or after the current visitor completes the UTC Daily. A visitor can explicitly leave the public board. Custom public names are optional; unnamed entries use a bounded rank-local `Player NNN` label and never expose login identifiers. The retired `/rankings/daily/` document is permanently unavailable with a private no-store 404; it is neither an inner page nor a redirect.
 
 ## Source files
 
 - `src/app/page.tsx`: homepage game/ranking two-column composition.
-- `src/app/rankings/daily/page.tsx`: compatibility redirect to `/#daily-ranking`.
+- `src/lib/release-scope.ts` and `src/proxy.ts`: permanent private no-store 404 for the retired `/rankings/daily/` document.
 - `src/components/DailyRankingBoard.tsx`: UTC refresh, public board and private viewer summary.
 - `src/lib/daily-ranking.ts`: validation, UTC windows, eligibility, sorting and response projection.
 - `src/server/ranking-service.ts`: database orchestration and profile mutation rules.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { NextRequest } from "next/server";
 
@@ -63,6 +63,7 @@ test("homepage ranking is one sidebar-only surface", () => {
   assert.doesNotMatch(ranking, /compact|ranking-hero|<section className="ranking-profile/);
   assert.doesNotMatch(ranking, /\/api\/v1\/rankings\/daily\/profile/);
   assert.match(rankingService, /ADVANCED_SURFACES_ENABLED[\s\S]{0,120}getPublishedPublicProfileUrls/);
+  assert.equal(existsSync(new URL("rankings/daily/page.tsx", appRoot)), false);
 });
 
 test("default runtime serves advanced routes while rollback mode blocks them and permanent retirements stay closed", () => {
@@ -101,4 +102,40 @@ test("default runtime serves advanced routes while rollback mode blocks them and
     if (previous === undefined) delete process.env.NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES;
     else process.env.NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES = previous;
   }
+});
+
+test("current release documents match the deployed default-public homepage ranking contract", () => {
+  const prd = readFileSync(new URL("../docs/PRD.md", import.meta.url), "utf8");
+  const backend = readFileSync(new URL("../docs/BACKEND.md", import.meta.url), "utf8");
+  const roadmap = readFileSync(
+    new URL("../docs/IMPLEMENTATION-ROADMAP.md", import.meta.url),
+    "utf8",
+  );
+  const rankingSpec = readFileSync(
+    new URL("../docs/research/components/daily-ranking.spec.md", import.meta.url),
+    "utf8",
+  );
+  const parityPrd = readFileSync(
+    new URL("../docs/VEXLE-FULL-FEATURE-PARITY-PRD.md", import.meta.url),
+    "utf8",
+  );
+  const currentMatrix = parityPrd.split("### 2.2 功能基线与差距矩阵")[1]?.split("### 2.3 目标信息架构")[0];
+
+  for (const source of [prd, backend, rankingSpec]) {
+    assert.match(source, /Draw[^\n]{0,120}默认公开|default-public/i);
+    assert.doesNotMatch(source, /Draw 访客默认不进入公开榜|两者默认均不公开/);
+  }
+  assert.ok(currentMatrix, "current feature matrix should exist");
+  assert.match(currentMatrix, /应用代码已随 Production `d91f2c7` 部署/);
+  assert.match(currentMatrix, /Account \| 用户名或邮箱标识、密码/);
+  assert.doesNotMatch(
+    currentMatrix,
+    /尚未部署|待上线|仍缺生产部署|部署待完成|生产部署尚未完成|Account \| Google\/Apple/,
+  );
+  assert.doesNotMatch(parityPrd.slice(0, parityPrd.indexOf("### Proposed Solution")), /以上增量均尚未部署/);
+  assert.match(backend, /旧 `\/rankings\/daily` 固定返回 404/);
+  assert.match(rankingSpec, /private no-store 404/);
+  assert.doesNotMatch(rankingSpec, /permanently redirects|compatibility redirect/);
+  assert.match(roadmap, /Production deployment `d91f2c7` completed successfully/);
+  assert.doesNotMatch(roadmap, /This advanced-product change has not yet been deployed/);
 });

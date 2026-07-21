@@ -36,13 +36,23 @@ const launchCountryPresentation: Readonly<Record<string, Readonly<{
 }>>> = {
   br: { pattern: "Diamond and disc", difficulty: "Hard" },
   ca: { pattern: "Maple leaf", difficulty: "Hard" },
+  ch: { pattern: "Freestanding cross", difficulty: "Medium" },
   de: { pattern: "Horizontal tricolor", difficulty: "Easy" },
+  dk: { pattern: "Nordic cross", difficulty: "Medium" },
+  es: { pattern: "Weighted bands and arms", difficulty: "Hard" },
+  fi: { pattern: "Nordic cross", difficulty: "Medium" },
   fr: { pattern: "Vertical tricolor", difficulty: "Easy" },
   gb: { pattern: "Layered crosses", difficulty: "Hard" },
   gr: { pattern: "Cross and stripes", difficulty: "Medium" },
+  ie: { pattern: "Vertical tricolor", difficulty: "Easy" },
   in: { pattern: "Bands and wheel", difficulty: "Hard" },
   it: { pattern: "Vertical tricolor", difficulty: "Easy" },
   jp: { pattern: "Centered disc", difficulty: "Easy" },
+  nl: { pattern: "Horizontal tricolor", difficulty: "Easy" },
+  no: { pattern: "Layered Nordic cross", difficulty: "Hard" },
+  pl: { pattern: "Two horizontal bands", difficulty: "Easy" },
+  se: { pattern: "Nordic cross", difficulty: "Medium" },
+  ua: { pattern: "Two horizontal bands", difficulty: "Easy" },
   us: { pattern: "Stars and stripes", difficulty: "Hard" },
 };
 
@@ -146,7 +156,7 @@ export default function FlagsPage() {
                 <div className="card-body gap-3 p-4 sm:gap-4 sm:p-6">
                   <h2 className="card-title font-serif text-xl sm:text-2xl">Start a Flag Drawing Online</h2>
                   <p className="text-sm text-base-content/70">
-                    Pick one of the ten published country guides, or let practice mode surprise you.
+                    Pick one of the twenty published country guides, or let practice mode surprise you.
                   </p>
                   <CountryFlagPicker
                     countries={publishedCountryFlagPages.map((page) => ({
@@ -185,12 +195,12 @@ export default function FlagsPage() {
           <section className={sectionClass} aria-labelledby="choose-country-title">
             <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
               <div className="max-w-md">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Ten published guides</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Twenty published guides</p>
                 <h2 id="choose-country-title" className="mt-2 font-serif text-4xl">Choose a Country Flag to Draw</h2>
                 <p className="mt-4 text-base-content/75">
                   A useful flag drawing session starts with the right amount of structure. The list
                   moves from bands and a centered disc to crosses, emblems, and layered geometry.
-                  These ten independently reviewed guides are the country pages currently presented
+                  These twenty independently reviewed guides are the country pages currently presented
                   for deliberate selection on Vexle.
                 </p>
               </div>
@@ -330,7 +340,7 @@ export default function FlagsPage() {
             <p className="mt-6 max-w-3xl text-base-content/75">
               Pattern-based flag drawing helps one lesson transfer to the next country. Once you can
               estimate thirds, every tricolor becomes easier to organize. Once you understand an
-              offset cross, related Nordic structures become easier to recall. Use the ten published
+              offset cross, related Nordic structures become easier to recall. Use the twenty published
               country guides above for deliberate selection, or return to the random practice studio
               when you want a new prompt.
             </p>

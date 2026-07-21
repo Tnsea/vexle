@@ -13,21 +13,30 @@ import {
   flagCountryPath,
   flagCountrySlug,
 } from "@/lib/flag-catalog";
+import { exactKeywordOccurrences } from "@/content/country-flags/schema";
 import { validateCountryFlagPages } from "@/content/country-flags/validation.server";
 import sitemap from "@/app/sitemap";
 
 const root = process.cwd();
 
-test("ten country pages satisfy the deterministic word and keyword contract", () => {
+test("twenty country pages satisfy the deterministic word and keyword contract", () => {
   const summaries = validateCountryFlagPages();
-  assert.equal(countryFlagPages.length, 10);
-  assert.equal(summaries.length, 10);
+  assert.equal(countryFlagPages.length, 20);
+  assert.equal(summaries.length, 20);
   assert.deepEqual(countryFlagPages.map((page) => page.code), [
     "gr", "fr", "us", "in", "ca", "gb", "jp", "de", "br", "it",
+    "es", "ch", "se", "no", "dk", "fi", "ie", "nl", "ua", "pl",
   ]);
   for (const summary of summaries) {
     assert.ok(summary.totalWords >= 1200 && summary.totalWords <= 1500, summary.slug);
     assert.ok(summary.density >= 3 && summary.density <= 5, summary.slug);
+  }
+  for (const page of countryFlagPages.slice(10)) {
+    assert.ok(page.metadata.title.length >= 50 && page.metadata.title.length <= 60, `${page.slug} title`);
+    assert.ok(page.metadata.description.length >= 150 && page.metadata.description.length <= 160, `${page.slug} description`);
+    assert.equal(exactKeywordOccurrences(page.metadata.title, page.primaryKeyword), 1, `${page.slug} title keyword`);
+    assert.equal(exactKeywordOccurrences(page.metadata.description, page.primaryKeyword), 1, `${page.slug} description keyword`);
+    assert.equal(exactKeywordOccurrences(page.metadata.h1, page.primaryKeyword), 1, `${page.slug} H1 keyword`);
   }
 });
 
@@ -43,10 +52,20 @@ test("all independently reviewed country pages are published", () => {
     "germany",
     "brazil",
     "italy",
+    "spain",
+    "switzerland",
+    "sweden",
+    "norway",
+    "denmark",
+    "finland",
+    "ireland",
+    "netherlands",
+    "ukraine",
+    "poland",
   ]);
   assert.equal(publishedCountryFlagPages.every((page) => page.status === "published"), true);
   assert.equal(publishedCountryFlagPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
-  assert.equal(publishedCountryFlagPages.every((page) => page.reviewedAt === "2026-07-20"), true);
+  assert.equal(publishedCountryFlagPages.every((page) => page.reviewedAt === "2026-07-20" || page.reviewedAt === "2026-07-21"), true);
   const waveTwoPages = countryFlagPages.filter((page) => page.wave === "wave-2");
   assert.equal(waveTwoPages.every((page) => page.status === "published"), true);
   assert.equal(waveTwoPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
@@ -55,7 +74,9 @@ test("all independently reviewed country pages are published", () => {
   assert.equal(countryUrls.length, publishedCountryFlagPages.length);
   assert.equal(new Set(countryUrls).size, publishedCountryFlagPages.length);
   assert.ok(countryUrls.includes("https://vexle.net/flags/france"));
-  assert.equal(countryUrls.includes("https://vexle.net/flags/sweden"), false);
+  assert.ok(countryUrls.includes("https://vexle.net/flags/sweden"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/spain"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/poland"));
 });
 
 test("every reviewed catalog country uses one clean canonical path", () => {
@@ -84,6 +105,9 @@ test("country route statically exposes the full catalog with canonical SEO metad
   assert.match(source, /"@type": "WebPage"/);
   assert.match(source, /"@type": "WebApplication"/);
   assert.match(source, /createBreadcrumbSchemaNode/);
+  assert.match(source, /twitter:/);
+  assert.match(source, /images: \[\{ url: "\/seo\/og-image\.svg"/);
+  assert.match(source, /dateModified: page\.reviewedAt/);
   assert.doesNotMatch(source, /"@type": "FAQPage"/);
   assert.doesNotMatch(source, /countryFlagReviewLine/);
 });
@@ -92,11 +116,12 @@ test("the flags hub renders country slug links without legacy query redirects", 
   const hub = await readFile(join(root, "src/app/flags/page.tsx"), "utf8");
   const picker = await readFile(join(root, "src/components/CountryFlagPicker.tsx"), "utf8");
   const website = await readFile(join(root, "src/app/flag-drawing-website/page.tsx"), "utf8");
+  const readme = await readFile(join(root, "README.md"), "utf8");
   assert.match(hub, /countries=\{publishedCountryFlagPages\.map/);
   assert.match(hub, /href: `\/flags\/\$\{page\.slug\}`/);
   assert.doesNotMatch(hub, /countries=\{flagCatalog\.map/);
   assert.match(hub, /const launchCountries = publishedCountryFlagPages/);
-  assert.match(hub, /Choose a Country Flag to Draw|Ten published guides/);
+  assert.match(hub, /Choose a Country Flag to Draw|Twenty published guides/);
   assert.doesNotMatch(hub, /Country Flag Practice Guides|country-guides-title/);
   assert.match(picker, /localeCompare\(right\.country, "en"/);
   assert.match(picker, /placeholder="Search countries"/);
@@ -112,9 +137,13 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.doesNotMatch(hub, /name="country"/);
   assert.doesNotMatch(hub, /flags\?country=/);
   assert.doesNotMatch(website, /flags\?country=/);
+  assert.match(website, /adds twenty reviewed country choices/);
+  assert.doesNotMatch(website, /adds ten launch-country choices/);
+  assert.match(readme, /twenty reviewed guide entrances/);
+  assert.doesNotMatch(readme, /ten reviewed guide entrances/);
 });
 
-test("all ten long-form bodies live in separate server-selected modules", async () => {
+test("all twenty long-form bodies live in separate server-selected modules", async () => {
   for (const page of countryFlagPages) {
     const source = await readFile(join(root, `src/content/country-flags/${page.slug}.ts`), "utf8");
     assert.match(source, new RegExp(`slug: "${page.slug}"`));

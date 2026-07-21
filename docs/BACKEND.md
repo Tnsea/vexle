@@ -1,6 +1,6 @@
 # Vexle 后端交付说明
 
-- 实施基线：Increment 67 + Advanced Product Launch（UTC Daily Draw Top 100、密码账户、国家 slug/索引边界及高级页面/API 默认开放；真实 Supabase、生产凭据、Mexico 授权与部署仍待完成）
+- 实施基线：Deployed Increment 67 + Advanced Product Launch（Production `d91f2c7` 已开放 UTC Daily Draw Top 100、密码账户、国家 slug 及高级页面/API；新增十个审核指南仍待集成/部署；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收仍待完成）
 - 最后更新：2026-07-21
 - Increment 36 唯一权威契约：`docs/research/components/draw-challenge-rematch.spec.md`
 - Increment 37 唯一权威契约：`docs/research/components/draw-challenge-chain-history.spec.md`
@@ -37,11 +37,13 @@
 
 > **当前玩家账户覆盖（2026-07-20）：** 对外玩家界面只收集一个“用户名或邮箱”登录标识和密码，注册与登录共用该标识；标识不验证，不接邮件服务，不发送验证码，也不提供邮件找回。密码只保存随机盐、版本化 scrypt 哈希；返回登录复用 `account-merge-v2` 合并游客进度。注册/登录使用 HMAC 摘要键的数据库权威速率限制，原始标识/IP 不写入限制表。玩家 OAuth 路由固定返回 404；既有 identity 与恢复哈希仅作历史兼容，运营者身份域不受影响。
 
-> **默认运行范围：** Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交及相关 API 默认开放；`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 仅作为紧急回滚。当前目录使用 90 面 `flag-model-v4`；国家发布门禁仍可独立排除具体国家。玩家 OAuth、独立 Daily 排行内页与 Mexico 门禁不受高级开关影响，继续 fail closed。本地实现仍不等于真实 Supabase 或生产部署完成。
+> **默认运行范围：** Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交及相关 API 默认开放；`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 仅作为紧急回滚。当前目录使用 90 面 `flag-model-v4`；国家发布门禁仍可独立排除具体国家。玩家 OAuth、独立 Daily 排行内页与 Mexico 门禁不受高级开关影响，继续 fail closed。应用已经部署，但这不等于真实 Supabase 增量迁移、权限、容量、凭据、staging、rollback 与端到端生产数据验收已经完成。
+
+> **当前发布解释：** 应用路由已在 Production `d91f2c7` 部署并可访问。下文 Increment 的“尚未部署”是增量完成当日的历史状态，现役发布事实以 `docs/IMPLEMENTATION-ROADMAP.md` 为准。
 
 ## 当前范围
 
-当前后端覆盖 UTC 每日题、随机练习题、Practice Skip、防剧透结构提示、`spatial-colour-v4` 服务端 core/semantic 评分与持久化解释、当前 90 面 `flag-model-v4` canonical SHA-256 来源及历史 `flag-model-v3` / `flag-model-v2` / `flag-model-v1` 精确解析、版本化 Grade、每日结果幂等、刷新恢复、Today/Best/Streak、个人最佳、同模型当天百分位、下一次 Daily 的服务器时间，以及彼此隔离的 Draw 0–100、Recall 0–450 与 Classic Build Stats。Build Stats 包含 All/Daily/Practice/Packs/Archive、四周期、连续 30 个 UTC 日、当前周、七档尝试分布、严格来源重算、签名快照私密历史和本地聚合分享。系统另有默认公开且可 opt-out 的 Draw Daily Ranking、独立 opt-in 的 Daily Recall Ranking、匿名数据删除，以及 Draw 与 Recall 两套签名分享。v4 将结构图形、关键徽记和纯装饰拆为独立语义并使用自适应一对一匹配；历史 v1–v3 结果保留原值。`recall-v1`、`classic-build-v1` 已支持 Daily、Practice、Pack 与已解锁 Archive 日期，并冻结精确模型来源；Recall 完成态另有纯只读、UTC 重置前字段级净化的 Share Center。`growth-v2` 统一处理有效游玩、服务器安全随机判定、12 步保底、新手 Pack、待领取候选、Archive Key 和访问授权。Packs 列表/详情、服务端授权消费、Pack Draw/Recall/Build、85 分 Sticker、全册 Trophy 与 Pack 分享均已接通；当前 89 面完整游戏模型分布在 5 个 Open Pack 与 7 个 Growth Pack。Archive 已支持从 2020-01-01 到昨日的全历史月份/状态/搜索、精选日期与稳定续载；一次永久解锁覆盖 Historical Draw、Recall 与 Build，三种玩法各自恢复和复看。Historical Recall/Build 均不进入当前竞赛或成长，Build 以 `archive_no_growth` 终态明确记录零权益。当前玩家账户通过一个用户名或邮箱登录标识加密码连接规范账户，并保留跨浏览器会话、无指纹设备列表、单设备撤销、JSON 导出和全账户删除；玩家 OAuth 路由已停用，旧 identity、恢复码与 Apple 数据类型仅在服务端兼容。World Map 已从规范 Draw 结果派生 247 个实体，其中 89 个当前可玩；私密 Gallery 已接入 Visible/Hidden、稳定 revision 游标分页、逐项隐藏/恢复、1–24 张选择 ZIP、同会话 WebP 缩略图与原图所有权校验，Sticker 装备和 Trophy 收藏架也已经接入。密码账户的新标识迁移仍须在真实 Supabase staging 编译、执行并验证，生产部署尚未进行。产品保持零商业化：分享、查看 Stats/排行/私密历史、Gallery 浏览/隐藏/恢复/导出、加入或退出公开榜、下载、邀请、OAuth 与 Historical Build 操作不产生成长步数、概率、保底、Archive Key、Sticker、Trophy 或 Pack 权益，权益只来自合资格有效游玩。
+当前后端覆盖 UTC 每日题、随机练习题、Practice Skip、防剧透结构提示、`spatial-colour-v4` 服务端 core/semantic 评分与持久化解释、当前 90 面 `flag-model-v4` canonical SHA-256 来源及历史 `flag-model-v3` / `flag-model-v2` / `flag-model-v1` 精确解析、版本化 Grade、每日结果幂等、刷新恢复、Today/Best/Streak、个人最佳、同模型当天百分位、下一次 Daily 的服务器时间，以及彼此隔离的 Draw 0–100、Recall 0–450 与 Classic Build Stats。Build Stats 包含 All/Daily/Practice/Packs/Archive、四周期、连续 30 个 UTC 日期、当前周、七档尝试分布、严格来源重算、签名快照私密历史和本地聚合分享。系统另有默认公开且可 opt-out 的 Draw Daily Ranking、独立 opt-in 的 Daily Recall Ranking、匿名数据删除，以及 Draw 与 Recall 两套签名分享。v4 将结构图形、关键徽记和纯装饰拆为独立语义并使用自适应一对一匹配；历史 v1–v3 结果保留原值。`recall-v1`、`classic-build-v1` 已支持 Daily、Practice、Pack 与已解锁 Archive 日期，并冻结精确模型来源；Recall 完成态另有纯只读、UTC 重置前字段级净化的 Share Center。`growth-v2` 统一处理有效游玩、服务器安全随机判定、12 步保底、新手 Pack、待领取候选、Archive Key 和访问授权。Packs 列表/详情、服务端授权消费、Pack Draw/Recall/Build、85 分 Sticker、全册 Trophy 与 Pack 分享均已接通；当前 89 面完整游戏模型分布在 5 个 Open Pack 与 7 个 Growth Pack。Archive 已支持从 2020-01-01 到昨日的全历史月份/状态/搜索、精选日期与稳定续载；一次永久解锁覆盖 Historical Draw、Recall 与 Build，三种玩法各自恢复和复看。Historical Recall/Build 均不进入当前竞赛或成长，Build 以 `archive_no_growth` 终态明确记录零权益。当前玩家账户通过一个用户名或邮箱登录标识加密码连接规范账户，并保留跨浏览器会话、无指纹设备列表、单设备撤销、JSON 导出和全账户删除；玩家 OAuth 路由已停用，旧 identity、恢复码与 Apple 数据类型仅在服务端兼容。World Map 已从规范 Draw 结果派生 247 个实体，其中 89 个当前可玩；私密 Gallery 已接入 Visible/Hidden、稳定 revision 游标分页、逐项隐藏/恢复、1–24 张选择 ZIP、同会话 WebP 缩略图与原图所有权校验，Sticker 装备和 Trophy 收藏架也已经接入。应用代码已部署；密码账户的新标识迁移仍须在真实 Supabase staging 编译、执行并验证，且尚无完整生产迁移凭证。产品保持零商业化：分享、查看 Stats/排行/私密历史、Gallery 浏览/隐藏/恢复/导出、加入或退出公开榜、下载、邀请、OAuth 与 Historical Build 操作不产生成长步数、概率、保底、Archive Key、Sticker、Trophy 或 Pack 权益，权益只来自合资格有效游玩。
 
 Increment 43 新增 `party-draw-v1` 私密实时 Draw Battle：Host 加最多五位朋友可通过高熵邀请或八位短码明确加入，2–6 位 Ready 玩家使用同一冻结旗帜完成最多十轮、每轮 90 秒的服务器权威绘画与评分。所有玩家从 100 Health/0 Points 开始；最高分得 1 Point，其他玩家按分差扣 Health，0 Health 淘汰，终局按 Points、Health、最近轮分和稳定加入序排序，唯一存活者始终获胜。HTTP mutation 配合有序 SSE 通知，刷新/断线恢复不会创建座位、提交、推进或发放 Growth；草稿和未锁定作品只对本人可见。Party 结果不进入通用 result、Stats、排行、Gallery、Map、Replay、分享或收藏，只有至少一次有效服务器评分提交的完整参赛者在比赛 completed 时各获得一次幂等 `sourceType="party"` Growth 来源。
 
@@ -199,7 +201,7 @@ Increment 41 新增 `friend-invite-v1`：只有连接恢复档案的 canonical o
 | GET | `/api/v1/stats/recall/analysis?mode=all|daily|practice|packs&limit=8&cursor=…` | 获取规范会话的私密 Recall 逐轮/逐旗/逐 Pack 聚合与签名快照分页历史 |
 | GET | `/api/v1/stats/build/history?mode=all|daily|practice|packs|archive&limit=8&cursor=…` | 获取规范 owner 严格重算后的私密 Build 历史；Archive 保留历史题日并按完成日计入周期，`limit` 为 1–24，游标签名绑定 owner/范围/页大小/快照/源摘要 |
 | GET | `/api/v1/rankings/daily[?period=today]` | 获取公开 UTC Today Draw Top 100、完整有效/公开人数、服务器重置时间，以及完成后当前访客可见的私密名次；其他周期返回 400 |
-| PATCH | `/api/v1/rankings/daily/profile` | 完成 Daily 后设置共享 Display Name，并以 Draw consent 加入或退出公开榜 |
+| PATCH | `/api/v1/rankings/daily/profile` | 可选设置共享 Display Name，并明确退出或重新加入默认公开的 Draw 榜；不要求先完成 Daily |
 | GET | `/api/v1/rankings/recall?period=today|7-days` | 获取严格完整性校验、完成前锁定的 Today / Last 7 Days Daily Recall Ranking 与私密名次 |
 | PATCH | `/api/v1/rankings/recall/profile` | 完成有效 Daily Recall 后以独立 consent 加入 Recall 榜，或随时退出公开榜 |
 | GET | `/api/v1/account/me` | 返回当前浏览器的恢复档案状态与规范数据摘要 |
@@ -459,7 +461,7 @@ Build 私密历史复用同一严格 loader，但不返回原始 template/colors
 
 Draw Daily Ranking 仅支持当前 UTC `today`；无参数与 `period=today` 等价，`7-days` 和其他周期返回 `400 INVALID_RANKING_PERIOD`。有效 Draw 成绩默认公开，玩家可明确退出；自定义 Display Name 可空，空值使用只在当前响应排名中生成的 `Player NNN`，不得回退到用户名、邮箱、session 或账户标识。公开行的成绩、Grade、Streak、可选 Sticker/Profile 与最多 100 行排序对所有访客可见，不要求当前访客先完成 Daily；`participantCount` 与 `publicEntryCount` 覆盖完整合法池。未完成当天合资格 Daily 时，`puzzle`、访客成绩、Grade 与私密名次仍被遮蔽；完成后才返回当天国家和本人字段。排序按分数降序、有效完成时间升序和内部稳定会话键；只纳入当前评分版本、确定性当日旗帜、有效模型来源、Daily publication gate 且 `created_at` 落在对应 UTC `date_key` 内的 Daily。响应以 `generatedAt + nextDailyAt` 驱动跨 UTC 自动换榜。Recall 与 Private League 的七日榜保持独立契约。
 
-Draw 访客默认不进入公开榜。设置两榜共享的 Display Name 并加入 Draw 榜需要完成当天 Daily、明确 `visible: true`，并经过 3–20 字符、Unicode 归一化、允许字符、URL/保留/冒充词检查。规范键大小写无关唯一；取消 Draw 可见性后分数仍参与访客自己的私密名次与百分位，但名称和结果不再出现在 Draw 公开行，也不会自动改变 Recall consent。API 永不返回内部会话键或精确完成时间。
+Draw 访客默认进入公开榜，不要求先完成当天 Daily，也不要求先设置名称；空名称在每次响应中投影为不含登录标识的 `Player NNN`。玩家可随时以 `visible: false` 明确退出，也可用 `visible: true` 重新加入；可选的两榜共享 Display Name 必须通过 3–20 字符、Unicode 归一化、允许字符、URL/保留/冒充词检查，规范键大小写无关唯一。退出后成绩仍参与访客自己的私密名次与百分位，但名称和结果不再出现在 Draw 公开行，也不会自动改变 Recall consent。API 永不返回内部会话键或精确完成时间。
 
 Daily Recall Ranking 使用独立 `/rankings/recall` 页面和 `recall_ranking_visible` consent，支持 `today` 与 `7-days`，不读取 Draw 的 `ranking_visible` 自动公开 Recall 成绩。加入前必须已完成当天有效 Daily Recall 并设置合法共享 Display Name；退出公开榜可在任何时刻执行，无需再次完成 Daily Recall。Today 依次按总 points 降序、三轮总响应时间升序、完成时间升序和内部稳定键排序；七日榜依次按总 points、完成天数、平均 points、最后完成时间和内部稳定键排序。公开榜最多返回 50 行，公开字段只包含名次、Display Name、聚合 points、完成天数、Recall Rank、Streak、是否当前访客，以及可空且经服务器验证的已装备 Sticker；内部 ID、逐轮答案、模板、颜色、精确响应时间与完成时间不出现在公开投影中。
 

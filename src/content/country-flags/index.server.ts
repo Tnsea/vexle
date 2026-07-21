@@ -1,11 +1,21 @@
 import { brazilFlagPage } from "./brazil";
 import { canadaFlagPage } from "./canada";
+import { denmarkFlagPage } from "./denmark";
+import { finlandFlagPage } from "./finland";
 import { franceFlagPage } from "./france";
 import { germanyFlagPage } from "./germany";
 import { greeceFlagPage } from "./greece";
 import { indiaFlagPage } from "./india";
+import { irelandFlagPage } from "./ireland";
 import { italyFlagPage } from "./italy";
 import { japanFlagPage } from "./japan";
+import { netherlandsFlagPage } from "./netherlands";
+import { norwayFlagPage } from "./norway";
+import { polandFlagPage } from "./poland";
+import { spainFlagPage } from "./spain";
+import { swedenFlagPage } from "./sweden";
+import { switzerlandFlagPage } from "./switzerland";
+import { ukraineFlagPage } from "./ukraine";
 import { unitedKingdomFlagPage } from "./united-kingdom";
 import { unitedStatesFlagPage } from "./united-states";
 import type { CountryFlagPage } from "./schema";
@@ -21,6 +31,16 @@ export const countryFlagPages = Object.freeze([
   germanyFlagPage,
   brazilFlagPage,
   italyFlagPage,
+  spainFlagPage,
+  switzerlandFlagPage,
+  swedenFlagPage,
+  norwayFlagPage,
+  denmarkFlagPage,
+  finlandFlagPage,
+  irelandFlagPage,
+  netherlandsFlagPage,
+  ukraineFlagPage,
+  polandFlagPage,
 ] satisfies readonly CountryFlagPage[]);
 
 export const publishedCountryFlagPages = Object.freeze(

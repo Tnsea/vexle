@@ -27,7 +27,7 @@ The SERP does not have a page-type consensus above 60%. It is best treated as a 
 
 ### Proposed Solution
 
-Create `/flags/` as Vexle's central flag drawing hub. The page will let visitors choose a country or start a random memory challenge above the fold, use the existing Vexle drawing tools, reveal and score the result, then continue through a 1,200–1,500-word guide, ten country pages, pattern-led practice paths, and original drawing examples.
+Create `/flags/` as Vexle's central flag drawing hub. The page lets visitors choose a country or start a random memory challenge above the fold, use the existing Vexle drawing tools, reveal and score the result, then continue through a 1,200–1,500-word guide, twenty country pages, pattern-led practice paths, and original drawing examples.
 
 ### Success Criteria
 
@@ -127,7 +127,7 @@ As an inspiration browser, I want to see authentic examples so that I understand
 | 2 | Hero and quick start | 70–90 words | Confirm query match and start play | Random challenge or country select |
 | 3 | Interactive drawing workspace | 70–90 words of UI copy | Complete the primary task | Draw, undo, clear, submit |
 | 4 | Reveal and score | 50–70 words | Reward and continue | Retry, country page, Daily |
-| 5 | Choose a country flag | 90–110 words | Browse ten launch challenges | Country cards and search |
+| 5 | Choose a country flag | 90–110 words | Browse twenty reviewed challenges | Country cards and search |
 | 6 | How flag drawing works | 120–140 words | Satisfy beginner tutorial intent | Three steps and How to Play link |
 | 7 | Flag drawing tools | 130–150 words | Explain the online-tool value | Tool demo and canvas return CTA |
 | 8 | Easy flags to draw first | 150–170 words | Serve beginner and ideas intent | Japan, France, Germany, Sweden cards |
@@ -234,7 +234,7 @@ Metadata occurrences support relevance but are excluded from visible-copy densit
 | Destination | Placement | Preferred anchor |
 |---|---|---|
 | `/` | Hero secondary CTA and result state | `Play today's Vexle flag` |
-| Ten published country pages | Country grid and results | Country-specific phrases |
+| Twenty published country pages | Country grid and results | Country-specific phrases |
 | `/packs/flag-foundations/` | Beginner and result sections | `Flag Foundations` |
 | `/` | Three-step section | `How to play Vexle` |
 | `/` | Scoring section | `How Vexle scoring works` |
@@ -357,13 +357,13 @@ Do not add aggregate ratings, reviews, download counts, or author credentials th
 
 - Build the hero, random challenge, country selector, canvas, reveal, and score path.
 - Publish reviewed metadata, headings, 1,200–1,500 words of guide content, FAQ, and self-canonical.
-- Add ten country cards but link only the country pages that are live.
+- Add twenty country cards but link only the country pages that are live.
 - Add inbound links from homepage, navigation, footer, Packs, and How to Play.
 - Add sitemap entry, structured data, analytics, and QA checks.
 
 #### v1.1: Ten country pages
 
-- Publish the ten country pages with self-canonicals and unique content.
+- Publish the twenty country pages with self-canonicals and unique content.
 - Activate all country-card and result-state links.
 - Add reciprocal links from country pages and Flag Foundations back to `/flags/`.
 
