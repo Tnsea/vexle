@@ -26,8 +26,6 @@ import type {
   DailyRankingResponse,
 } from "@/types/api";
 
-const DAY_MS = 86_400_000;
-
 export class RankingServiceError extends Error {
   constructor(
     public status: number,
@@ -175,33 +173,12 @@ export async function updateDailyRankingProfile(
       throw error;
     }
   }
-  const today = utcDateKey(now);
-  const todayStartsAt = Date.parse(`${today}T00:00:00.000Z`);
-  const todayResult = await database.findDailyResult(sessionId, today);
-  if (
-    !todayResult ||
-    todayResult.date_key !== today ||
-    todayResult.created_at < todayStartsAt ||
-    todayResult.created_at >= todayStartsAt + DAY_MS ||
-    todayResult.created_at > now.getTime() ||
-    todayResult.algorithm_version !== SCORE_ALGORITHM_VERSION ||
-    !belongsToPublishedDailyRanking({
-      date_key: todayResult.date_key,
-      flag_code: todayResult.flag_code,
-      flag_model_version: todayResult.flag_model_version ?? null,
-      canonical_asset_hash: todayResult.canonical_asset_hash ?? null,
-    })
-  ) {
-    throw new RankingServiceError(
-      409,
-      "DAILY_REQUIRED",
-      "Complete today's Daily before joining the public ranking.",
-    );
-  }
 
-  let displayName: string;
+  let displayName: string | null = null;
   try {
-    displayName = normalizePublicDisplayName(input.displayName);
+    if (input.displayName.trim()) {
+      displayName = normalizePublicDisplayName(input.displayName);
+    }
   } catch (error) {
     if (error instanceof DisplayNameValidationError) {
       throw new RankingServiceError(400, error.code, error.message);
@@ -212,7 +189,7 @@ export async function updateDailyRankingProfile(
   try {
     const profile = await database.updateRankingProfile(sessionId, {
       display_name: displayName,
-      display_name_key: publicDisplayNameKey(displayName),
+      display_name_key: displayName ? publicDisplayNameKey(displayName) : null,
       ranking_visible: input.visible,
     });
     return {

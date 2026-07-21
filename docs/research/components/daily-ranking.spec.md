@@ -2,27 +2,29 @@
 
 ## Purpose
 
-The homepage `/#daily-ranking` sidebar provides privacy-first competition for server-scored Daily results beside the drawing desk. A visitor can always keep their result private; completing the current UTC Daily unlocks the board, and appearing under a public name requires a separate explicit opt-in. The legacy `/rankings/daily/` path permanently redirects to the homepage anchor and is not a standalone presentation surface.
+The homepage `/#daily-ranking` sidebar provides server-scored Daily competition beside the drawing desk. Eligible Draw results are public by default before or after the current visitor completes the UTC Daily. A visitor can explicitly leave the public board. Custom public names are optional; unnamed entries use a bounded rank-local `Player NNN` label and never expose login identifiers. The legacy `/rankings/daily/` path permanently redirects to the homepage anchor and is not a standalone presentation surface.
 
 ## Source files
 
 - `src/app/page.tsx`: homepage game/ranking two-column composition.
 - `src/app/rankings/daily/page.tsx`: compatibility redirect to `/#daily-ranking`.
-- `src/components/DailyRankingBoard.tsx`: locked/unlocked states, UTC refresh, board and public-name controls.
+- `src/components/DailyRankingBoard.tsx`: UTC refresh, public board and private viewer summary.
 - `src/lib/daily-ranking.ts`: validation, UTC windows, eligibility, sorting and response projection.
 - `src/server/ranking-service.ts`: database orchestration and profile mutation rules.
 - `src/app/api/v1/rankings/daily/route.ts`: Today-only read API.
 - `src/app/api/v1/rankings/daily/profile/route.ts`: protected public-profile mutation.
 - `supabase/migrations/202607170003_daily_ranking_profiles.sql`: visitor profile fields and ranking indexes.
+- `supabase/migrations/202607210003_daily_ranking_default_public.sql`: Draw default-public backfill/default and Recall-only nickname trigger guard.
 
-## Spoiler and privacy contract
+## Public board and privacy contract
 
-- Before the viewer completes today’s Daily, the API may return `participantCount` but must return `puzzle: null`, `entries: []`, no score/Grade, and no private position.
-- After completion, the country and ranking become visible for the current UTC date.
+- Default-public rows expose bounded rank, optional custom Display Name or rank-local anonymous label, score, Grade, Streak, optional Sticker and optional public Profile link to every visitor, including visitors who have not completed today’s Daily.
+- Before the viewer completes today’s Daily, the API must return `puzzle: null`, no viewer score/Grade, and no private position. The public rows remain visible.
+- After completion, the country and the viewer's private result summary become visible for the current UTC date.
 - Anonymous session IDs, result IDs, drawings, exact completion times, email and OAuth names are never part of the response.
 - A visitor not opted into the public board still receives `privatePosition`; only that visitor’s HttpOnly session can request it.
-- Public names are optional, 3–20 characters, NFKC-normalized and case-insensitively unique. URLs, unsupported characters, reserved roles, product impersonation and a baseline blocked-word set are rejected.
-- Unchecking visibility removes the row from the public board. Deleting browser game data deletes the session profile and results together.
+- Custom public names are optional, 3–20 characters, NFKC-normalized and case-insensitively unique. URLs, unsupported characters, reserved roles, product impersonation and a baseline blocked-word set are rejected. Login usernames, email-shaped identifiers and account credentials are never used as fallback labels.
+- Unchecking visibility removes the row from the public board. New sessions default to visible; the default-public migration publishes only existing unnamed default-state sessions and preserves named explicit opt-outs. Deleting browser game data deletes the session profile and results together.
 
 ## Ranking rules
 
@@ -34,7 +36,7 @@ Today sorting:
 2. valid completion time ascending;
 3. internal stable session key, never exposed.
 
-The public response is capped to the first 100 rows. `participantCount` covers the full valid cohort and `publicEntryCount` reports every opt-in entry even when more than 100 exist. A viewer outside the public Top 100 still receives their all-player `privatePosition`. Streak is computed from provenance-valid Daily date continuity and Practice never contributes.
+The public response is capped to the first 100 rows. `participantCount` covers the full valid cohort and `publicEntryCount` reports every default-public or explicitly public entry even when more than 100 exist. A completed viewer outside the public Top 100 still receives their all-player `privatePosition`. Streak is computed from provenance-valid Daily date continuity and Practice never contributes.
 
 `GET /api/v1/rankings/daily` and `?period=today` return the same Today projection. `period=7-days` and every other period fail with `400 INVALID_RANKING_PERIOD`; Recall and Private League retain their independent seven-day contracts.
 
@@ -44,17 +46,11 @@ The public response is capped to the first 100 rows. `participantCount` covers t
 DailyRankingBoard (sticky desktop sidebar beside the drawing desk)
 ├── compact editorial heading + server-scored status Card
 ├── Today UTC status + manual refresh Button
-├── locked Card OR unlocked content
-│   ├── spoiler-unlocked Alert
-│   ├── summary Stats
-│   ├── public ranking Table (desktop)
-│   ├── public ranking List (mobile)
-│   └── public-name Card
-│       ├── Input
-│       ├── opt-in Checkbox
-│       ├── save Button
-│       └── status Alert
-└── privacy footnote
+└── public ranking List
+    ├── public rank, Display Name and optional Sticker/Profile
+    ├── Grade and Streak
+    ├── score
+    └── current viewer's private summary when completed
 ```
 
 ## Responsive behavior
@@ -66,8 +62,8 @@ DailyRankingBoard (sticky desktop sidebar beside the drawing desk)
 
 ## Verified states
 
-- Empty/unfinished visitor with zero public information.
-- Unfinished visitor while another public result exists: count is visible, name/country/score remain absent.
+- Empty/unfinished visitor with zero public entries.
+- Unfinished visitor while another public result exists: public name and score are visible, while country and the viewer's private result remain absent.
 - Two completed visitors with equal scores: earlier valid completion ranks first.
 - Current visitor private placement, join, reserved-name rejection, leave and rejoin.
 - Public Top 100 cap with full public/participant counts and an out-of-board private viewer placement.

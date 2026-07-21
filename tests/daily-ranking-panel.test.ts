@@ -35,6 +35,7 @@ test("Daily Ranking renders privacy, Top 100, refresh, and loading semantics bef
   assert.match(source, /resetDeadlineRef/);
   assert.match(source, /setData\(null\);\s*void loadRanking\(\)/);
   assert.doesNotMatch(source, /compact|ranking-hero|<section className="ranking-profile/);
+  assert.doesNotMatch(source, /Daily ranking locked|Finish today&apos;s Daily to unlock/);
   assert.doesNotMatch(source, /\/api\/v1\/rankings\/daily\/profile/);
   assert.match(source, /addEventListener\("vexle:daily-ranking-refresh"/);
   assert.match(gameSource, /dispatchEvent\(new Event\("vexle:daily-ranking-refresh"\)\)/);
@@ -69,8 +70,17 @@ test("Daily Ranking shows the viewer's private rank even outside the public Top 
   assert.match(html, /#101/);
   assert.match(html, /44% · Grade D/);
 
-  const lockedHtml = renderToStaticMarkup(createElement(ViewerRankingSummary, {
-    data: { ...data, locked: true },
+  const incompleteHtml = renderToStaticMarkup(createElement(ViewerRankingSummary, {
+    data: {
+      ...data,
+      viewer: {
+        ...data.viewer,
+        completedToday: false,
+        privatePosition: null,
+        score: null,
+        grade: null,
+      },
+    },
   }));
-  assert.equal(lockedHtml, "");
+  assert.equal(incompleteHtml, "");
 });

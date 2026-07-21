@@ -71,7 +71,6 @@ function RankingRows({ entries }: { entries: DailyRankingEntry[] }) {
 
 export function ViewerRankingSummary({ data }: { data: DailyRankingResponse }) {
   if (
-    data.locked ||
     data.viewer.privatePosition === null ||
     data.viewer.score === null ||
     data.viewer.grade === null
@@ -221,24 +220,12 @@ export function DailyRankingBoard() {
             </div>
           )}
 
-          {data.locked ? (
-            <div className="ranking-sidebar-state" aria-label="Daily ranking locked">
-              <strong>Finish today&apos;s Daily to unlock the ranking.</strong>
-              <p>
-                {data.participantCount} valid{" "}
-                {data.participantCount === 1 ? "player has" : "players have"} finished.
-              </p>
-            </div>
-          ) : (
-            <>
-              <div className="ranking-sidebar-meta">
-                <span>{periodLabel(data)}</span>
-                <span>{data.publicEntryCount} public</span>
-              </div>
-              <ViewerRankingSummary data={data} />
-              <RankingRows entries={data.entries} />
-            </>
-          )}
+          <div className="ranking-sidebar-meta">
+            <span>{periodLabel(data)}</span>
+            <span>{data.publicEntryCount} public</span>
+          </div>
+          <ViewerRankingSummary data={data} />
+          <RankingRows entries={data.entries} />
         </div>
       )}
     </section>

@@ -1,6 +1,6 @@
 # Vexle 竞品完整功能对齐产品需求文档（PRD）
 
-- 文档版本：3.1 Full Feature Parity — Increment 67 / UTC Daily Draw Top 100（Draw 排行已收口为随每日旗帜切换的 UTC Today Top 100、主动公开昵称和私密全池名次；真实 Supabase、生产凭据、Mexico 授权与部署仍待完成）
+- 文档版本：3.1 Full Feature Parity — Increment 67 / UTC Daily Draw Top 100（Draw 排行已收口为随每日旗帜切换的 UTC Today Top 100、玩家默认公开且可退出、匿名榜名和私密全池名次；Mexico 仍受授权门禁约束）
 - 编写日期：2026-07-20
 - 当前产品：https://vexle.net/
 - 功能参考：https://vexle.org/
@@ -132,7 +132,7 @@ Increment 66 更新内容运营 v1.6：Editor 可把 exact approved intake 转�
 | Account | Google/Apple、跨设备同步、用户名、删除 | Increment 56 完整本地验收通过，尚未部署 | 已有可选恢复档案、合并预览/确认、规范数据并集、导出/删除、恢复码轮换、无指纹设备列表、单设备撤销、独立 Public Profile consent/lifecycle，以及 feature-flagged Google/Apple PKCE/state、显式 review/merge、冲突拒绝和退出；仍缺真实 provider/Supabase staging、生产回调与主数据迁移门禁 | Phase 3 |
 | Public Profile | 明确发布、聚合进度、可轮换/下线、举报 | Increment 50 完整本地验收通过，尚未部署 | 已有恢复档案前置、独立 Display Name/consent、严格 Draw/Recall/Map/Sticker/Trophy 白名单、排行/Friend/League 入口、Report-only Safety、rotate/unpublish/republish、merge/export/delete、noindex/no-analytics 与桌面/移动验收；仍缺真实 Supabase、公开搜索/feed、运营审核和部署 | Phase 3–4 |
 | Gallery | Daily 与 Pack 作品，一旗一张最新版，Party 不进入 | 部分实现 | 本地已有私密 Gallery、Daily/Archive 日期保留、Practice/Pack 最新作品、筛选、revision 绑定签名游标、同会话 WebP 缩略图、所有权原图、Visible/Hidden、逐项隐藏/恢复、1–24 张选择 ZIP 和单结果分享；Public Profile 只展示聚合与当前收藏，不公开 Gallery 作品；仍缺对象存储后台缩略图持久化与生产容量证据 | Phase 3 |
-| Daily Ranking | 当天成绩、未完成状态、公开昵称排行 | Increment 67 已完成 Draw UTC Today Top 100；Increment 50 已接 Public Profile | Draw 仅保留 UTC Today，并作为首页绘图工具台右侧的 sticky List 展示；当前算法/模型/发布门禁的合法 Daily 全池私密排名，公开 opt-in 最多 100 行，并按服务器 `nextDailyAt` 自动换榜。旧 `/rankings/daily/` 只重定向首页锚点；Recall 继续提供 Today / Last 7 Days、完整三轮重算、独立 opt-in、字段白名单和随时 unpublish。共享 Display Name 不共享 consent，已发布 Profile 行提供独立链接。仍缺风控审核和生产容量证据 | Phase 1–4 |
+| Daily Ranking | 当天成绩、未完成状态、公开昵称排行 | Increment 67 已完成 Draw UTC Today Top 100；Increment 50 已接 Public Profile | Draw 仅保留 UTC Today，并作为首页绘图工具台右侧的 sticky List 展示；当前算法/模型/发布门禁的合法 Daily 玩家默认进入公开榜，最多返回 100 行，未设置昵称时使用非识别性的 `Player NNN`，并按服务器 `nextDailyAt` 自动换榜。玩家可随时 opt-out；旧 `/rankings/daily/` 只重定向首页锚点。Recall 继续提供 Today / Last 7 Days、完整三轮重算、独立 opt-in、字段白名单和随时 unpublish。仍缺风控审核和生产容量证据 | Phase 1–4 |
 | Play Rewards | 有效游玩提升解锁概率、保底、Growth Packs、Archive Keys | 部分实现 | 本地已有统一账本、CSPRNG、12 步保底、6 步新手 Pack、5 次 Archive Key、候选领取、Pack/Archive 消费、规范账户合并、Bounty 来源与独立 `/growth/` 总览；合法 Challenge/Rematch completion 继续使用 capped Practice-family source，Party Draw/Recall completed 为每位至少一次有效提交者各计一次共享 Party 来源，所有读取/分享/邀请零权益。仍缺运营纠错；Growth Hub 本地浏览器验收已完成，staging 与部署待完成 | Phase 3 |
 | Archive Discovery & Play | 全历史月份跳转、安全搜索、状态筛选、精选日期、渐进加载，以及一次解锁后的 Draw/Recall/Build | Increment 58–60 完整本地验收通过，尚未部署 | 已覆盖 `2020-01-01` 至昨日、30 条首屏、月份/状态/精确日期、仅已揭晓国家搜索、3 条版本化精选、稳定续载，以及已解锁日期唯一 Historical Recall/Build 的 Start/Resume/Review、Archive 私密 Stats/历史和零成长边界。仍缺真实 Supabase 大历史容量/P95、并发验证和部署 | Phase 3 |
 | 好友邀请 | 分享邀请、共同挑战、双方游玩进度 | 部分实现，Increment 41/48/50 完整本地验收通过 | 已有恢复档案个人链接、明确匿名接受、无序 pair 去重、Account 共同完成 Challenge 与 distinct UTC day 摘要、merge/export/delete 和零权益边界；已知 Friend 已接 Report/Block、可见 Public Profile 链接与 Increment 51 accept Activity。仍缺好友搜索、email/push/realtime、League/Party 直达和真实 staging/部署 | Phase 4 |
@@ -1683,10 +1683,10 @@ Increment 13 当时保留的缺口（后续增量已关闭其中多项）：
 
 - 新增 `noindex, nofollow` 的 `/rankings/daily` 页面，并从 Header、Footer 与 Daily 结果页提供入口；Practice 不进入排行。
 - `GET /api/v1/rankings/daily?period=today|7-days` 返回服务器权威的 Today / Last 7 Days 排名窗口、有效人数、公开榜、当前访客私密名次和公开昵称状态；非法周期返回 `400 INVALID_RANKING_PERIOD`。
-- 未完成当天 Daily 时只返回有效人数，不返回国家、分数、Grade、昵称或榜单行；完成后才解锁当天国家和完整排行视图。
+- 未完成当天 Daily 时仍返回默认公开玩家的安全榜名、分数、Grade 和榜单行，但不返回当天国家、访客自己的成绩或私密名次；完成后才补充这些本人字段。
 - Today 按服务器分数降序、有效完成时间升序、内部稳定会话键排序；Last 7 Days 以七日总分优先，再比较完成天数、平均分、最后有效完成时间和内部稳定键。
 - 排名只纳入当前 `spatial-colour-v2` 且提交时间落在题目 UTC 日期内的 Daily；旧评分版本、Practice 和窗口外结果被排除，同一会话同一日期仍由数据库唯一约束去重。
-- 访客默认不出现在公开榜，只获得仅自己可见的名次。完成 Daily 后可设置 3–20 字符的独立公开昵称并明确 opt-in；公开响应不包含匿名会话 ID、邮箱、OAuth 姓名、画作或精确完成时间。
+- 合法 Daily 成绩默认进入公开榜，玩家可随时显式 opt-out；未设置 3–20 字符公开昵称时使用不含账户或会话信息的 `Player NNN`。公开响应不包含匿名会话 ID、登录标识、邮箱、OAuth 姓名、画作或精确完成时间。
 - `PATCH /api/v1/rankings/daily/profile` 使用同源保护、Unicode NFKC 归一化、字符白名单、保留/冒充/URL 拒绝和大小写无关唯一键；取消勾选立即退出公开榜，删除浏览器游戏数据同时删除昵称。
 - 新增 `202607170003_daily_ranking_profiles.sql`，为匿名会话增加公开昵称、规范键和可见性，并添加公开昵称唯一索引与 Daily 排名窗口索引。
 - 桌面使用 daisyUI Tabs、Table、Badge、Card 与 Alert；540px 以下切换为 List 行，保留名次、玩家、总分/平均、Grade、Streak 和本人标记。
@@ -1695,13 +1695,13 @@ Increment 13 当时保留的缺口（后续增量已关闭其中多项）：
 
 - `npm run typecheck`、`npm run build` 与全部 39 项测试通过。
 - 纯逻辑测试覆盖未完成零泄露、Today 并列、七日总分、旧算法排除、公开/私密边界、昵称归一化、URL/冒充拒绝和会话 ID 零输出。
-- 服务/API 集成测试覆盖未完成 `409 DAILY_REQUIRED`、同源拒绝、公开昵称唯一冲突、加入/退出、非法周期、页面 `noindex` 与匿名删除级联。
+- 服务/API 集成测试覆盖完成 Daily 前设置可见性、同源拒绝、公开昵称唯一冲突、默认公开/显式退出、非法周期、页面 `noindex` 与匿名删除级联。
 - 本地浏览器用两个独立访客完成同一天 Daily：同分时先完成的 `Peer Atlas` 排第 1，当前访客私密名次为第 2；加入 `North Star` 后显示 `You`，退出后立即从公开榜消失，再加入可恢复。
 - 浏览器验证保留昵称 `Vexle Official` 被拒绝，Today / Last 7 Days 切换正确；桌面无运行错误，390×844 自动使用 List，`scrollWidth` 为 376px、无页面横向溢出。
 
 保留缺口：
 
-- 当前是明确 opt-in 的访客公开昵称模型；Google / Apple Account 上线后，应迁移为账户 `profiles.display_name`，匿名访客继续可以只看百分位和私密名次。
+- 当前 Draw 为默认公开且可 opt-out 的安全榜名模型；账户登录标识与邮箱不得作为回退名称。Recall 保持独立 opt-in，不继承 Draw 默认值。
 - 公开昵称当前具备基础字符、冒充和有限敏感词边界，但完整多语言审核、举报、冻结、申诉和名称变更限流仍需账户/社区阶段完成。
 - 当前只排除旧评分版本、日期外提交和数据库重复；自动化、设备关联与异常时钟需要生产风控信号和人工审核状态。
 - 七日榜实时读取七日窗口并为前 50 名补算 Streak；生产规模需迁移到预聚合表/缓存，并保留可重建原始结果。
@@ -2992,13 +2992,13 @@ Increment 13 当时保留的缺口（后续增量已关闭其中多项）：
 
 #### 2026-07-20 · Increment 67：UTC Daily Draw Top 100
 
-- Draw `/#daily-ranking` 收口为当前 UTC 日唯一榜单，并以首页绘图工具台右侧的 sticky List 呈现；公开 opt-in 行最多 100 个，`participantCount`、`publicEntryCount` 与本人私密名次继续覆盖完整合法池。旧 `/rankings/daily/` 永久跳转到该首页锚点；Recall 与 Private League 的七日榜保持不变。
+- Draw `/#daily-ranking` 收口为当前 UTC 日唯一榜单，并以首页绘图工具台右侧的 sticky List 呈现；有效玩家默认公开并可明确退出，空昵称使用不含登录标识的 `Player NNN`，公开行最多 100 个，`participantCount`、`publicEntryCount` 与完成后本人私密名次继续覆盖完整合法池。旧 `/rankings/daily/` 永久跳转到该首页锚点；Recall 与 Private League 的七日榜保持不变。
 - 排名只接受当前评分算法、确定性当日旗帜、有效模型来源、Daily publication gate 和 `[00:00, 24:00)` UTC 完成时间内的 Daily result；旧算法、Practice、Archive、跨日、错误旗帜和 stale model 均 fail closed。同分按有效完成时间和不公开稳定键排序。
 - GET 无参数与 `period=today` 等价，`period=7-days` 和其他周期返回私密 `400 INVALID_RANKING_PERIOD`。成功/错误与 profile mutation 都使用 `private, no-store`、`Vary: Cookie` 和 `Referrer-Policy: no-referrer`。
-- 响应新增 `nextDailyAt`。首页侧栏首次加载、同页 Daily 保存事件、手动刷新、focus/visibility 恢复和 UTC 边界都会取消旧请求并重新读取；新旗帜日未完成前立即回到无剧透锁定态，不轮询，也不保留昨日榜面。
+- 响应新增 `nextDailyAt`。首页侧栏首次加载、同页 Daily 保存事件、手动刷新、focus/visibility 恢复和 UTC 边界都会取消旧请求并重新读取；新旗帜日立即切换到当天公开榜，不轮询，也不保留昨日榜面；当天国家和访客私密结果仍等到本人完成后返回。
 - Daily 结果面板将排行榜提升为始终可见的次级 `View today's Top 100` 锚点入口；Draw 七日 Tabs/聚合列已移除，桌面右侧 List 与窄屏堆叠 List、主动昵称、Sticker、Profile 和随时退出保持不变。首页 SSR/RSC 不含任何 viewer 数据。
 - 本增量不新增表、迁移、成长、概率、保底、Archive Key、Pack access、Sticker/Trophy 发放或商业化路径；继续使用 `results_daily_once` 与现有 Daily 排名索引。Mexico 仍由 Daily publication gate fail closed，真实 Supabase staging/容量/部署仍需显式审批。
-- 本地封板：排行榜专项 22/22、API integration 6/6、全量 664/664、typecheck、`content:validate`、`git diff --check` 与 51 页 production build 全部通过；1280px 桌面和 390×844 移动浏览器均复验锁定态、Top 100 文案、无 Draw 七日入口、无控制台错误及无横向溢出。
+- 2026-07-21 产品调整取消 Draw 公共榜的完成门禁并改为默认公开：未完成访客可见公开安全榜名和成绩；未设置昵称时使用 `Player NNN`，显式 opt-out 继续私密。当天国家与访客私密结果仍按本人完成状态隔离。原 Increment 67 的门禁与 opt-in 验收由该规则替代。
 
 ### 5.7 Research Sources
 

@@ -199,7 +199,7 @@ function aggregateSessions(rows: readonly DailyRankingSourceRow[]): RankedSessio
     return {
       sessionId,
       displayName,
-      rankingVisible: Boolean(ordered[0]?.rankingVisible && displayName),
+      rankingVisible: ordered[0]?.rankingVisible === true,
       sticker: ordered[0]?.sticker ?? null,
       profileUrl: ordered[0]?.profileUrl ?? null,
       points,
@@ -250,33 +250,30 @@ export function buildDailyRanking(options: DailyRankingBuildOptions): DailyRanki
   const viewerToday = validRows.find(
     (row) => row.sessionId === options.viewerSessionId && row.dateKey === today,
   );
-  const locked = !viewerCompletedToday;
   const viewerAggregate = ranked.find((entry) => entry.sessionId === options.viewerSessionId);
   const allPublicRanked = ranked.filter((entry) => entry.rankingVisible);
   const publicRanked = allPublicRanked.slice(0, MAX_PUBLIC_ENTRIES);
 
-  const entries: DailyRankingEntry[] = locked
-    ? []
-    : publicRanked.map((entry, index) => ({
-        rank: index + 1,
-        displayName: entry.displayName as string,
-        points: entry.points,
-        averageScore: entry.averageScore,
-        completedDays: entry.completedDays,
-        grade: gradeForScore(entry.averageScore),
-        streak: currentStreak(options.streakDates.get(entry.sessionId) ?? [], today),
-        isViewer: entry.sessionId === options.viewerSessionId,
-        sticker: entry.sticker,
-        profileUrl: entry.profileUrl,
-      }));
+  const entries: DailyRankingEntry[] = publicRanked.map((entry, index) => ({
+    rank: index + 1,
+    displayName: entry.displayName ?? `Player ${String(index + 1).padStart(3, "0")}`,
+    points: entry.points,
+    averageScore: entry.averageScore,
+    completedDays: entry.completedDays,
+    grade: gradeForScore(entry.averageScore),
+    streak: currentStreak(options.streakDates.get(entry.sessionId) ?? [], today),
+    isViewer: entry.sessionId === options.viewerSessionId,
+    sticker: entry.sticker,
+    profileUrl: entry.profileUrl,
+  }));
 
   return {
     generatedAt: now.toISOString(),
     nextDailyAt: nextDailyAt(today),
     period: "today",
     window,
-    locked,
-    puzzle: locked ? null : { dateKey: today, country: options.country },
+    locked: false,
+    puzzle: viewerCompletedToday ? { dateKey: today, country: options.country } : null,
     participantCount: ranked.length,
     publicEntryCount: allPublicRanked.length,
     entries,
@@ -284,18 +281,18 @@ export function buildDailyRanking(options: DailyRankingBuildOptions): DailyRanki
       ...options.viewerProfile,
       completedToday: viewerCompletedToday,
       privatePosition:
-        locked || !viewerAggregate
+        !viewerCompletedToday || !viewerAggregate
           ? null
           : ranked.findIndex((entry) => entry.sessionId === options.viewerSessionId) + 1,
-      score: locked ? null : viewerToday?.score ?? null,
-      grade: locked || !viewerToday ? null : gradeForScore(viewerToday.score),
-      streak: locked
-        ? 0
-        : currentStreak(options.streakDates.get(options.viewerSessionId) ?? [], today),
-      completedDays: locked ? 0 : viewerAggregate?.completedDays ?? 0,
-      publicRank: locked
-        ? null
-        : (entries.find((entry) => entry.isViewer)?.rank ?? null),
+      score: viewerCompletedToday ? viewerToday?.score ?? null : null,
+      grade: viewerCompletedToday && viewerToday ? gradeForScore(viewerToday.score) : null,
+      streak: viewerCompletedToday
+        ? currentStreak(options.streakDates.get(options.viewerSessionId) ?? [], today)
+        : 0,
+      completedDays: viewerCompletedToday ? viewerAggregate?.completedDays ?? 0 : 0,
+      publicRank: viewerCompletedToday
+        ? (entries.find((entry) => entry.isViewer)?.rank ?? null)
+        : null,
     },
   };
 }

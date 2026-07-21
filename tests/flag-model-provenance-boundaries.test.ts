@@ -24,7 +24,6 @@ import {
 import {
   belongsToPublishedDailyRanking,
   getDailyRanking,
-  RankingServiceError,
   updateDailyRankingProfile,
 } from "@/server/ranking-service";
 import { SCORE_ALGORITHM_VERSION } from "@/server/scoring";
@@ -358,21 +357,15 @@ test("Daily ranking requires today's published model pair and keeps streak prove
     "current",
     Date.parse("2026-07-21T00:00:00.000Z"),
   );
-  await assert.rejects(
-    updateDailyRankingProfile(
-      postCutoffLegacySession,
-      { displayName: "Legacy Today", visible: true },
-      now,
-    ),
-    (error) => error instanceof RankingServiceError && error.code === "DAILY_REQUIRED",
+  await updateDailyRankingProfile(
+    postCutoffLegacySession,
+    { displayName: "Legacy Today", visible: true },
+    now,
   );
-  await assert.rejects(
-    updateDailyRankingProfile(
-      crossUtcSession,
-      { displayName: "Cross UTC", visible: true },
-      now,
-    ),
-    (error) => error instanceof RankingServiceError && error.code === "DAILY_REQUIRED",
+  await updateDailyRankingProfile(
+    crossUtcSession,
+    { displayName: "Cross UTC", visible: true },
+    now,
   );
 
   await updateDailyRankingProfile(

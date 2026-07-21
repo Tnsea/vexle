@@ -74,7 +74,7 @@ response time、模型摘要、Growth、概率、保底、Archive Key、Pack gra
 ## Privacy, account and deletion
 
 - `/stats` 继续 `noindex, nofollow`、`private, no-store`，不进入 sitemap。
-- Stats 不要求公开昵称；Draw/Recall 排行 opt-in 均不影响私密聚合。
+- Stats 不要求公开昵称；Draw 默认公开/opt-out 选择和 Recall 排行 opt-in 均不影响私密聚合。
 - 连接恢复档案后，从规范 owner 的去重 Recall 时间线重新计算；合并不能重复 run 或重跑
   Growth 判定。
 - Account export 可包含原始 Recall 游戏记录；导出、Stats API 和分享卡都排除内部秘密。

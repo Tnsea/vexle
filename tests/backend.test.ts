@@ -320,7 +320,8 @@ test("signed result shares verify ownership, expire safely, and hide active dail
   );
 });
 
-test("Daily ranking profiles are opt-in, unique, and never expose session identifiers", async () => {
+test("Daily ranking profiles are public by default, unique, and never expose session identifiers", async () => {
+  resetDatabaseForTests();
   const viewerSession = "ranking-viewer-session";
   const peerSession = "ranking-peer-session";
   const now = new Date("2026-07-16T12:00:00.000Z");
@@ -359,11 +360,14 @@ test("Daily ranking profiles are opt-in, unique, and never expose session identi
     created_at: Date.parse("2026-07-16T09:00:00.000Z"),
   });
 
-  const privateBoard = await getDailyRanking(viewerSession, now);
-  assert.equal(privateBoard.locked, false);
-  assert.equal(privateBoard.entries.length, 0);
-  assert.equal(privateBoard.viewer.privatePosition, 2);
+  const defaultBoard = await getDailyRanking(viewerSession, now);
+  assert.equal(defaultBoard.locked, false);
+  assert.deepEqual(defaultBoard.entries.map((entry) => entry.displayName), ["Player 001", "Player 002"]);
+  assert.equal(defaultBoard.viewer.privatePosition, 2);
+  assert.doesNotMatch(JSON.stringify(defaultBoard), /ranking-(?:viewer|peer)-session/);
 
+  await updateDailyRankingProfile(viewerSession, { displayName: "", visible: true }, now);
+  await updateDailyRankingProfile(peerSession, { displayName: "", visible: true }, now);
   await updateDailyRankingProfile(viewerSession, { displayName: "Map Maker", visible: true }, now);
   await updateDailyRankingProfile(peerSession, { displayName: "Flag Fan", visible: true }, now);
   const publicBoard = await getDailyRanking(viewerSession, now);

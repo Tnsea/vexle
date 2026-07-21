@@ -21,7 +21,6 @@ export function DrawRankingProfileSettings({
 }) {
   const [displayName, setDisplayName] = useState(initialDisplayName ?? "");
   const [visible, setVisible] = useState(initialVisible);
-  const [completedToday, setCompletedToday] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -38,9 +37,8 @@ export function DrawRankingProfileSettings({
         const body = await response.json() as DailyRankingResponse | ApiErrorResponse;
         if (!response.ok) throw new Error(apiMessage(body, "Ranking settings could not be loaded."));
         const ranking = body as DailyRankingResponse;
-        setCompletedToday(ranking.viewer.completedToday);
         if (ranking.viewer.displayName) setDisplayName(ranking.viewer.displayName);
-        if (!ranking.locked) setVisible(ranking.viewer.visible);
+        setVisible(ranking.viewer.visible);
       })
       .catch((requestError) => {
         if (requestError instanceof DOMException && requestError.name === "AbortError") return;
@@ -69,7 +67,9 @@ export function DrawRankingProfileSettings({
       setDisplayName(profile.displayName ?? "");
       setVisible(profile.visible);
       setMessage(profile.visible
-        ? "Your public name is now visible on today’s Draw ranking."
+        ? profile.displayName
+          ? "Your public name is now visible on today’s Draw ranking."
+          : "Your eligible Daily score is public under a default player name."
         : "You have left the public Draw ranking. Your scores remain private.");
       window.dispatchEvent(new Event("vexle:daily-ranking-refresh"));
     } catch (requestError) {
@@ -78,9 +78,6 @@ export function DrawRankingProfileSettings({
       setSaving(false);
     }
   }
-
-  const publicNameReady = displayName.trim().length >= 3;
-  const joiningBlocked = visible && completedToday !== true;
 
   return (
     <section className="card card-border bg-base-100 account-card" aria-labelledby="draw-ranking-settings-title">
@@ -92,7 +89,7 @@ export function DrawRankingProfileSettings({
 
         <fieldset className="fieldset" disabled={loading || saving}>
           <legend className="fieldset-legend">Public ranking identity</legend>
-          <label className="fieldset-label" htmlFor="account-ranking-display-name">Public display name</label>
+          <label className="fieldset-label" htmlFor="account-ranking-display-name">Optional public display name</label>
           <input
             className="input w-full"
             id="account-ranking-display-name"
@@ -111,11 +108,11 @@ export function DrawRankingProfileSettings({
               checked={visible}
               onChange={(event) => setVisible(event.target.checked)}
             />
-            <span>Show this display name and my eligible Daily score on the public Draw ranking.</span>
+            <span>Show my eligible Daily score publicly. A default player name is used until I set one.</span>
           </label>
-          {visible && completedToday === false && (
+          {visible && !displayName.trim() && (
             <div className="alert alert-info" role="status">
-              <span>Finish today’s Daily before joining. You can leave the ranking at any time.</span>
+              <span>Your login identifier stays private. The ranking uses a default player name.</span>
             </div>
           )}
           {error && <div className="alert alert-error" role="alert"><span>{error}</span></div>}
@@ -124,10 +121,10 @@ export function DrawRankingProfileSettings({
             <button
               className="btn"
               type="button"
-              disabled={saving || joiningBlocked || (visible && !publicNameReady)}
+              disabled={saving}
               onClick={() => void save()}
             >
-              {saving ? "Saving…" : visible ? "Join public Draw ranking" : "Keep Draw ranking private"}
+              {saving ? "Saving…" : visible ? "Save public ranking" : "Keep Draw ranking private"}
             </button>
           </div>
         </fieldset>

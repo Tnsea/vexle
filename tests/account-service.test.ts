@@ -116,7 +116,7 @@ test("a recovery profile is opt-in, returns its secret once, and keeps anonymous
   assert.equal(created.account?.identityMethod, "recovery");
   assert.equal(created.account?.linkedDevices, 1);
   assert.equal(created.account?.oauthAvailable, false);
-  assert.equal(created.account?.rankingVisible, false);
+  assert.equal(created.account?.rankingVisible, true);
   assert.equal(created.account?.recallRankingVisible, false);
   assert.equal(created.data.results.daily, 1);
 

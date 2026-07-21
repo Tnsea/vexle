@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -62,7 +63,7 @@ test("public display names normalize safely and reject identity or URL abuse", (
   );
 });
 
-test("unfinished viewers receive counts but no country, scores, names, or rows", () => {
+test("unfinished viewers see public rows but no country or private result", () => {
   const ranking = buildDailyRanking({
     rows: [
       row("alice-session", "2026-07-17", 92, { name: "Alice", visible: true }),
@@ -86,20 +87,57 @@ test("unfinished viewers receive counts but no country, scores, names, or rows",
     country: "Ireland",
     now,
   });
-  assert.equal(ranking.locked, true);
+  assert.equal(ranking.locked, false);
   assert.equal(ranking.participantCount, 1);
+  assert.equal(ranking.publicEntryCount, 1);
   assert.equal(ranking.puzzle, null);
-  assert.deepEqual(ranking.entries, []);
+  assert.deepEqual(
+    ranking.entries.map((entry) => [entry.rank, entry.displayName, entry.points]),
+    [[1, "Alice", 92]],
+  );
   assert.equal(ranking.viewer.score, null);
   assert.equal(ranking.viewer.grade, null);
   assert.equal(ranking.viewer.privatePosition, null);
   assert.doesNotMatch(
     JSON.stringify(ranking),
-    /Alice|Old Player|Late Player|Future Player|Ireland|alice-session|viewer-session|old-session|late-session|future-session/,
+    /Old Player|Late Player|Future Player|Ireland|alice-session|viewer-session|old-session|late-session|future-session/,
   );
 });
 
-test("Today ranking uses score, completion time, and private opt-in boundaries", () => {
+test("default-public players receive anonymous ranking names without exposing identifiers", () => {
+  const ranking = buildDailyRanking({
+    rows: [row("private-session-key", "2026-07-17", 88, { visible: true })],
+    streakDates: new Map(),
+    viewerSessionId: "different-viewer",
+    viewerProfile: { displayName: null, visible: true },
+    algorithmVersion,
+    country: "Ireland",
+    now,
+  });
+
+  assert.equal(ranking.publicEntryCount, 1);
+  assert.equal(ranking.entries[0]?.displayName, "Player 001");
+  assert.equal(ranking.entries[0]?.points, 88);
+  assert.doesNotMatch(JSON.stringify(ranking), /private-session-key|different-viewer|Ireland/);
+});
+
+test("default-public migration preserves named opt-outs while publishing unnamed players", () => {
+  const migration = readFileSync(
+    new URL("../supabase/migrations/202607210003_daily_ranking_default_public.sql", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(migration, /alter column ranking_visible set default true/);
+  assert.match(
+    migration,
+    /set ranking_visible = true\s+where public_display_name is null\s+and public_display_name_key is null/,
+  );
+  assert.doesNotMatch(migration, /set ranking_visible = true\s*;/);
+  assert.match(migration, /new\.recall_ranking_visible := false/);
+  assert.doesNotMatch(migration, /new\.ranking_visible := false/);
+});
+
+test("Today ranking uses score, completion time, and explicit opt-out boundaries", () => {
   const rows = [
     row("alice-session", "2026-07-17", 92, {
       name: "Alice",
@@ -138,10 +176,11 @@ test("Today ranking uses score, completion time, and private opt-in boundaries",
   assert.equal(ranking.locked, false);
   assert.deepEqual(ranking.puzzle, { dateKey: "2026-07-17", country: "Ireland" });
   assert.equal(ranking.participantCount, 4);
-  assert.equal(ranking.publicEntryCount, 2);
+  assert.equal(ranking.publicEntryCount, 3);
   assert.deepEqual(ranking.entries.map((entry) => [entry.rank, entry.displayName, entry.streak]), [
     [1, "Alice", 3],
     [2, "Bob", 1],
+    [3, "Player 003", 0],
   ]);
   assert.equal(ranking.viewer.privatePosition, 3);
   assert.equal(ranking.viewer.publicRank, null);
