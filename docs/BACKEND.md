@@ -1,6 +1,6 @@
 # Vexle 后端交付说明
 
-- 实施基线：Deployed Increment 67 + Advanced Product Launch（Production `4f1c13c` 已开放 UTC Daily Draw Top 100、密码账户、国家 slug、高级页面/API 及首批二十个审核指南；剩余七十个审核指南仍待集成/部署；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收仍待完成）
+- 实施基线：Deployed Increment 67 + Advanced Product Launch（Production `2e3c333` 已开放 UTC Daily Draw Top 100、密码账户、国家 slug、高级页面/API 及全部九十个审核指南；国家目录、canonical 与 sitemap 已完成线上验证；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收仍待完成）
 - 最后更新：2026-07-21
 - Increment 36 唯一权威契约：`docs/research/components/draw-challenge-rematch.spec.md`
 - Increment 37 唯一权威契约：`docs/research/components/draw-challenge-chain-history.spec.md`
@@ -39,7 +39,7 @@
 
 > **默认运行范围：** Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交及相关 API 默认开放；`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 仅作为紧急回滚。当前目录使用 90 面 `flag-model-v4`；国家发布门禁仍可独立排除具体国家。玩家 OAuth、独立 Daily 排行内页与 Mexico 门禁不受高级开关影响，继续 fail closed。应用已经部署，但这不等于真实 Supabase 增量迁移、权限、容量、凭据、staging、rollback 与端到端生产数据验收已经完成。
 
-> **当前发布解释：** 应用路由已在 Production `4f1c13c` 部署并可访问。下文 Increment 的“尚未部署”是增量完成当日的历史状态，现役发布事实以 `docs/IMPLEMENTATION-ROADMAP.md` 为准。
+> **当前发布解释：** 应用路由与九十个国家指南已在 Production `2e3c333` 部署并可访问。下文 Increment 的“尚未部署”是增量完成当日的历史状态，现役发布事实以 `docs/IMPLEMENTATION-ROADMAP.md` 为准。
 
 ## 当前范围
 

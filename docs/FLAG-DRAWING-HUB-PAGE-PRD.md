@@ -1,7 +1,7 @@
 # Flag Drawing Hub Page PRD
 
 **Page:** `/flags/`
-**Status:** Implemented and deployed at `/flags`; twenty detail pages are live and the complete ninety-page guide set is the current local release candidate
+**Status:** Implemented and deployed at `/flags`; all ninety detail pages are live in production commit `2e3c333`
 **Language:** English (`en-US`)
 **Primary keyword:** `flag drawing`
 **Primary user intent:** Draw a country flag online or learn how to draw flags

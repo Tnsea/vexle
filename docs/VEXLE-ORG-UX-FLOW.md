@@ -1,6 +1,6 @@
 # vexle.org 核心用户体验流程与 Vexle 接入方案
 
-- 实施基线：Deployed Increment 67 + Advanced Product Launch（Production `4f1c13c` 已部署高级应用路由、密码账户、首页 Daily Top 100 和首批二十个审核指南；当前工作区剩余七十个审核指南仍待集成/部署；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收待完成）
+- 实施基线：Deployed Increment 67 + Advanced Product Launch（Production `2e3c333` 已部署高级应用路由、密码账户、首页 Daily Top 100 和全部九十个审核指南；国家目录、canonical 与 sitemap 已完成线上验证；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收待完成）
 - 最后更新：2026-07-21
 - 状态解释：下文 Increment 的“尚未部署”是增量完成当日的历史记录，不覆盖当前 Production 路由事实；现役部署状态与剩余门禁以 `docs/IMPLEMENTATION-ROADMAP.md` 为准。
 - Increment 36 Rematch 权威契约：`docs/research/components/draw-challenge-rematch.spec.md`
