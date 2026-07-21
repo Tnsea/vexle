@@ -38,10 +38,10 @@ const featuredDirectories = [
   },
   {
     name: "Findly.tools",
-    href: "https://findly.tools",
-    image: "/assets/badges/findly.svg",
-    width: 139,
-    height: 44,
+    href: "https://findly.tools/vexle-1?utm_source=vexle-1",
+    image: "https://findly.tools/badges/findly-tools-badge-light.svg",
+    width: 175,
+    height: 55,
   },
 ] as const;
 
