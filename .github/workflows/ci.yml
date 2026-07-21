@@ -48,3 +48,18 @@ jobs:
         env:
           VEXLE_NEXT_DIST_DIR: .next-advanced
           VEXLE_USE_MEMORY_DB: "1"
+
+  ci-required:
+    if: ${{ always() }}
+    needs:
+      - verify
+      - advanced-integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every CI gate
+        env:
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          ADVANCED_INTEGRATION_RESULT: ${{ needs.advanced-integration.result }}
+        run: |
+          test "$VERIFY_RESULT" = "success"
+          test "$ADVANCED_INTEGRATION_RESULT" = "success"
