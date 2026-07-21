@@ -1,7 +1,8 @@
 # vexle.org 核心用户体验流程与 Vexle 接入方案
 
-- 实施基线：Increment 66（Reviewed Content Asset Registration；approved intake、结构化几何独立审核、确定性 repository bundle、显式 dry-run/apply 与 Content Draft drift 已完成本地实现；真实 Supabase、生产凭据、Mexico 授权与部署待完成）
-- 最后更新：2026-07-20
+- 实施基线：Deployed Increment 67 + Advanced Product Launch（Production `d91f2c7` 已部署高级应用路由、密码账户和首页 Daily Top 100；当前工作区新增十个审核指南仍待集成/部署；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收待完成）
+- 最后更新：2026-07-21
+- 状态解释：下文 Increment 的“尚未部署”是增量完成当日的历史记录，不覆盖当前 Production 路由事实；现役部署状态与剩余门禁以 `docs/IMPLEMENTATION-ROADMAP.md` 为准。
 - Increment 36 Rematch 权威契约：`docs/research/components/draw-challenge-rematch.spec.md`
 - Increment 37 链历史与显式取消唯一权威契约：`docs/research/components/draw-challenge-chain-history.spec.md`
 - Increment 38 Live Event Pack 唯一权威契约：`docs/research/components/live-event-pack.spec.md`
@@ -16,6 +17,7 @@
 - Increment 64 Controlled Content Activation Orchestration 唯一权威契约：`docs/research/components/content-activation-orchestration.spec.md`
 - Increment 65 Vercel Content Deployment Worker 唯一权威契约：`docs/research/components/vercel-content-deployment-worker.spec.md`
 - Increment 66 Reviewed Content Asset Registration 唯一权威契约：`docs/research/components/content-asset-registration.spec.md`
+- Increment 67 UTC Daily Draw Top 100 唯一权威契约：`docs/research/components/daily-ranking.spec.md`
 - Increment 40 Private Growth Hub 唯一权威契约：`docs/research/components/growth-hub.spec.md`
 - Increment 41 Friend Invites 唯一权威契约：`docs/research/components/friend-invites.spec.md`
 - Increment 42 Private Leagues 唯一权威契约：`docs/research/components/private-leagues.spec.md`
@@ -735,7 +737,7 @@ Increment 49 为私密 Gallery Collection 补齐 `collectible-share-v1`：每枚
 - Recall Stats 支持 All、Daily、Practice、Packs，并展示 Today / 7 Days / 30 Days / All Time、连续 30 日、本周、Rank 分布与 Daily Recall Streak。
 - 聚合分享只读取 Stats 投影并在本地生成；系统分享不可用时仍能复制或下载，且不包含答案、精确响应时间、内部 ID 或权益字段。
 - Today / 7 Days Recall 榜只接纳完整且重算一致的 Daily Recall；访客未完成当天有效 run 时，公开行、成绩与私密名次保持锁定。
-- Draw 与 Recall 使用独立公开 consent。Recall 加入要求有效 Daily Recall 与合法 Display Name；退出可随时执行，且不影响 Draw 榜或私密历史。
+- Draw 与 Recall 使用独立公开设置。Draw 默认公开、允许随时 opt-out，空名称使用非识别性的 `Player NNN`；Recall 默认不公开，加入要求有效 Daily Recall 与合法 Display Name。退出任一榜都不影响另一榜或私密历史。
 - 1280×720 桌面与 390×844 移动端必须无根节点横向溢出，页签、周期、分享、加入/退出按钮可操作且主要触控高度至少 44px。
 - `/stats/` 与 `/rankings/recall/` 保持 `noindex, nofollow`；首页 title、description、canonical、robots、唯一 H1、JSON-LD 与 favicon 不因本功能发生变化。
 - Increment 27 本地验证已完成：`npm run typecheck`、`npm run build`、`npm test` 与 `git diff --check` 通过，全量测试 222/222，生产构建 30 个静态页面。1280×720 与 390×844 的 Recall Stats 空态/子模式/分享 Dialog、Recall Ranking 锁定态/隐私设置均无根节点横向溢出或控制台 warning/error，移动主要操作为 44–54px、排行昵称输入框为 46px；首页 SEO 标签维持基线，个性化 Stats/排行保持 `noindex` 且不进入 sitemap。真实 Supabase staging 迁移与合并/删除语义仍是发布前阻断项，本轮未部署。

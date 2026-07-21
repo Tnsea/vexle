@@ -1,7 +1,7 @@
 # Vexle SEO Strategy
 
 - Status: current strategy with separate local and production evidence
-- Last verified: 2026-07-20
+- Last verified: 2026-07-21
 - Route authority: `docs/SITE-STRUCTURE.md`
 
 ## Scope and assumptions
@@ -19,8 +19,8 @@
 - One H1: `Vexle — the daily flag drawing game.`
 - Current audited visible homepage copy: 748 English words and 23 case-insensitive `Vexle` occurrences, or 3.07% density, using the formula in `docs/PRD.md`.
 - Canonical `https://vexle.net`, `index, follow`, favicon/manifest, OG/Twitter metadata, and one JSON-LD graph are implemented and were live-verified on 2026-07-20.
-- Locally, `/flags` exposes ten reviewed country guides and all 90 canonical countries have direct `/flags/{country-slug}` routes. Only the ten reviewed guides are indexable and present in the sitemap; the other 80 are explicit noindex direct pages.
-- Local implementation is not a production claim. The live sitemap observation from earlier on 2026-07-20 contained only the older six-URL set; see `docs/SITE-STRUCTURE.md`.
+- Locally, `/flags` exposes twenty reviewed country guides and all 90 canonical countries have direct `/flags/{country-slug}` routes. Only the twenty reviewed guides are indexable and present in the sitemap; the other 70 are explicit noindex direct pages.
+- Local implementation is not a production claim. The 2026-07-21 live sitemap contains 18 URLs, including the first ten reviewed country guides; the ten additional local guides are not yet present. See `docs/SITE-STRUCTURE.md`.
 - About, Privacy, Terms, the two flag-drawing landing pages, and the homepage have distinct metadata. Private/capability/operator routes use noindex and are excluded from sitemap; analytics exclusions are enforced by `analyticsPagePath` and route contracts.
 
 ## Keyword and intent map
@@ -56,7 +56,7 @@
 
 ## Content pillars
 
-1. Play: core Daily Draw and Practice; advanced Build, Packs and events remain future release surfaces.
+1. Play: Daily Draw, Practice and the deployed advanced Build, Packs and Event surfaces; indexing remains route-specific and is not inferred from availability.
 2. Learn flags: country pages, patterns, colors, crosses, tricolors, symbols.
 3. Improve: drawing tools, scoring, visual-memory strategies.
 4. Trust: About, editorial policy, sources, privacy, terms, changelog and contact.

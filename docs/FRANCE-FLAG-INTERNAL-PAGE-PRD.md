@@ -1,7 +1,7 @@
 # France Flag Internal Page PRD
 
 **Page:** `/flags/france`
-**Status:** Implemented locally; all ten country pages passed independent human review and were approved for publication on 2026-07-20; production deployment remains a separate authorized operation
+**Status:** Implemented locally; twenty country pages are approved for publication across the 2026-07-20 and 2026-07-21 review batches; production deployment remains a separate authorized operation
 **Language:** English (`en-US`)
 **Primary keyword:** `France flag`
 **Primary user intent:** Draw the France flag from memory and receive an accuracy score
@@ -11,7 +11,7 @@
 
 ### Implementation Contract
 
-The ten-country rollout contract supersedes earlier URL and release examples in this document: country canonicals are lowercase and slashless, FAQ content remains visible without `FAQPage` markup, and only manifest entries marked `published` may return 200 in production, appear in `/flags`, or enter the sitemap. Greece, France, United States, India, Canada, United Kingdom, Japan, Germany, Brazil, and Italy passed independent human review on 2026-07-20 and are marked `published` locally. This status authorizes repository publication behavior but does not prove production deployment or live verification.
+The twenty-country rollout contract supersedes earlier URL and release examples in this document: country canonicals are lowercase and slashless, FAQ content remains visible without `FAQPage` markup, and only manifest entries marked `published` may return 200 in production, appear in `/flags`, or enter the sitemap. Greece, France, United States, India, Canada, United Kingdom, Japan, Germany, Brazil, and Italy are the 2026-07-20 batch. Spain, Switzerland, Sweden, Norway, Denmark, Finland, Ireland, Netherlands, Ukraine, and Poland are the 2026-07-21 batch. All twenty are marked `published` locally. This status authorizes repository publication behavior but does not prove production deployment or live verification.
 
 ### Problem Statement
 

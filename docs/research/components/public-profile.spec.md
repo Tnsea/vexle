@@ -7,7 +7,7 @@
 
 ## 1. Executive summary
 
-Vexle already has canonical recovery profiles, a shared public Display Name, opt-in Draw and Recall rankings, verified Sticker/Trophy ownership, World Map progress, and private Stats. Those facts are not a public Profile and must not become one through an implicit expansion of an existing ranking consent. Increment 50 adds a separate, reversible publication with a stable random public URL and a strict aggregate-only projection.
+Vexle already has canonical recovery profiles, a shared public Display Name, a default-public/opt-out Draw ranking, an independent opt-in Recall ranking, verified Sticker/Trophy ownership, World Map progress, and private Stats. Those facts are not a public Profile and must not become one through an implicit expansion of either ranking visibility setting. Increment 50 adds a separate, reversible publication with a stable random public URL and a strict aggregate-only projection.
 
 The Profile is public to anyone with its URL but is not searchable, indexed, followed, commented on, or rewarded. The owner can unpublish immediately or rotate the public key. A connected viewer can report a published Profile through the existing Social Safety pipeline; no public viewer can block or access private account state.
 

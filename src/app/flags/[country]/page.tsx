@@ -49,7 +49,19 @@ export async function generateMetadata({
         follow: false,
         googleBot: { index: false, follow: false },
       },
-      openGraph: { title, description, url: canonical, type: "website" },
+      openGraph: {
+        title,
+        description,
+        url: canonical,
+        type: "website",
+        images: [{ url: "/seo/og-image.svg", alt: `Draw the ${flag.country} flag from memory in Vexle` }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["/seo/og-image.svg"],
+      },
     };
   }
   const isPublic = countryFlagPageIsPublic(page);
@@ -65,6 +77,13 @@ export async function generateMetadata({
       description: page.metadata.ogDescription,
       url: canonical,
       type: "website",
+      images: [{ url: "/seo/og-image.svg", alt: `Draw the ${page.country} flag from memory in Vexle` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.metadata.ogTitle,
+      description: page.metadata.ogDescription,
+      images: ["/seo/og-image.svg"],
     },
   };
 }
@@ -207,6 +226,7 @@ export default async function CountryFlagPage({
       description: page.metadata.description,
       url: `${SITE_URL}${canonicalPath}`,
       inLanguage: "en-US",
+      dateModified: page.reviewedAt,
       isPartOf: { "@id": `${SITE_URL}/#website` },
     },
     {

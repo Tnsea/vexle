@@ -5,7 +5,7 @@
 - Authority: `src/app`, `src/app/sitemap.ts`, page metadata, and `next.config.ts`
 - API details: `docs/BACKEND.md`
 
-Production is a separate fact surface and may expose an older subset until deployment is live-verified.
+Production is a separate fact surface. Production `d91f2c7` has the advanced application routes and the first ten reviewed guides; the current worktree's additional ten guides remain local until integration, deployment and live verification.
 
 ## Core sitemap
 
@@ -14,12 +14,22 @@ Production is a separate fact surface and may expose an older subset until deplo
 ├── flags
 │   ├── brazil
 │   ├── canada
+│   ├── denmark
+│   ├── finland
 │   ├── france
 │   ├── germany
 │   ├── greece
 │   ├── india
+│   ├── ireland
 │   ├── italy
 │   ├── japan
+│   ├── netherlands
+│   ├── norway
+│   ├── poland
+│   ├── spain
+│   ├── sweden
+│   ├── switzerland
+│   ├── ukraine
 │   ├── united-kingdom
 │   └── united-states
 ├── flag-drawing-website/
@@ -30,12 +40,12 @@ Production is a separate fact surface and may expose an older subset until deplo
 └── terms/
 ```
 
-These ten country pages have reviewed long-form content and are the only country slugs in the sitemap.
+These twenty country pages have reviewed long-form content and are the only country slugs in the sitemap.
 
 ## Direct country routes
 
 All 90 canonical catalogue countries are generated directly at `/flags/{country-slug}`. There is no
-`?country=` public contract and no redirect-based selector. The 80 slugs without reviewed long-form content
+`?country=` public contract and no redirect-based selector. The 70 slugs without reviewed long-form content
 remain reachable by direct URL but return explicit `noindex, nofollow`; they do not appear in `/flags` choices
 or the sitemap.
 
@@ -61,6 +71,9 @@ or the sitemap.
 
 ## Production status
 
-The 2026-07-21 production observation still returns 404 for the advanced routes and therefore predates this
-local advanced-product launch change. Do not describe the advanced pages, 90 slugs, password account,
-rate-limit migration or embedded Top 100 as live until the deployed revision and canonical URLs are verified.
+The 2026-07-21 production observation verifies deployment `d91f2c7`: Account, Archive, Bounties, Events,
+Gallery, Growth, Map, Packs, Stats and Recall Ranking return 200; the homepage embeds the Draw Top 100 and
+its Today API returns private no-store data. The retired `/rankings/daily/` document returns the intended 404.
+Production `/flags` and the sitemap still expose ten reviewed guides, while the current local map above contains
+twenty. Do not describe the additional ten guides as live until their integrated revision, canonical URLs,
+sitemap membership and cache behavior are verified.

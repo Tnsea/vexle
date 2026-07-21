@@ -1,6 +1,6 @@
 # Vexle 在线国旗绘画游戏产品需求文档（PRD）
 
-- 文档版本：2.3 Advanced Product Launch Baseline — Increment 67（真实 Supabase、生产凭据、Mexico 授权与部署仍待完成）
+- 文档版本：2.4 Deployed Application + Pending Infrastructure Baseline — Increment 67（应用版本 `d91f2c7` 已部署；新增十个审核指南仍待集成/部署；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收仍待完成）
 - 日期：2026-07-21
 - 产品类型：浏览器在线游戏
 - 产品域名：`https://vexle.net/`
@@ -10,7 +10,9 @@
 
 > **当前账户方向（2026-07-20）：** 顶部导航只保留 `Play / Flags / Account`。玩家注册时填写一个“用户名或邮箱”登录标识和密码；该标识不验证，不接邮件服务，不发送验证码，也不提供邮件找回。Google、Apple 与恢复码不出现在玩家界面，旧数据结构仅作服务端兼容。
 
-> **高级产品发布边界（2026-07-21）：** Daily Draw/Practice、Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交模块、首页 Daily Top 100、`/flags` 的十个审核指南入口、90 个直接国家 slug 和密码账户均默认开放。`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 只用于紧急回滚。玩家 Google OAuth、独立 `/rankings/daily/` 与 Mexico 继续单独 fail closed。只有十个审核国家长文进入当前 sitemap；未列入 sitemap 不代表相应高级页面被路由门禁关闭。
+> **高级产品发布边界（2026-07-21）：** Production `d91f2c7` 已开放 Daily Draw/Practice、Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交模块、首页 Daily Top 100、密码账户、90 个直接国家 slug 和首批十个审核指南。当前工作区再加入十个审核指南，本地总数为二十；新增十页只有在集成、部署和 live verification 后才能计入生产 sitemap。`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 只用于紧急回滚。玩家 Google OAuth、独立 `/rankings/daily/` 文档与 Mexico 继续单独 fail closed。应用路由已部署不等于真实 Supabase 增量迁移、权限、容量、凭据、staging、rollback 和正式生产验收已闭环。
+
+> **历史增量说明：** 下文各 Increment 中的“尚未部署”保留的是该增量完成当日的历史状态，不得覆盖上述当前生产事实。现役发布状态和剩余门禁以 `docs/IMPLEMENTATION-ROADMAP.md` 为唯一入口。
 
 ## 1. Executive Summary
 
@@ -54,10 +56,10 @@ Vexle 首版提供每日一题、完整画布工具、揭晓对比、服务端 0
 | 拼旗玩法 | 首页 Build 模式：选模板、给区域上色、6 次反馈 | 是；纳入高级产品发布 | 持续优化 |
 | 题包与活动 | `/packs/`、`/events/`、`/events/[slug]/`、`/bounties/`、贴纸册 | 是；纳入高级产品发布，生产数据门禁待完成 | 持续运营 |
 | 账户与进度 | `/account/` 提供密码注册/登录、Daily 排行公开身份、My Vexle、社交、浏览器与数据控制；Draw 排行统一在首页 `/#daily-ranking` | 是 | 持续优化 |
-| 历史补玩 | `/archive/`、`/archive/[dateKey]/`、`/archive/[dateKey]/recall/`、`/archive/[dateKey]/build/` | Increment 58 已验收全历史发现层；Increment 59/60 已接入一次永久解锁后的唯一 Historical Recall 与 Classic Build 创建/恢复/复看、Archive 私密统计/分析和零成长边界 | 真实 Supabase、并发/P95 与部署待完成 |
-| 社交对战 | `/challenge/[token]/` 私密异步同旗 Challenge、Participant-only Rematch/History/Cancel；`/invite/[token]/` 个人好友邀请；`/party/` 最多 6 人 Draw / Recall 房间 | Challenge 链、Party Draw 与 Party Recall 已完成本地验收；Friend Invites 已完成本地实现、自动化与构建，均尚未部署 | Party v3 持续扩展 |
+| 历史补玩 | `/archive/`、`/archive/[dateKey]/`、`/archive/[dateKey]/recall/`、`/archive/[dateKey]/build/` | 应用路由已部署；Increment 58 已验收全历史发现层，Increment 59/60 已接入一次永久解锁后的唯一 Historical Recall 与 Classic Build 创建/恢复/复看、Archive 私密统计/分析和零成长边界 | 真实 Supabase 数据链、并发/P95 与 live flow 验收待完成 |
+| 社交对战 | `/challenge/[token]/` 私密异步同旗 Challenge、Participant-only Rematch/History/Cancel；`/invite/[token]/` 个人好友邀请；`/party/` 最多 6 人 Draw / Recall 房间 | 应用路由已部署；Challenge 链、Party Draw/Recall 与 Friend Invites 已完成本地实现和自动化 | 真实 Supabase、多人并发和完整 live flow 验收待完成 |
 | 运营与支持 | 首页 FAQ、`/changelog/`、`/contact/` | 是 | 持续更新 |
-| 管理后台 | 国旗、日题、活动、内容、风控、用户支持 | Increment 62–65 已完成认证 Draft review、私有素材 intake、签名 activation/rollback 与 Vercel Worker；Increment 66 再完成 approved intake → 结构化几何 → 独立审核 → repository bundle → 显式登记 → Content Draft drift 的本地闭环。真实凭据/KMS/Supabase、Mexico 授权、Staging canary 和生产部署验证仍待完成 | v2 |
+| 管理后台 | 国旗、日题、活动、内容、风控、用户支持 | 管理路由已随应用部署；Increment 62–65 已完成认证 Draft review、私有素材 intake、签名 activation/rollback 与 Vercel Worker，Increment 66 再完成 approved intake → 结构化几何 → 独立审核 → repository bundle → 显式登记 → Content Draft drift 的本地闭环。真实凭据/KMS/Supabase、Mexico 授权、Staging canary 和生产运营验证仍待完成 | v2 |
 
 ### 核心用户流程
 
@@ -182,7 +184,7 @@ flowchart TD
 - 链根子树最多 64 条记录：Rematch create 在同一行锁事务中先解析 requestId 幂等，再原子拒绝第 65 条。History RPC 使用独立最小白名单记录，只读取谱系、参与者、生命周期、排序和已完成整数分数；不得读取或构造 PNG/base64、drawing timeline、reference、score breakdown、Grade、Growth 或完整 result row。任何 cycle、fork、participant pair、frozen provenance、lifecycle 或 `sourceResultId` 不一致均整链 fail closed。
 - Increment 41 为已连接恢复档案提供一个 30 天个人 Friend Invite：创建复用当前有效链接，明确 Replace 立即撤销旧链接；URL 是 32-byte HMAC 派生 capability，数据库只保存分域 SHA-256 digest。公开 `/invite/[token]/` 只显示通用邀请、可选的已公开 Ranking 名称和明确接受按钮，GET 不创建 session、关系、Challenge 或权益。
 - 新访客可在不注册的情况下明确接受；只有该 POST 可创建匿名 HttpOnly session。canonical self-accept 稳定拒绝，同一无序关系只保留一条。接受只建立私密连接，不自动创建同旗 Challenge；任何一方仍须先完成 Daily/Practice，再从结果明确创建现有 Challenge link。
-- Account 私密展示已接受关系、完成的非取消 Challenge/Rematch 数量和 distinct UTC shared days；不返回对方 session/account/result/Challenge ID、私密昵称、邮箱、OAuth 身份、画作、分数或 token。公开名称仅在对方已主动加入 Draw 或 Recall Ranking 时复用。
+- Account 私密展示已接受关系、完成的非取消 Challenge/Rematch 数量和 distinct UTC shared days；不返回对方 session/account/result/Challenge ID、私密昵称、邮箱、OAuth 身份、画作、分数或 token。公开名称仅在对方当前公开于默认公开/可退出的 Draw Ranking 或主动加入的 Recall Ranking 时复用。
 - Friend Invite 创建、轮换、打开、接受、复制、系统分享、列表和刷新全部零权益、零概率、零商业化；账号合并折叠重复/自关系，导出仅保留角色/时间/公开名称/聚合，删除级联移除关系而不删除对方数据。好友搜索、通知、公开 Profile、League/Party 直达、聊天和 referral attribution 仍属于后续独立增量。
 - Increment 42 在 Account 接入最多 25 名 active（含 Owner）和 25 个 pending 的 Private League。创建/加入要求恢复档案与当前公开审核名称，支持 open/approval；Owner 可审批、拒绝、移除、切换策略、轮换 capability 和关闭，普通成员可明确退出。
 - League Today/7 Days 只统计当前可验证 Daily Draw，active 未完成成员仍显示；离开、移除和关闭保存有界退出快照。成员 dialog 只投影公开昵称、Map、Sticker、Trophy 和聚合 Stats，不返回作品、恢复信息、OAuth 姓名、session、owner ID 或 token。
@@ -494,7 +496,7 @@ flowchart LR
 - `POST /api/v1/challenges/:token/accept`：根邀请由第一个合法非 creator 规范 owner 明确占用；Rematch 只允许固定的 `intendedOpponentId` 执行 `Accept rematch & draw` 并原子创建或恢复其空 entry，其他 owner 不得替代。
 - `POST /api/v1/challenges/:token/entries`：根邀请可明确绑定已有 Daily 或提交独立 Challenge；Rematch 的两位参与者都只提交自己的 fresh `mode="challenge"` entry。每份 entry 使用稳定 UUID `submissionRequestId`，首次 result + entry 原子绑定且 immutable；仅双方均完成后父局才进入 completed。
 - `GET /api/v1/challenges/:token/result`：只向两个规范参与者返回完成比较；第三方不收到作品、分数、reference、结果 ID 或内部来源字段。
-- `PATCH /api/v1/rankings/daily/profile`：完成 Daily 后设置两榜共享的 Display Name，并以 Draw consent 加入/退出 Draw 榜；执行同源保护、规范化、保留词检查和大小写无关唯一约束。
+- `PATCH /api/v1/rankings/daily/profile`：可选设置两榜共享的 Display Name，并明确退出或重新加入默认公开的 Draw 榜；不要求先完成 Daily，执行同源保护、规范化、保留词检查和大小写无关唯一约束。
 - `GET /api/v1/account/me`、`POST /api/v1/account/recovery`：读取可选恢复档案状态，或为当前匿名浏览器创建只展示一次完整恢复码的档案。
 - `POST /api/v1/account/recovery/rotate`、`DELETE /api/v1/account/devices/:deviceId`：精确确认后轮换恢复码并使旧码/待确认预览失效，或逐个撤销非主浏览器；设备响应不包含 session ID 或指纹。
 - `POST /api/v1/account/merge-preview`、`POST /api/v1/account/merge-anonymous`：以 `account-merge-v2` 先返回来源/目标/合并后摘要与冲突，再以 10 分钟一次性令牌原子确认；目标 Daily/Archive 和同 family/scope 的目标配置优先，来源无冲突的周目标继承，收藏与游玩权益取并集，已保存随机结果不重跑。
@@ -520,7 +522,7 @@ flowchart LR
 - 恢复码轮换原子替换 HMAC/提示并清除所有待确认合并令牌。账户设备只显示随机撤销 ID、链接/最后访问时间及 current/primary 状态；不采集设备名、指纹或位置。单设备撤销必须验证当前账户，主数据浏览器只能随全档案删除。
 - 历史 OAuth identity 结构只用于兼容旧数据，不得重新渲染玩家控件或开放路由。运营者 OAuth 属于隔离的内容管理身份域，不改变玩家登录方式。
 - 合并前只返回聚合预览，不移动数据；确认后才写规范会话链接。冲突规则固定版本化，合并审计不保存恢复码、绘画或 OAuth 信息。
-- Draw 与 Recall 公开排行共享经过校验的 Display Name，但分别使用 `rankingVisible` 与 `recallRankingVisible`，两者默认均不公开。加入任一榜都必须是明确操作；退出 Recall 榜可随时执行，且不会退出 Draw 榜或删除私密成绩。
+- Draw 与 Recall 公开排行共享经过校验的 Display Name，但分别使用 `rankingVisible` 与 `recallRankingVisible`。Draw 默认公开并允许随时 opt-out，未设置名称时使用不含登录标识的 `Player NNN`；Recall 默认不公开并必须独立 opt-in。退出任一榜都不会删除私密成绩，也不会改变另一榜的可见设置。
 - 账户合并以目标档案公开设置为准：目标已有 Display Name 时不继承来源；目标为空时只可继承来源昵称和既有 Draw 可见设置，来源 Recall consent 一律重置，目标 Recall consent 保持原值。导出包含两个公开可见位，删除同时清除两个 consent、Recall run 与排行来源数据。
 - 周目标属于私密偏好，不是公开档案字段。`account-merge-v2` 对相同 family/scope 采用目标配置优先，对来源无冲突配置执行继承；`account-export-v2` 只输出 family、scope、targetActiveDays、rulesVersion、createdAt 和 updatedAt，匿名数据删除或全档案删除必须同步删除配置，旧 owner 不得继续读取。
 - Gallery 的 `galleryHiddenAt` 随结果行进入规范 owner 合并和 `account-export-v2`，匿名删除或全档案删除随结果级联清除；隐藏不会删除原始画作、撤销既有单结果分享或从 Stats/Map/Ranking 移除事实。Gallery 读取、隐藏、恢复、选择、ZIP 下载与单结果分享都不增加有效游玩、成长步数、概率、保底、Archive Key、Pack access、Sticker 或 Trophy。
@@ -538,7 +540,7 @@ flowchart LR
   canonical owner 重算，导出可包含底层记录，匿名/档案删除后聚合和历史立即归零。
 - Build Stats 本地分享只含聚合完成数、胜率、尝试、best score 与 30 日趋势；国家、旗码、
   结构、颜色、反馈、精确时间、内部 ID、模型摘要和权益字段均不得进入分享资产。
-- `/stats/` 与 `/rankings/recall/` 是个性化页面，必须 `noindex, nofollow`；Draw 排行只作为首页绘图工具台右侧的 hydration 后私密投影，旧 `/rankings/daily/` 永久跳转到 `/#daily-ranking`。对应 API 使用 `private, no-store`、`Vary: Cookie` 与 `Referrer-Policy: no-referrer`，公开排行只返回字段白名单。
+- `/stats/` 与 `/rankings/recall/` 是个性化页面，必须 `noindex, nofollow`；Draw 排行只作为首页绘图工具台右侧的 hydration 后私密投影，旧 `/rankings/daily/` 固定返回 private/no-store 404，不提供独立文档或跳转。对应 API 使用 `private, no-store`、`Vary: Cookie` 与 `Referrer-Policy: no-referrer`，公开排行只返回字段白名单。
 - `/gallery/` 同样必须 `noindex, nofollow` 且不进入 sitemap；Gallery JSON、可见性写入、ZIP、缩略图和原图的成功/错误响应均为 `private, no-store` 并按 Cookie 区分。ZIP 只使用服务器生成的安全 ASCII 文件名，manifest 只含产品字段，不含内部身份或结果 ID。
 - 服务器可能产生 IP、User-Agent、请求时间和 URL 日志；必须限定用途、访问权限与保留期。
 - 分析默认最小化；启用非必要 cookie/持久标识前，根据投放地区实施同意或其他合法基础并完成法律复核。
