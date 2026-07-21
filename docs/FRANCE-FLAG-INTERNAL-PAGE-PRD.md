@@ -1,7 +1,7 @@
 # France Flag Internal Page PRD
 
 **Page:** `/flags/france`
-**Status:** Implemented locally; ninety catalogue country pages are approved for publication across the 2026-07-20 and 2026-07-21 review batches; production commit `4f1c13c` contains the first twenty
+**Status:** Implemented and deployed; all ninety catalogue country pages from the 2026-07-20 and 2026-07-21 review batches are live in production commit `2e3c333`
 **Language:** English (`en-US`)
 **Primary keyword:** `France flag`
 **Primary user intent:** Draw the France flag from memory and receive an accuracy score
@@ -11,7 +11,7 @@
 
 ### Implementation Contract
 
-The ninety-country rollout contract supersedes earlier URL and release examples in this document: country canonicals are lowercase and slashless, FAQ content remains visible without `FAQPage` markup, and only manifest entries marked `published` may return 200 in production, appear in `/flags`, or enter the sitemap. The first twenty guides were live-verified in production on 2026-07-21. The remaining seventy catalogue countries now have reviewed local modules under the same schema and SEO gates, but are not production claims until their integrated revision and live URLs are verified.
+The ninety-country rollout contract supersedes earlier URL and release examples in this document: country canonicals are lowercase and slashless, FAQ content remains visible without `FAQPage` markup, and only manifest entries marked `published` may return 200 in production, appear in `/flags`, or enter the sitemap. All ninety guides were live-verified in production on 2026-07-21 after the integrated revision passed the shared content, SEO, CI, build and deployment gates.
 
 ### Problem Statement
 

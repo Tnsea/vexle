@@ -2,7 +2,7 @@
 
 - Status: current release-gate roadmap
 - Last verified: 2026-07-21
-- Local implementation baseline: deployed Increment 67 + advanced-product launch, plus seventy additional reviewed country guides pending integration
+- Local implementation baseline: deployed Increment 67 + advanced-product launch + all ninety reviewed country guides
 - Product baseline: `docs/PRD.md`
 - Backend/release contract: `docs/BACKEND.md`
 
@@ -21,16 +21,16 @@ Never infer a later state from an earlier one.
 
 ## Current facts
 
-- Production deployment `4f1c13c` completed successfully on 2026-07-21 after PR #7. The canonical homepage, Account, Archive, Bounties, Events, Gallery, Growth, Map, Packs, Stats and Recall Ranking routes return 200; the homepage Draw Ranking API returns the Today public board with private no-store headers. The retired `/rankings/daily/` document correctly remains a private no-store 404.
-- Production currently exposes twenty reviewed country guides. The current worktree adds seventy independently reviewed long-form guides, bringing the local total to ninety; those additional guides are not integrated, deployed or live-verified yet. Production `/flags/spain` is now indexable and the live sitemap contains twenty country-guide URLs.
-- The current branch HEAD is tree-equivalent to refreshed `origin/main`, but its country-page and documentation work is uncommitted. The separate local `main` branch remains behind and must not be used as evidence for the active worktree. Reconciliation must preserve the user-owned untracked backlink outputs and scripts.
+- Production deployment `2e3c333` completed successfully on 2026-07-21 after PR #8. The canonical homepage, Account, Archive, Bounties, Events, Gallery, Growth, Map, Packs, Stats and Recall Ranking routes return 200; the homepage exposes Log in and Daily Top 100, and the Draw Ranking API returns the Today public board with private no-store headers. The retired `/rankings/daily/` document correctly remains a private no-store 404.
+- Production exposes all ninety independently reviewed country guides. `/flags` returns ninety direct slug links, the live sitemap contains ninety country-guide URLs, and Bangladesh, Côte d’Ivoire and Nepal samples return indexable 200 responses with self-canonicals.
+- PR #8 passed required verify, advanced-integration, ci-required and Vercel checks. Production deployment `dpl_6WLb9nCo4ZW7h2DfAX4MatngarnW` reached Ready before the live smoke. User-owned untracked backlink outputs and scripts remain outside the release commits.
 - Advanced product application routes are deployed and enabled by default. This does not prove that every real Supabase migration, permission, concurrency, capacity, secret, provider/cache, staging or rollback gate has been completed; those infrastructure and live-data-path gates remain open until evidence is recorded.
 - Gate results must be recorded from the current working tree after each change; older test counts, historical “not deployed” increment notes or screenshots are not current release evidence.
 - The canonical model catalogue contains 90 entries under `flag-model-v4`; Mexico remains independently fail-closed for playable/public publication until the documented SEGOB authorization is satisfied.
 
 ## Eight production gates
 
-1. **Repository integration and CI** — review and commit the seventy new guide modules, their hub/metadata/tests and synchronized documentation on top of current production; preserve the user-owned backlink outputs/scripts, then open a PR and run required CI.
+1. **Repository integration and CI** — completed for the ninety-guide catalogue in PR #8; future changes must preserve the same review, SEO, CI and user-owned-artifact boundaries.
 2. **Real Supabase migration lifecycle** — compile, apply, smoke, and rollback the migrations in order against an isolated staging project; Memory adapters and static SQL tests are not substitutes.
 3. **Permissions, concurrency, and capacity** — verify RLS/RPC/Storage ACLs with separate connections, idempotency and stale-write races, multi-worker claims, indexes/query plans, retention, object lifecycle, abuse limits, and representative P95 capacity.
 4. **Secrets and identity** — establish least-privilege Supabase credentials, independent production account/content secrets, KMS/HSM custody and rotation, operator provisioning/revocation, password-account rate-limit migration, trusted proxy/IP-header behavior, and recovery-code operational policy. Player Google/Apple and mail-provider configuration are not advanced-product release gates.
@@ -45,11 +45,10 @@ Never infer a later state from an earlier one.
 
 ## Recommended sequence
 
-1. Preserve and review the current dirty worktree; keep the seventy new guides separate from user-owned backlink artifacts.
-2. Create a reviewable integration commit/PR for the guide and knowledge-sync patch, then rerun the complete CI gate set.
-3. Execute the still-open database, permissions, capacity, secrets and provider/cache gates in isolated staging infrastructure.
-4. Complete the signed Staging canary for the exact integrated revision and retain the evidence.
-5. Use the existing explicit production approval, deploy the validated revision, verify all ninety guide URLs plus canonical sitemap/cache behavior, and rehearse rollback.
-6. Report the complete result while evidence is preserved; clean branches, artifacts or temporary data only after the user confirms cleanup from that report.
+1. Preserve the live ninety-guide catalogue and keep user-owned backlink artifacts outside release commits.
+2. Execute the still-open database, permissions, capacity, secrets and provider/cache gates in isolated staging infrastructure.
+3. Complete the signed Staging canary for the exact integrated revision and retain the evidence.
+4. Rehearse rollback and record production observability evidence for the remaining infrastructure gates.
+5. Report the complete result while evidence is preserved; clean branches, artifacts or temporary data only after the user confirms cleanup from that report.
 
 Mexico authorization may proceed independently and must not delay non-Mexico infrastructure verification, but no implementation shortcut may bypass its publication gate.

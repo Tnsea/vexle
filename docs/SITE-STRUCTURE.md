@@ -5,7 +5,7 @@
 - Authority: `src/app`, `src/app/sitemap.ts`, page metadata, and `next.config.ts`
 - API details: `docs/BACKEND.md`
 
-Production is a separate fact surface. Production `4f1c13c` has the advanced application routes and the first twenty reviewed guides; the current worktree's remaining seventy guides stay local until integration, deployment and live verification.
+Production is a separate fact surface. Production `2e3c333` has the advanced application routes and all ninety reviewed guides; the hub, representative canonicals and 90-guide sitemap were live-verified on 2026-07-21.
 
 ## Core sitemap
 
@@ -21,12 +21,12 @@ Production is a separate fact surface. Production `4f1c13c` has the advanced app
 └── terms/
 ```
 
-All ninety catalogue country pages have reviewed long-form content and are the only country slugs in the local sitemap candidate.
+All ninety catalogue country pages have reviewed long-form content and are the only country slugs in the production sitemap.
 
 ## Direct country routes
 
 All 90 canonical catalogue countries are generated directly at `/flags/{country-slug}`. There is no
-`?country=` public contract and no redirect-based selector. Every local catalogue slug now has reviewed
+`?country=` public contract and no redirect-based selector. Every catalogue slug now has reviewed
 long-form content, a self-canonical, an `/flags` choice and sitemap membership. Mexico remains outside the
 catalogue and fail-closed until its independent authorization gate is satisfied.
 
@@ -52,9 +52,9 @@ catalogue and fail-closed until its independent authorization gate is satisfied.
 
 ## Production status
 
-The 2026-07-21 production observation verifies deployment `4f1c13c`: Account, Archive, Bounties, Events,
+The 2026-07-21 production observation verifies deployment `2e3c333`: Account, Archive, Bounties, Events,
 Gallery, Growth, Map, Packs, Stats and Recall Ranking return 200; the homepage embeds the Draw Top 100 and
 its Today API returns private no-store data. The retired `/rankings/daily/` document returns the intended 404.
-Production `/flags` and the sitemap expose twenty reviewed guides, while the current local map above contains
-ninety. Do not describe the remaining seventy guides as live until their integrated revision, canonical URLs,
-sitemap membership and cache behavior are verified.
+Production `/flags` exposes ninety direct country links, the sitemap contains ninety country-guide URLs, and
+Bangladesh, Côte d’Ivoire and Nepal samples return indexable 200 responses with self-canonicals. The homepage
+still exposes Log in and Daily Top 100; the ranking API returns public names/scores with private no-store headers.
