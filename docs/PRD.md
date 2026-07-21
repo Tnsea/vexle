@@ -155,7 +155,7 @@ flowchart TD
 - 首发 Account 使用一个“用户名或邮箱”标识加密码；玩家 Google/Apple OAuth 已停用，不是当前上线门禁。
 - 跨设备同步 Streak、每日成绩、题包进度、贴纸和画廊。
 - 85% 以上的国家在个人世界地图中点亮。
-- Draw Daily Ranking 仅展示当前 UTC 日的 Top 100 公开匹配度，Daily Recall Ranking 继续提供 Today / 7 Days；两者使用固定并列规则和独立公开 consent，可共享 Display Name，但任何一个 consent 都不能自动开启另一个榜。
+- Draw Daily Ranking 默认公开当前 UTC 日的有效 Top 100 匹配度，允许玩家明确退出；未设置公开昵称时使用不含登录标识的 `Player NNN` 榜内匿名名。Daily Recall Ranking 继续提供 Today / 7 Days 并保持独立主动 consent；两榜可共享自定义 Display Name，但 Draw 默认公开不能自动开启 Recall。
 - Recall Today / 7 Days 榜在当前访客完成当天有效 Daily Recall 前保持无剧透锁定；用户可在任何时候退出公开 Recall 榜。
 - 画廊默认私密；用户明确操作后才可通过不可猜测链接分享。
 - 画廊分为 `Visible` 与 `Hidden` 两个私密视图。用户可逐项隐藏或恢复；隐藏只改变 Gallery 展示，不删除结果、画作、Stats、Map、排行、分享链接或任何权益状态。
@@ -411,7 +411,7 @@ flowchart LR
 | `RecallStatsShareCenter` | 在设备端生成 Recall 聚合文案与 1080×1350 卡片，并提供系统分享、复制、下载与失败回退 |
 | `BuildStatsHistory` | 在私密 Build Stats 内提供 owner/filter/source 绑定的签名快照分页历史；桌面表格、移动列表和可展开逐次反馈计数不公开原始结构/颜色或内部 ID |
 | `BuildStatsShareCenter` | 在设备端生成 Build 聚合文案与 1080×1350 卡片，提供系统分享、复制、下载与失败回退，不创建公开 Stats URL |
-| `DailyRanking` / `RecallRankingBoard` | 分别呈现 Draw 与 Recall Today/7 Days、完成前锁定、私密名次、独立 opt-in/unpublish 和跨榜导航 |
+| `DailyRanking` / `RecallRankingBoard` | Draw 在首页公开呈现 UTC Today Top 100、默认公开并支持 opt-out；Recall 独立提供 Today/7 Days、完成前锁定、opt-in/unpublish 和跨榜导航 |
 | `BuildMode` | Daily/Practice/Pack 服务器 run、最多 6 次防剧透反馈、恢复、提前胜利、Sticker 与最终揭晓 |
 | `GrowthRewardPanel` | 跨 Draw/Recall/Build 成长进度、概率、12 步保底、Archive Key、Pack 候选领取与已授权列表 |
 | `PackLibrary` / `PackDetailClient` | Pack 搜索、Live/Open/Coming/Growth 四分区、服务端访问状态与 Event context、最佳分、Sticker Book、Trophy 和三玩法入口 |
@@ -425,7 +425,7 @@ flowchart LR
 | 实体 | 核心字段 | MVP 存储 | v2 存储 |
 |---|---|---|---|
 | Flag | code, country, aliases, ratio, renderDefinition, difficulty, sourceVersion | 静态 TS | DB + 版本化 CDN |
-| AnonymousSession | id, createdAt, lastSeenAt, publicDisplayName?, rankingVisible, recallRankingVisible, galleryRevision | Supabase Postgres；浏览器仅持有 HttpOnly UUID，共享公开昵称只在对应 Draw/Recall consent 明确 opt-in 后展示；Gallery revision 只用于失效私密分页游标 | 受管数据库/Redis |
+| AnonymousSession | id, createdAt, lastSeenAt, publicDisplayName?, rankingVisible, recallRankingVisible, galleryRevision | Supabase Postgres；浏览器仅持有 HttpOnly UUID；Draw `rankingVisible` 默认 true、可随时 opt-out，空昵称使用不含账户标识的榜内匿名名；Recall 仍须独立 opt-in；Gallery revision 只用于失效私密分页游标 | 受管数据库/Redis |
 | DailyPuzzle | dateKey, mode, flagCode, startsAt, endsAt | 服务器按 UTC 计算 | 可运营配置/CMS |
 | DrawingResult | id, sessionId, puzzleId, dateKey?, mode, packKey?, packPosition?, bountyDateKey?, bountyTargetKey?, flag/model/hash provenance, score, algorithmVersion, scoreBreakdown, drawingPng, galleryHiddenAt?, createdAt | Supabase Postgres；Bounty 冻结来源必须成对完整且从普通 Stats/Gallery/分享等 projector 排除；`galleryHiddenAt` 是可逆私密展示状态 | 对象存储 + DB 元数据 |
 | PracticeAttemptPage | canonical owner, country?, snapshotAt, lastCreatedAt, lastResultId, limit | 不另建尝试表；只从既有 `mode="practice"` results 生成 owner/filter/page-size/snapshot 绑定的 HMAC keyset 页 | DB 索引/RPC + 可重建私密投影 |
@@ -470,7 +470,7 @@ flowchart LR
 - `GET|DELETE /api/v1/stats/goals?family=draw|recall|build&scope=...` 与 `PUT /api/v1/stats/goals`：读取、移除或以严格 JSON `family + scope + targetActiveDays` 设置当前规范 owner 的私密每周活跃天数目标；目标只接受整数 1–7，Draw 支持 All/Daily/Practice/Packs/Archive，Recall 与 Build 支持 All/Daily/Practice/Packs，响应为 `private, no-store` 且写/删执行完整同源校验。
 - `GET /api/v1/stats/build/history?mode=all|daily|practice|packs|archive&limit=1..24&cursor=...`：返回规范 owner 的严格验证 Build 历史；Archive 保留历史题日并按服务器完成日进入趋势，默认 8 条，使用绑定 owner、筛选、页大小、快照和源摘要的 HMAC 游标，不返回内部 ID、原始结构/颜色或权益字段。
 - `GET /api/v1/build/archive/:dateKey`：纯读取当前规范 owner 已解锁历史日期的安全 puzzle identity 与唯一 Build run 或 `null`；不创建 run、不消费 Key、不补跑奖励，锁定/当前/未来/非法日期 fail closed。
-- `GET /api/v1/rankings/daily`（兼容 `?period=today`）：未完成当天 Daily 时只返回有效人数；完成后返回当前评分/模型/发布门禁下的 UTC Today 服务器排序、最多 100 行公开 opt-in 榜、完整人数、仅当前访客可见的私密名次和 `nextDailyAt`。`period=7-days` 与其他周期返回 `400 INVALID_RANKING_PERIOD`。
+- `GET /api/v1/rankings/daily`（兼容 `?period=today`）：所有访客均可读取当前评分/模型/发布门禁下的 UTC Today 服务器排序和最多 100 行默认公开用户名/匿名名与成绩；完整人数与 `nextDailyAt` 始终返回。玩家可明确退出公开榜。未完成当天 Daily 时仍隐藏当天国家、访客成绩、Grade 和私密名次，完成后才补充这些本人字段。`period=7-days` 与其他周期返回 `400 INVALID_RANKING_PERIOD`。
 - `GET /api/v1/rankings/recall?period=today|7-days`：对候选 Daily Recall 重新执行 run/round 完整性、确定性题目、服务器计分、来源、响应时间与 publication gate 校验；当前访客完成前仅返回参与人数，完成后返回公开白名单字段和私密名次。
 - `PATCH /api/v1/rankings/recall/profile`：共享现有合法 Display Name，但以独立 `recallRankingVisible` consent 加入 Recall 榜；`visible:false` 可随时退出且不要求重新完成 Daily Recall。
 - `GET /api/v1/recall/daily`、`POST /api/v1/recall/runs` 与 run/round 子路由：Daily Draw 解锁、三轮服务器窗口、结构保存、区域提交、450 分、恢复、Recall Streak 与有效游玩成长步数。

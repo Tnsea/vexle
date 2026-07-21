@@ -7692,7 +7692,7 @@ class MemoryDatabase implements VexleDatabase {
       lastSeenAt: now,
       displayName: existing?.displayName ?? null,
       displayNameKey: existing?.displayNameKey ?? null,
-      rankingVisible: existing?.rankingVisible ?? false,
+      rankingVisible: existing?.rankingVisible ?? true,
       recallRankingVisible: existing?.recallRankingVisible ?? false,
       equippedStickerPackKey: existing?.equippedStickerPackKey ?? null,
       equippedStickerFlagCode: existing?.equippedStickerFlagCode ?? null,
@@ -12328,6 +12328,7 @@ class MemoryDatabase implements VexleDatabase {
     const existing = this.sessions.get(sessionId);
     if (!existing) throw new Error("Anonymous session does not exist.");
     if (
+      profile.display_name_key !== null &&
       (profile.ranking_visible || existing.recallRankingVisible) &&
       [...this.sessions.entries()].some(
         ([otherSessionId, other]) =>
@@ -12365,6 +12366,7 @@ class MemoryDatabase implements VexleDatabase {
     const existing = this.sessions.get(sessionId);
     if (!existing) throw new Error("Anonymous session does not exist.");
     if (
+      profile.display_name_key !== null &&
       (existing.rankingVisible || profile.recall_ranking_visible) &&
       [...this.sessions.entries()].some(
         ([otherSessionId, other]) =>

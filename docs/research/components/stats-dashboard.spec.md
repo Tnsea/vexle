@@ -176,7 +176,7 @@ StatsDashboard
   不进入聚合，且所有数字保持 0–450 量纲。
 - 同一会话包含 Daily、Practice 与 Pack Build：Build 只显示严格重算一致的完成 run；
   legacy 与损坏记录分别计数但不进入 KPI/history，七个分布桶严格覆盖全部有效完成局。
-- Draw opt-in 或 Recall ranking opt-in 不改变任何私密 Stats 数字。
+- Draw 默认公开/opt-out 选择或 Recall ranking opt-in 不改变任何私密 Stats 数字。
 - Draw、Recall、Build 的长期投影各有 12 个有序 UTC 月；空月保留，闰日同比使用同等可比
   日数，90 日窗口不重叠；切换 scope 后 family/scope 回显与数据源一致。
 - Draw、Recall 与 Build 分享预览自然尺寸均为 1080×1350，且不含禁止字段。

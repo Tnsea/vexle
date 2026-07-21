@@ -141,7 +141,7 @@ RecallDailyRankingBoard
 
 - 纯逻辑：锁定零泄露、Today/7 Days 排序与并列、Top 50、Daily-only、跨日/活动/损坏/
   来源错误排除、Streak 重算和禁止字段。
-- Consent：Draw-only opt-in 不发布 Recall，Recall-only 不发布 Draw；加入、改名、昵称冲突、
+- Consent：Draw 默认公开或 opt-out 都不发布 Recall，Recall-only consent 不改变 Draw；加入、改名、昵称冲突、
   未完成拒绝、未完成时退出、退出后即时消失、删除级联。
 - Account：规范 owner 跨浏览器一致、merge preview/commit、目标优先、export 和全档案删除。
 - HTTP：非法 period、CSRF、`private, no-store`、稳定错误和读写前后权益快照不变。

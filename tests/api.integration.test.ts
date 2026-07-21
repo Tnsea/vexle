@@ -232,17 +232,18 @@ test("HTTP API completes the anonymous daily, practice, CSRF, persistence, and d
   assert.equal(lockedRecall.dailyLockReason, "complete_daily_draw");
   assert.equal(lockedRecall.run, null);
 
-  const lockedRankingResponse = await fetch(`${baseUrl}/api/v1/rankings/daily`, {
+  const publicRankingResponse = await fetch(`${baseUrl}/api/v1/rankings/daily`, {
     headers: { cookie },
   });
-  assert.equal(lockedRankingResponse.status, 200);
-  assertPrivateNoStore(lockedRankingResponse);
-  assert.equal(lockedRankingResponse.headers.get("referrer-policy"), "no-referrer");
-  const lockedRanking = (await lockedRankingResponse.json()) as DailyRankingResponse;
-  assert.equal(lockedRanking.locked, true);
-  assert.match(lockedRanking.nextDailyAt, /T00:00:00\.000Z$/);
-  assert.equal(lockedRanking.puzzle, null);
-  assert.deepEqual(lockedRanking.entries, []);
+  assert.equal(publicRankingResponse.status, 200);
+  assertPrivateNoStore(publicRankingResponse);
+  assert.equal(publicRankingResponse.headers.get("referrer-policy"), "no-referrer");
+  const publicRanking = (await publicRankingResponse.json()) as DailyRankingResponse;
+  assert.equal(publicRanking.locked, false);
+  assert.equal(publicRanking.viewer.visible, true);
+  assert.match(publicRanking.nextDailyAt, /T00:00:00\.000Z$/);
+  assert.equal(publicRanking.puzzle, null);
+  assert.deepEqual(publicRanking.entries, []);
 
   const lockedRecallRankingResponse = await fetch(
     `${baseUrl}/api/v1/rankings/recall?period=today`,
@@ -265,7 +266,8 @@ test("HTTP API completes the anonymous daily, practice, CSRF, persistence, and d
     headers: { "content-type": "application/json", cookie, origin: baseUrl },
     body: JSON.stringify({ displayName: "Browser Player", visible: true }),
   });
-  assert.equal(earlyProfileResponse.status, 409);
+  assert.equal(earlyProfileResponse.status, 200);
+  assertPrivateNoStore(earlyProfileResponse);
 
   const drawingDataUrl = solidPngDataUrl();
   const drawingTimeline = sampleDrawingTimeline();
@@ -866,6 +868,18 @@ test("HTTP API completes the anonymous daily, practice, CSRF, persistence, and d
   assert.equal(ranking.entries[0]?.displayName, "Browser Player");
   assert.match(ranking.nextDailyAt, /T00:00:00\.000Z$/);
   assert.doesNotMatch(JSON.stringify(ranking), /vexle_session|session_id/i);
+
+  const unfinishedPublicResponse = await fetch(`${baseUrl}/api/v1/rankings/daily`);
+  assert.equal(unfinishedPublicResponse.status, 200);
+  assertPrivateNoStore(unfinishedPublicResponse);
+  const unfinishedPublicRanking = (await unfinishedPublicResponse.json()) as DailyRankingResponse;
+  assert.equal(unfinishedPublicRanking.locked, false);
+  assert.equal(unfinishedPublicRanking.puzzle, null);
+  assert.equal(unfinishedPublicRanking.viewer.completedToday, false);
+  assert.equal(unfinishedPublicRanking.viewer.privatePosition, null);
+  assert.equal(unfinishedPublicRanking.viewer.score, null);
+  assert.equal(unfinishedPublicRanking.entries[0]?.displayName, "Browser Player");
+  assert.equal(unfinishedPublicRanking.entries[0]?.points, first.result.score);
 
   const privateRecallRankingResponse = await fetch(
     `${baseUrl}/api/v1/rankings/recall?period=today`,

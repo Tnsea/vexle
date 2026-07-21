@@ -113,7 +113,7 @@ test("Public Profile publication is explicit, independent and idempotent", async
 
   const ranking = await getDatabase().getRankingProfile(OWNER);
   assert.equal(ranking.display_name, "Profile Owner");
-  assert.equal(ranking.ranking_visible, false);
+  assert.equal(ranking.ranking_visible, true);
   assert.equal(ranking.recall_ranking_visible, false);
   const after = await entitlementState(OWNER);
   assert.deepEqual(
@@ -122,7 +122,7 @@ test("Public Profile publication is explicit, independent and idempotent", async
   );
   assert.deepEqual(after.ranking, {
     display_name: "Profile Owner",
-    ranking_visible: false,
+    ranking_visible: true,
     recall_ranking_visible: false,
   });
 });
