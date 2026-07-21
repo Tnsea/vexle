@@ -1,4 +1,17 @@
-import { flagCatalog, type FlagPattern } from "@/lib/flag-catalog";
+import {
+  flagCatalog,
+  flagModelDetail,
+  flagPatternRegionColors,
+  flagPatternRegionIndexAt,
+  type FlagPattern,
+} from "@/lib/flag-catalog";
+import { resolveFlagModel } from "@/lib/flag-model";
+import {
+  applyCanvasFlagValidMask,
+  flagValidMaskFor,
+  strokeCanvasFlagSurface,
+} from "@/lib/flag-valid-mask";
+import { renderFixedSymbols } from "@/lib/flag-symbols";
 import type { FlagDefinition } from "@/types/game";
 
 function horizontal(
@@ -25,7 +38,7 @@ function vertical(
   });
 }
 
-function drawPattern(
+function drawBasePattern(
   context: CanvasRenderingContext2D,
   width: number,
   height: number,
@@ -62,6 +75,22 @@ function drawPattern(
     context.fillRect(0, height * 0.42, width, height * 0.16);
     return;
   }
+  if (pattern.kind === "template") {
+    const palette = pattern.colors.map(hexToRgb);
+    const image = context.createImageData(width, height);
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const color = palette[flagPatternRegionIndexAt(pattern, x / width, y / height)] ?? palette[0]!;
+        const offset = (y * width + x) * 4;
+        image.data[offset] = color[0];
+        image.data[offset + 1] = color[1];
+        image.data[offset + 2] = color[2];
+        image.data[offset + 3] = 255;
+      }
+    }
+    context.putImageData(image, 0, 0);
+    return;
+  }
   horizontal(context, width, height, ["#ffffff", "#d7141a"]);
   context.fillStyle = "#11457e";
   context.beginPath();
@@ -72,11 +101,42 @@ function drawPattern(
   context.fill();
 }
 
-export const flags: FlagDefinition[] = flagCatalog.map((flag) => ({
-  code: flag.code,
-  country: flag.country,
-  draw: (context, width, height) => drawPattern(context, width, height, flag.pattern),
-}));
+function drawPattern(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  pattern: FlagPattern,
+) {
+  drawBasePattern(context, width, height, pattern);
+  renderFixedSymbols(
+    context,
+    width,
+    height,
+    pattern.fixedSymbols,
+    flagPatternRegionColors(pattern),
+  );
+}
+
+function toFlagDefinition(flag: (typeof flagCatalog)[number]): FlagDefinition {
+  return {
+    code: flag.code,
+    country: flag.country,
+    modelDetail: flagModelDetail(flag),
+    validMask: flagValidMaskFor(flag.pattern) ?? undefined,
+    draw: (context, width, height) => drawPattern(context, width, height, flag.pattern),
+  };
+}
+
+export const flags: FlagDefinition[] = flagCatalog.map(toFlagDefinition);
+
+export function resolveFlagDefinition(
+  code: string,
+  flagModelVersion: string | null | undefined,
+  canonicalAssetHash: string | null | undefined,
+) {
+  const resolved = resolveFlagModel(code, flagModelVersion, canonicalAssetHash);
+  return resolved ? toFlagDefinition(resolved.flag) : null;
+}
 
 export function renderFlag(
   context: CanvasRenderingContext2D,
@@ -85,10 +145,18 @@ export function renderFlag(
   flag: FlagDefinition,
 ) {
   context.clearRect(0, 0, width, height);
+  context.save();
   flag.draw(context, width, height);
-  context.strokeStyle = "rgba(0, 0, 0, 0.18)";
-  context.lineWidth = 2;
-  context.strokeRect(1, 1, width - 2, height - 2);
+  context.restore();
+  applyCanvasFlagValidMask(context, flag.validMask ?? null, width, height);
+  strokeCanvasFlagSurface(
+    context,
+    flag.validMask ?? null,
+    width,
+    height,
+    "rgba(0, 0, 0, 0.18)",
+    2,
+  );
 }
 
 export function colorDistance(a: number[], b: number[]) {

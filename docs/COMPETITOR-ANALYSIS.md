@@ -1,5 +1,10 @@
 # Vexle Competitor Analysis
 
+- Status: strategic snapshot reconciled with the Increment 66 local baseline
+- Last reconciled: 2026-07-20
+- Detailed observed flow: `docs/VEXLE-ORG-UX-FLOW.md`
+- Local implementation and production deployment are separate states; see `docs/IMPLEMENTATION-ROADMAP.md`.
+
 ## Competitive set
 
 | Product | Core loop | Strengths | Gap/opportunity for Vexle |
@@ -12,21 +17,21 @@
 
 ## Feature comparison
 
-| Capability | Vexle MVP | vexle.org | Worldle | Flag Pixel | Draw the Country |
+| Capability | Vexle current local | vexle.org | Worldle | Flag Pixel | Draw the Country |
 |---|---:|---:|---:|---:|---:|
 | Daily shared puzzle | Yes | Yes | Yes | Yes | Yes |
 | Freehand drawing | Yes | Yes | No | No | Yes |
 | Standard answer comparison | Yes | Yes | Hints | Pixel compare | Outline overlay |
 | Practice | Yes | Yes | Yes | Limited | Yes |
-| Build/structured construction | No | Yes | No | No | No |
-| Packs/collection | No | Yes | No | No | No |
-| Multiplayer | No | Yes | No | No | Planned |
-| Account/gallery/map | No | Yes | No account core | Local stats | No account core |
+| Build/structured construction | Yes | Yes | No | No | No |
+| Packs/collection | Yes | Yes | No | No | No |
+| Multiplayer | Private Challenge and Party Draw/Recall/Spy implemented locally; production gates remain | Yes | No | No | Planned |
+| Optional recovery / gallery / map | Recovery profile, private Gallery, World Map, rankings and sharing implemented locally; production gates remain | Full account/gallery/map | No account core | Local stats | No account core |
 
 ## Strategic conclusion
 
 - Defensible wedge: “draw a flag from memory” with a real creative canvas, fast reveal and explainable comparison.
-- MVP advantage: no login, no paywall, fast page, transparent local data.
-- v1.1 advantage: best-in-category scoring explanation, share cards and searchable flag-learning content.
-- v2 advantage: Build + Packs + world map, introduced only after measuring core repeat play.
+- Current local advantage: no-login core, deterministic server scoring, active Review/Compare, sharing, Replay, Build/Packs, recovery/export/delete, private Gallery/Map, and explicit zero-commercialization boundaries.
+- Current live advantage verified on 2026-07-20: the canonical Daily experience plus `/flags` and `/flag-drawing-website`; broader local features require the release gates before they can be claimed live.
+- Next product advantage depends on production-hardening the implemented system, not inventing another parallel feature layer: reconcile Git, prove Supabase/provider/staging/rollback, then expand reviewed country learning pages.
 - Avoid cloning competitor wording, artwork, badges or proprietary implementations; use observed features only as product references.

@@ -2,24 +2,37 @@
 
 import { useEffect, useRef } from "react";
 
-import { flags, renderFlag } from "@/lib/flags";
+import { flags, renderFlag, resolveFlagDefinition } from "@/lib/flags";
+import type { CanonicalAssetHash, FlagModelVersion } from "@/lib/flag-model";
 
 interface FlagThumbnailProps {
   code: string;
   country: string;
   className?: string;
+  flagModelVersion?: FlagModelVersion;
+  canonicalAssetHash?: CanonicalAssetHash;
+  ariaLabel?: string;
 }
 
-export function FlagThumbnail({ code, country, className = "" }: FlagThumbnailProps) {
+export function FlagThumbnail({
+  code,
+  country,
+  className = "",
+  flagModelVersion,
+  canonicalAssetHash,
+  ariaLabel,
+}: FlagThumbnailProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const flag = flags.find((candidate) => candidate.code === code);
+    const flag = flagModelVersion && canonicalAssetHash
+      ? resolveFlagDefinition(code, flagModelVersion, canonicalAssetHash)
+      : flags.find((candidate) => candidate.code === code);
     const context = canvas?.getContext("2d");
     if (!canvas || !flag || !context) return;
     renderFlag(context, canvas.width, canvas.height, flag);
-  }, [code]);
+  }, [canonicalAssetHash, code, flagModelVersion]);
 
   return (
     <canvas
@@ -28,7 +41,7 @@ export function FlagThumbnail({ code, country, className = "" }: FlagThumbnailPr
       width={300}
       height={180}
       role="img"
-      aria-label={`Reference flag of ${country}`}
+      aria-label={ariaLabel ?? `Reference flag of ${country}`}
     />
   );
 }

@@ -1,0 +1,7 @@
+[
+  {
+    "assetId": "pt-national-emblem-v1",
+    "module": "@/lib/flag-assets/pt-national-emblem-v1",
+    "exportName": "PORTUGAL_NATIONAL_EMBLEM_ASSET"
+  }
+]

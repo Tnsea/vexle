@@ -2,11 +2,11 @@
 
 ## Overview
 - Target file: `src/components/SiteFooter.tsx`
-- Screenshot: `docs/design-references/vexle.pro/home-desktop-1440.png`
-- Interaction model: external links + focus.
+- Interaction model: internal navigation, external featured-directory links, hover and focus.
 
 ## DOM Structure
-`footer.site-footer` with eight `a.footer-badge` elements, each containing a local `<img>`.
+`footer.site-footer` contains brand copy, an internal navigation, six featured-directory
+links, and a copyright/no-account-required row.
 
 ## Computed Styles
 - Footer: flex wrap, center/center, gap 12px, width min(1320px,100vw - 32px), centered, padding 8px 0 34px.
@@ -14,15 +14,16 @@
 - Images: block, width auto, max-width 100%, height auto.
 - Focus-visible: 3px rgba(88,217,143,.55) outline, 4px offset.
 
-## Assets and links
-- SaaSDance `/assets/badges/saasdance.png` 200x54 -> `https://saasdance.com`
-- Findly `/assets/badges/findly.svg` 175x55 -> target listing URL
-- DeepLaunch `/assets/badges/deeplaunch.svg` 200x54 -> `https://deeplaunch.io`
-- Good AI Tools `/assets/badges/good-ai-tools.png` height 54 -> target listing URL
-- neeed `/assets/badges/neeed.svg` width 139 -> target listing URL
-- Puthusu `/assets/badges/puthusu.svg` 236x54 -> target listing URL
-- LaunchBuff `/assets/badges/launchbuff.svg` 256x80 -> `https://launchbuff.com`
-- DailyPings `/assets/badges/dailypings.svg` 179x32 -> target listing URL
+## Internal links
+
+- Play, Flag Drawing, Drawing Website, Packs, Archive, Map, Gallery, Stats, Ranking, Account, About, Privacy, Terms.
+- Map and Gallery point to `/map/` and `/gallery/`; Account points to `/account/`. Their presence must not imply that an account is required to play.
+
+## Featured links
+
+- DailyPings, Neeed Directory, LaunchBuff, MarketingDB, SaaSTool, and Findly.tools.
+- External links use `target=_blank` and `rel=noopener`; local badge assets are preferred when available.
 
 ## Responsive Behavior
-- Same flex-wrap behavior at all breakpoints; measured 188px desktop, 233px tablet, about 421px mobile.
+- The main footer stacks on narrow screens; internal links remain a two-column grid.
+- Featured links wrap without widening the document. The final meta row becomes a small grid on mobile.

@@ -1,82 +1,73 @@
+import Link from "next/link";
+
 import { FaqSection, faqs } from "@/components/FaqSection";
 import { FlagGame } from "@/components/FlagGame";
+import { DailyRankingBoard } from "@/components/DailyRankingBoard";
 import { HowToPlay } from "@/components/HowToPlay";
+import { JsonLd } from "@/components/JsonLd";
+import { PlayJourneyGuide } from "@/components/PlayJourneyGuide";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { HOW_TO_STEPS } from "@/lib/how-to";
+import {
+  createSchemaGraph,
+  organizationSchemaNode,
+  videoGameSchemaNode,
+  websiteSchemaNode,
+} from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
 export default function Page() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
-        name: "Vexle",
-        description: "Vexle is a daily flag drawing game played in the browser.",
-        inLanguage: "en-US",
-      },
-      {
-        "@type": "WebApplication",
-        "@id": `${SITE_URL}/#game`,
-        name: "Vexle - Daily Flag Drawing Game",
-        url: `${SITE_URL}/`,
-        applicationCategory: "GameApplication",
-        operatingSystem: "Any",
-        browserRequirements: "Requires a modern browser with Canvas support.",
-        isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: faqs.map(({ question, answers }) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
-        })),
-      },
-      {
-        "@type": "HowTo",
-        "@id": `${SITE_URL}/#how-to-play`,
-        name: "How to play Vexle",
-        description:
-          "Learn how to play Vexle: read the country, draw its flag from memory, then reveal and compare your server score.",
-        totalTime: "PT2M",
-        step: HOW_TO_STEPS.map((step, index) => ({
-          "@type": "HowToStep",
-          position: index + 1,
-          name: step.title,
-          text: `${step.summary} ${step.detail}`,
-        })),
-      },
-    ],
-  };
+  const structuredData = createSchemaGraph([
+    websiteSchemaNode,
+    organizationSchemaNode,
+    videoGameSchemaNode,
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: faqs.map(({ question, answers }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
+      })),
+    },
+  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={structuredData} />
       <SiteHeader />
       <main className="app-shell" id="main-content">
         <header className="topbar">
-          <div>
-            <p className="topbar-kicker">A daily visual memory game</p>
-            <h1>
-              Vexle — the daily <em>flag drawing</em> game.
-            </h1>
-          </div>
+          <h1>
+            Vexle — the daily <em>flag drawing</em> game.
+          </h1>
           <p className="topbar-note">
             One country. One blank canvas. Draw the flag before Vexle reveals the answer.
             <strong> A new prompt arrives every UTC day.</strong>
           </p>
         </header>
+        <div className="home-game-grid">
+          <FlagGame />
+          <DailyRankingBoard />
+        </div>
+        <PlayJourneyGuide />
         <HowToPlay />
-        <FlagGame />
+        <section className="mt-6 grid gap-4 sm:grid-cols-2" aria-label="Flag practice paths">
+          <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flags">
+            <div className="card-body p-5">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Choose a country</span>
+              <h2 className="card-title font-serif text-2xl">Flag drawing practice</h2>
+              <p className="text-sm text-base-content/70">Browse ten starting countries or open a random memory challenge.</p>
+            </div>
+          </Link>
+          <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flag-drawing-website/">
+            <div className="card-body p-5">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Evaluate the tool</span>
+              <h2 className="card-title font-serif text-2xl">Browser-based flag drawing website</h2>
+              <p className="text-sm text-base-content/70">Try a focused Japan demo and learn how Vexle works across devices.</p>
+            </div>
+          </Link>
+        </section>
         <FaqSection />
       </main>
       <SiteFooter />

@@ -5,18 +5,32 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "content:draft": "node --import tsx scripts/scaffold-content-release.ts",
+    "content:asset:apply": "node --import tsx scripts/apply-content-asset-registration.ts",
+    "content:provenance:create": "node --import tsx scripts/create-content-provenance.ts",
+    "content:deploy:verify": "node --import tsx scripts/verify-content-deployment.ts",
+    "content:deployment:worker": "node --import tsx scripts/run-content-deployment-worker.ts",
+    "content:operator:provision": "node --import tsx scripts/provision-content-operator.ts",
+    "content:validate": "node --import tsx scripts/validate-content-release.ts",
+    "docs:check": "node scripts/check-doc-links.mjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "node --stack_size=8192 node_modules/typescript/bin/tsc --noEmit",
+    "test": "npm run test:core && npm run test:advanced",
+    "test:core": "NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0 node scripts/run-node-tests.mjs core",
+    "test:advanced": "NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=1 node scripts/run-node-tests.mjs all",
     "test:unit": "node --import tsx --test tests/backend.test.ts",
-    "test:api": "node --import tsx --test tests/api.integration.test.ts"
+    "test:api": "NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=1 node --import tsx --test tests/api.integration.test.ts",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "verify": "npm run typecheck && npm run content:validate && npm run docs:check && npm test && npm run build && git diff --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.6",
+    "@svg-maps/world": "^2.0.0",
     "next": "16.2.10",
     "pngjs": "^7.0.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "sharp": "^0.34.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {

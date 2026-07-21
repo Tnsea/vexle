@@ -6,6 +6,7 @@ import { FlagThumbnail } from "@/components/FlagThumbnail";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { flagCountryPath } from "@/lib/flag-catalog";
 import { createBreadcrumbSchemaNode, createSchemaGraph } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
@@ -13,12 +14,12 @@ export const metadata: Metadata = {
   title: "Flag Drawing Website – Draw Country Flags Online | Vexle",
   description:
     "Use Vexle as a free flag drawing website for real country flags. Draw from memory in your browser, reveal the answer, compare your score, and practice more flags.",
-  alternates: { canonical: `${SITE_URL}/flag-drawing-website` },
+  alternates: { canonical: `${SITE_URL}/flag-drawing-website/` },
   openGraph: {
     title: "Flag Drawing Website for Country Flag Practice | Vexle",
     description:
       "Try a country flag drawing in your browser, reveal the real design, compare your accuracy, and continue through the Vexle flag library.",
-    url: `${SITE_URL}/flag-drawing-website`,
+    url: `${SITE_URL}/flag-drawing-website/`,
     type: "website",
   },
 };
@@ -57,9 +58,9 @@ export default function FlagDrawingWebsitePage() {
   const structuredData = createSchemaGraph([
     {
       "@type": ["WebPage", "WebApplication"],
-      "@id": `${SITE_URL}/flag-drawing-website#application`,
+      "@id": `${SITE_URL}/flag-drawing-website/#application`,
       name: "Vexle Flag Drawing Website",
-      url: `${SITE_URL}/flag-drawing-website`,
+      url: `${SITE_URL}/flag-drawing-website/`,
       applicationCategory: "GameApplication",
       operatingSystem: "Web Browser",
       browserRequirements: "Requires a modern browser with Canvas support.",
@@ -68,11 +69,11 @@ export default function FlagDrawingWebsitePage() {
     },
     createBreadcrumbSchemaNode([
       { name: "Home", path: "/" },
-      { name: "Flag Drawing Website", path: "/flag-drawing-website" },
+      { name: "Flag Drawing Website", path: "/flag-drawing-website/" },
     ]),
     {
       "@type": "FAQPage",
-      "@id": `${SITE_URL}/flag-drawing-website#faq`,
+      "@id": `${SITE_URL}/flag-drawing-website/#faq`,
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -118,7 +119,7 @@ export default function FlagDrawingWebsitePage() {
                     Start with one fixed demo, or skip directly to country selection and random practice.
                   </p>
                   <a className="btn btn-primary" href="#quick-demo">Try the Japan demo</a>
-                  <Link className="btn btn-outline" href="/flags/">Browse all flag drawings</Link>
+                  <Link className="btn btn-outline" href="/flags">Browse all flag drawings</Link>
                 </div>
               </aside>
             </div>
@@ -134,7 +135,7 @@ export default function FlagDrawingWebsitePage() {
                   Use the disc tool, brush, fill, or undo, then reveal when your memory has done its best.
                 </p>
               </div>
-              <Link className="btn btn-neutral" href="/flags/">Open the full flag drawing tool</Link>
+              <Link className="btn btn-neutral" href="/flags">Open the full flag drawing tool</Link>
             </div>
             <div className="alert alert-soft mb-5 border-base-content/25" role="note">
               <span>
@@ -163,9 +164,9 @@ export default function FlagDrawingWebsitePage() {
                   identify the biggest structural mismatch.
                 </p>
                 <p>
-                  The full{" "}<Link className="link font-bold" href="/flags/">country flag drawing hub</Link>{" "}
-                  adds ten launch-country choices and random practice, while the homepage supplies one
-                  shared Daily prompt. Each path
+                  The full{" "}<Link className="link font-bold" href="/flags">country flag drawing hub</Link>{" "}
+                  adds ten launch-country choices and random practice. Packs group related structures
+                  into longer sessions, while the homepage supplies one shared Daily prompt. Each path
                   uses the same drawing language, so time spent learning the controls carries across
                   the whole product.
                 </p>
@@ -290,7 +291,7 @@ export default function FlagDrawingWebsitePage() {
                   That boundary keeps the product focused. Country prompts have known answers, so Vexle
                   can hide the reference, calculate a meaningful comparison, and suggest another practice
                   path. If that is the task you want, continue to{" "}
-                  <Link className="link font-bold" href="/flags/">browse all country flags</Link>. If you
+                  <Link className="link font-bold" href="/flags">browse all country flags</Link>. If you
                   need professional artwork or print production, a dedicated design service will be a better fit.
                 </p>
               </div>
@@ -333,21 +334,21 @@ export default function FlagDrawingWebsitePage() {
                   These four examples preview different structures without reproducing the complete directory.
                 </p>
               </div>
-              <Link className="link font-bold" href="/flags/">See the complete flag library</Link>
+              <Link className="link font-bold" href="/flags">See the complete flag library</Link>
             </div>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ["jp", "Japan", "Centered disc"],
                 ["fr", "France", "Vertical tricolor"],
                 ["se", "Sweden", "Nordic cross"],
-                ["bd", "Bangladesh", "Offset disc"],
+                ["br", "Brazil", "Layered geometry"],
               ].map(([code, country, pattern]) => (
                 <article key={code} className="card border border-base-content/25 bg-base-100 shadow-none">
                   <figure className="px-4 pt-4"><FlagThumbnail code={code} country={country} /></figure>
                   <div className="card-body gap-2 p-4">
                     <h3 className="card-title text-lg">{country}</h3>
                     <p className="text-sm text-base-content/65">{pattern}</p>
-                    <Link className="btn btn-sm btn-outline mt-2" href={`/flags/?country=${code}#drawing-studio`}>
+                    <Link className="btn btn-sm btn-outline mt-2" href={flagCountryPath(code) ?? "/flags"}>
                       Try {country}
                     </Link>
                   </div>
@@ -369,9 +370,9 @@ export default function FlagDrawingWebsitePage() {
                 <p className="mt-4 text-base-content/75">
                   Repeating a short challenge later can show whether that correction lasted. Rotate
                   between bands, crosses, discs, and diagonals so the exercise teaches reusable visual
-                  patterns as well as individual countries. The free{" "}
-                  <Link className="link font-bold" href="/flags/">country flag drawing hub</Link>{" "}
-                  supplies a structured choice, and the{" "}<Link className="link font-bold" href="/">Daily game</Link>{" "}
+                  patterns as well as individual countries. The{" "}
+                  <Link className="link font-bold" href="/flags">country flag guides</Link>{" "}
+                  provide deliberate practice, and the{" "}<Link className="link font-bold" href="/">Daily game</Link>{" "}
                   adds a shared prompt every UTC day.
                 </p>
               </div>
@@ -412,7 +413,7 @@ export default function FlagDrawingWebsitePage() {
                   adds the discovery paths intentionally omitted from this focused evaluation page.
                 </p>
               </div>
-              <Link className="btn btn-neutral" href="/flags/">Browse all country flags</Link>
+              <Link className="btn btn-neutral" href="/flags">Browse all country flags</Link>
             </div>
           </section>
         </article>

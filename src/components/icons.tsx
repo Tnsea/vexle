@@ -1,14 +1,7 @@
 import type { SVGProps } from "react";
+import type { DrawingTool } from "@/types/game";
 
-export type ToolIconName =
-  | "brush"
-  | "fill"
-  | "eraser"
-  | "rect"
-  | "circle"
-  | "line"
-  | "undo"
-  | "clear";
+export type ToolIconName = DrawingTool | "undo" | "redo" | "clear";
 
 interface ToolIconProps extends SVGProps<SVGSVGElement> {
   name: ToolIconName;
@@ -74,11 +67,26 @@ export function ToolIcon({ name, ...props }: ToolIconProps) {
       </svg>
     );
   }
+  if (name === "star") {
+    return (
+      <svg {...common} {...props}>
+        <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+      </svg>
+    );
+  }
   if (name === "undo") {
     return (
       <svg {...common} {...props}>
         <path d="M9 7 4.5 11 9 15" />
         <path d="M5 11h8.5a5.5 5.5 0 0 1 5.5 5.5V18" />
+      </svg>
+    );
+  }
+  if (name === "redo") {
+    return (
+      <svg {...common} {...props}>
+        <path d="m15 7 4.5 4-4.5 4" />
+        <path d="M19 11h-8.5A5.5 5.5 0 0 0 5 16.5V18" />
       </svg>
     );
   }

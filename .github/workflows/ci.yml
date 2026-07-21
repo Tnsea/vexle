@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run content:validate
+      - run: npm run docs:check
+      - run: npm test
+      - run: npm run security:audit
+      - run: npm run build
+        env:
+          VEXLE_USE_MEMORY_DB: "1"
+      - run: git diff --check
+
+  advanced-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES: "1"
+          VEXLE_NEXT_DIST_DIR: .next-advanced
+          VEXLE_USE_MEMORY_DB: "1"
+      - run: npm run test:api
+        env:
+          VEXLE_NEXT_DIST_DIR: .next-advanced
+          VEXLE_USE_MEMORY_DB: "1"
+
+  ci-required:
+    if: ${{ always() }}
+    needs:
+      - verify
+      - advanced-integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every CI gate
+        env:
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          ADVANCED_INTEGRATION_RESULT: ${{ needs.advanced-integration.result }}
+        run: |
+          test "$VERIFY_RESULT" = "success"
+          test "$ADVANCED_INTEGRATION_RESULT" = "success"

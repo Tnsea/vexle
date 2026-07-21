@@ -3,9 +3,16 @@ import Link from "next/link";
 
 import { FlagGame } from "@/components/FlagGame";
 import { FlagThumbnail } from "@/components/FlagThumbnail";
+import {
+  CountryFlagPicker,
+  CountryIntentLink,
+} from "@/components/CountryFlagPicker";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import {
+  publishedCountryFlagPages,
+} from "@/content/country-flags/index.server";
 import { createBreadcrumbSchemaNode, createSchemaGraph } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
@@ -23,18 +30,31 @@ export const metadata: Metadata = {
   },
 };
 
-const launchCountries = [
-  { code: "fr", country: "France", pattern: "Vertical tricolor", difficulty: "Easy" },
-  { code: "de", country: "Germany", pattern: "Horizontal tricolor", difficulty: "Easy" },
-  { code: "it", country: "Italy", pattern: "Vertical tricolor", difficulty: "Easy" },
-  { code: "ie", country: "Ireland", pattern: "Vertical tricolor", difficulty: "Easy" },
-  { code: "nl", country: "Netherlands", pattern: "Horizontal tricolor", difficulty: "Easy" },
-  { code: "jp", country: "Japan", pattern: "Centered disc", difficulty: "Easy" },
-  { code: "bd", country: "Bangladesh", pattern: "Offset disc", difficulty: "Medium" },
-  { code: "se", country: "Sweden", pattern: "Nordic cross", difficulty: "Medium" },
-  { code: "cz", country: "Czechia", pattern: "Triangle and bands", difficulty: "Medium" },
-  { code: "ng", country: "Nigeria", pattern: "Vertical tricolor", difficulty: "Easy" },
-] as const;
+const launchCountryPresentation: Readonly<Record<string, Readonly<{
+  pattern: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+}>>> = {
+  br: { pattern: "Diamond and disc", difficulty: "Hard" },
+  ca: { pattern: "Maple leaf", difficulty: "Hard" },
+  de: { pattern: "Horizontal tricolor", difficulty: "Easy" },
+  fr: { pattern: "Vertical tricolor", difficulty: "Easy" },
+  gb: { pattern: "Layered crosses", difficulty: "Hard" },
+  gr: { pattern: "Cross and stripes", difficulty: "Medium" },
+  in: { pattern: "Bands and wheel", difficulty: "Hard" },
+  it: { pattern: "Vertical tricolor", difficulty: "Easy" },
+  jp: { pattern: "Centered disc", difficulty: "Easy" },
+  us: { pattern: "Stars and stripes", difficulty: "Hard" },
+};
+
+const launchCountries = publishedCountryFlagPages
+  .map((page) => ({
+    code: page.code,
+    country: page.country,
+    slug: page.slug,
+    pattern: launchCountryPresentation[page.code]?.pattern ?? "Detailed flag guide",
+    difficulty: launchCountryPresentation[page.code]?.difficulty ?? "Medium",
+  }))
+  .sort((left, right) => left.country.localeCompare(right.country, "en", { sensitivity: "base" }));
 
 const faqs = [
   {
@@ -66,17 +86,16 @@ const faqs = [
 
 const sectionClass = "border-t border-base-content/25 py-12 sm:py-16";
 
-export default async function FlagsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ country?: string | string[] }>;
-}) {
-  const requestedCountry = (await searchParams).country;
-  const requestedCode = Array.isArray(requestedCountry) ? requestedCountry[0] : requestedCountry;
-  const selectedCountry =
-    launchCountries.find((country) => country.code === requestedCode) ?? null;
-
+export default function FlagsPage() {
   const structuredData = createSchemaGraph([
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/flags#webpage`,
+      name: "Vexle Flag Drawing",
+      url: `${SITE_URL}/flags`,
+      description: metadata.description,
+      inLanguage: "en-US",
+    },
     {
       "@type": "WebApplication",
       "@id": `${SITE_URL}/flags#application`,
@@ -92,15 +111,6 @@ export default async function FlagsPage({
       { name: "Home", path: "/" },
       { name: "Flag Drawing", path: "/flags" },
     ]),
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/flags#faq`,
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    },
   ]);
 
   return (
@@ -136,22 +146,15 @@ export default async function FlagsPage({
                 <div className="card-body gap-3 p-4 sm:gap-4 sm:p-6">
                   <h2 className="card-title font-serif text-xl sm:text-2xl">Start a Flag Drawing Online</h2>
                   <p className="text-sm text-base-content/70">
-                    Pick one of ten launch countries, or let the practice mode surprise you.
+                    Pick one of the ten published country guides, or let practice mode surprise you.
                   </p>
-                  <form action="/flags/" method="get" className="grid gap-2 sm:gap-3">
-                    <label className="font-bold" htmlFor="country">Choose a country</label>
-                    <select
-                      className="select w-full border-base-content/40 bg-base-100"
-                      id="country"
-                      name="country"
-                      defaultValue={selectedCountry?.code ?? "jp"}
-                    >
-                      {launchCountries.map((country) => (
-                        <option key={country.code} value={country.code}>{country.country}</option>
-                      ))}
-                    </select>
-                    <button className="btn btn-primary" type="submit">Draw the selected flag</button>
-                  </form>
+                  <CountryFlagPicker
+                    countries={publishedCountryFlagPages.map((page) => ({
+                      code: page.code,
+                      country: page.country,
+                      href: `/flags/${page.slug}`,
+                    }))}
+                  />
                   <a className="btn btn-outline" href="#drawing-studio">Start a random challenge</a>
                 </div>
               </div>
@@ -163,9 +166,7 @@ export default async function FlagsPage({
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Interactive studio</p>
                 <h2 id="drawing-studio-title" className="mt-2 font-serif text-3xl sm:text-4xl">
-                  {selectedCountry
-                    ? `${selectedCountry.country} Flag Drawing Challenge`
-                    : "Try a Random Flag Drawing Challenge"}
+                  Try a Random Flag Drawing Challenge
                 </h2>
               </div>
               <span className="badge badge-outline h-auto px-3 py-2">Answer hidden until reveal</span>
@@ -177,20 +178,20 @@ export default async function FlagsPage({
               </span>
             </div>
             <span hidden data-density-marker="game-start" />
-            <FlagGame practice={{ initialFlagCode: selectedCountry?.code }} />
+            <FlagGame practice={{}} />
             <span hidden data-density-marker="game-end" />
           </section>
 
           <section className={sectionClass} aria-labelledby="choose-country-title">
             <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
               <div className="max-w-md">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Ten starting points</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Ten published guides</p>
                 <h2 id="choose-country-title" className="mt-2 font-serif text-4xl">Choose a Country Flag to Draw</h2>
                 <p className="mt-4 text-base-content/75">
                   A useful flag drawing session starts with the right amount of structure. The list
-                  moves from bands and a centered disc to crosses, triangles, diagonals, and layered
-                  geometry. Every Draw action opens that challenge on this page; no unpublished or
-                  duplicate country URL is created.
+                  moves from bands and a centered disc to crosses, emblems, and layered geometry.
+                  These ten independently reviewed guides are the country pages currently presented
+                  for deliberate selection on Vexle.
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -206,9 +207,12 @@ export default async function FlagsPage({
                       </div>
                       <p className="text-sm text-base-content/65">{country.pattern}</p>
                       <div className="card-actions mt-2">
-                        <Link className="btn btn-sm btn-outline w-full" href={`/flags/?country=${country.code}#drawing-studio`}>
+                        <CountryIntentLink
+                          className="btn btn-sm btn-outline w-full"
+                          href={`/flags/${country.slug}`}
+                        >
                           Draw {country.country}
-                        </Link>
+                        </CountryIntentLink>
                       </div>
                     </div>
                   </article>
@@ -300,9 +304,7 @@ export default async function FlagsPage({
                   Do not judge an easy flag only by its color count. Two-color designs can be
                   difficult when a disc is too large or a cross drifts toward the middle. Treat the
                   first attempt as a diagnosis: reveal, identify the largest mismatch, and repeat
-                  once. For a guided sequence, open the free{" "}
-                  <Link className="link font-bold" href="/flags/#drawing-studio">interactive drawing studio</Link>,
-                  which connects repeated Draw and Reveal practice.
+                  once from the same country page.
                 </p>
               </div>
             </div>
@@ -313,9 +315,9 @@ export default async function FlagsPage({
             <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {[
                 ["Bands", "France and Germany teach direction, order, and equal spacing before details enter the picture."],
-                ["Crosses", "Sweden makes placement more important than the number of colors."],
-                ["Discs", "Japan and Bangladesh train centering, scale, and offset placement inside larger fields."],
-                ["Triangles", "Czechia develops angled structure while preserving two horizontal bands."],
+                ["Crosses", "Sweden and Switzerland make placement more important than the number of colors."],
+                ["Discs and diamonds", "Japan and Brazil train centering, scale, and shapes nested inside larger fields."],
+                ["Triangles and diagonals", "Czechia, Jamaica, Trinidad and Tobago, and The Bahamas develop angled structure."],
               ].map(([name, copy]) => (
                 <article key={name} className="card border border-base-content/25 bg-base-100 shadow-none">
                   <div className="card-body p-5">
@@ -328,9 +330,9 @@ export default async function FlagsPage({
             <p className="mt-6 max-w-3xl text-base-content/75">
               Pattern-based flag drawing helps one lesson transfer to the next country. Once you can
               estimate thirds, every tricolor becomes easier to organize. Once you understand an
-              offset cross, related Nordic structures become easier to recall. The{" "}
-              <Link className="link font-bold" href="/flag-drawing-website/">flag drawing website guide</Link>{" "}
-              explains how this repeated practice works without replacing the open country selector.
+              offset cross, related Nordic structures become easier to recall. Use the ten published
+              country guides above for deliberate selection, or return to the random practice studio
+              when you want a new prompt.
             </p>
           </section>
 

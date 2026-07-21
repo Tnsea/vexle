@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
-
-const GOOGLE_ANALYTICS_ID = "G-WRX89X8LF1";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,25 +42,17 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const configuredAnalyticsId = process.env.VEXLE_GA_ID?.trim() ?? "";
+  const analyticsId = /^G-[A-Z0-9]+$/.test(configuredAnalyticsId)
+    ? configuredAnalyticsId
+    : null;
+
   return (
-    <html lang="en" data-theme="vexle">
-      <head>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GOOGLE_ANALYTICS_ID}');
-            `,
-          }}
-        />
-      </head>
-      <body>{children}</body>
+    <html lang="en" data-theme="vexle" data-scroll-behavior="smooth">
+      <body>
+        <SiteAnalytics measurementId={analyticsId} />
+        {children}
+      </body>
     </html>
   );
 }

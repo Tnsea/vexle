@@ -9,21 +9,26 @@
 `div.tool-panel` contains palette, custom color label/input, tool grid, and size label/range/value.
 
 ## Computed Styles
-- Tool panel: grid, gap 12px. Desktop >=1100 adds 14px padding, 1px `#343b49` border, 8px radius, rgba(34,40,53,.68).
-- Palette/tool grid: flex wrap gap 8px; desktop and <=540 use four equal grid columns.
-- Swatch: 38x38, 2px rgba(255,255,255,.2) border, 8px radius.
-- Active swatch: white border + 0 0 0 3px rgba(88,217,143,.35).
-- Tool button: min-height 42px, padding 8px 12px, background `#2d3340`, white text, weight 900, inset line, 8px radius.
-- Active tool: `#d8dde5` background, `#111318` text.
-- Custom/size: muted `#aeb7c4`, 13.6px, weight 900, gap 10px.
-- Color input: 52x38, transparent, 1px line, 8px radius. Size range width min(260px, 52vw).
+- Tool panel: grid within a flat, bordered control dock.
+- Palette: four equal columns with 8px gaps.
+- Swatch: full column width, at least 44x44px, 1px dark border, 2px radius.
+- Active swatch: inset white selection outline with a dark outer line.
+- Tool grid: two equal columns with 7px gaps on desktop.
+- Tool button: at least 46px high, left-aligned icon and label, flat border and square corners.
+- Active tool: dark ink background with light text; unavailable history actions use the native disabled state.
+- Custom colour: label plus 54x38px colour input. Stroke range uses `86px 1fr 42px` columns.
 
 ## States & Behaviors
 - Palette buttons: Red, White, Blue, Sky, Yellow, Green, Black, Orange.
-- Tools: Brush, Fill, Eraser, Rect, Circle, Line, Undo, Clear.
-- Props control active color, active tool, size, and all callbacks.
+- Tools: Brush, Fill, Eraser, Rect, Circle, Line, Star, Undo, Redo, Clear.
+- Tool labels, help text and keyboard shortcuts come from `src/lib/drawing-tools.ts`.
+- Props control active colour, active tool, size, Undo/Redo availability and all callbacks.
+- Circle and Star remain movable until the next mark; the rule is visible below the tool grid.
+- Parent history is a 50-step bidirectional stack. Clear, Fill and shape placement are undoable.
 
 ## Responsive Behavior
-- Desktop >=1100: palette/tool four columns; custom/size three columns `72px 1fr auto`.
-- <=540: palette/tool four columns; custom/size `64px 1fr auto`.
-- <=380: tool grid two columns; custom/size one column; color input 42px tall.
+- Desktop: palette four columns and tools two columns.
+- <=900: canvas and controls stack; the control dock temporarily uses tool content plus a 230px action column.
+- <=720: control dock and tool panel return to one column.
+- <=540: tool grid uses four compact columns.
+- <=390: tool grid returns to two columns with left-aligned labels.
