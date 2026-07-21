@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import {
   publishedCountryFlagPages,
 } from "@/content/country-flags/index.server";
+import { findFlag } from "@/lib/flag-catalog";
 import { createBreadcrumbSchemaNode, createSchemaGraph } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
@@ -56,14 +57,74 @@ const launchCountryPresentation: Readonly<Record<string, Readonly<{
   us: { pattern: "Stars and stripes", difficulty: "Hard" },
 };
 
+const templatePatternLabels: Readonly<Record<string, string>> = {
+  "bordered-saltire": "Layered crosses",
+  "canton-bands": "Canton and bands",
+  "canton-stripes-9": "Cross and nine stripes",
+  cross: "Freestanding cross",
+  "diagonal-2": "Diagonal fields",
+  "diagonal-band": "Bordered diagonal band",
+  diamond: "Diamond and disc",
+  "hoist-band-2": "Hoist field and two bands",
+  "hoist-band-3": "Hoist field and three bands",
+  "horizontal-2": "Two horizontal bands",
+  "horizontal-3": "Three horizontal bands",
+  "horizontal-4": "Four horizontal bands",
+  "horizontal-5": "Five weighted bands",
+  nordic: "Layered Nordic cross",
+  quartered: "Quartered field",
+  saltire: "Saltire and fields",
+  "triangle-bands-2": "Triangle and two bands",
+  "triangle-bands-3": "Triangle and three bands",
+  "vertical-3": "Three vertical bands",
+};
+
+function countryPresentation(code: string) {
+  const featured = launchCountryPresentation[code];
+  if (featured) return featured;
+
+  const pattern = findFlag(code)?.pattern;
+  if (!pattern) return { pattern: "Structured flag guide", difficulty: "Medium" as const };
+
+  let label: string;
+  if (pattern.kind === "horizontal") label = `${pattern.colors.length} horizontal bands`;
+  else if (pattern.kind === "vertical") label = `${pattern.colors.length} vertical bands`;
+  else if (pattern.kind === "disc") label = pattern.offsetX ? "Offset disc" : "Centered disc";
+  else if (pattern.kind === "nordic") label = "Nordic cross";
+  else if (pattern.kind === "czechia") label = "Triangle and two bands";
+  else label = templatePatternLabels[pattern.templateId] ?? "Layered flag geometry";
+
+  const hasSymbols = (pattern.fixedSymbols?.length ?? 0) > 0;
+  const complexTemplate = pattern.kind === "template" && [
+    "bordered-saltire",
+    "canton-bands",
+    "diagonal-2",
+    "quartered",
+    "triangle-bands-2",
+    "triangle-bands-3",
+  ].includes(pattern.templateId);
+  const easyPattern = pattern.kind === "horizontal" || pattern.kind === "vertical" || pattern.kind === "disc" ||
+    (pattern.kind === "template" && ["horizontal-2", "horizontal-3", "vertical-3"].includes(pattern.templateId));
+  const difficulty: "Easy" | "Medium" | "Hard" = hasSymbols || complexTemplate
+    ? "Hard"
+    : easyPattern
+      ? "Easy"
+      : "Medium";
+
+  return { pattern: label, difficulty };
+}
+
 const launchCountries = publishedCountryFlagPages
-  .map((page) => ({
-    code: page.code,
-    country: page.country,
-    slug: page.slug,
-    pattern: launchCountryPresentation[page.code]?.pattern ?? "Detailed flag guide",
-    difficulty: launchCountryPresentation[page.code]?.difficulty ?? "Medium",
-  }))
+  .map((page) => {
+    const presentation = countryPresentation(page.code);
+    return {
+      code: page.code,
+      country: page.country,
+      slug: page.slug,
+      pattern: presentation.pattern,
+      difficulty: presentation.difficulty,
+    };
+  })
   .sort((left, right) => left.country.localeCompare(right.country, "en", { sensitivity: "base" }));
 
 const faqs = [
@@ -156,7 +217,7 @@ export default function FlagsPage() {
                 <div className="card-body gap-3 p-4 sm:gap-4 sm:p-6">
                   <h2 className="card-title font-serif text-xl sm:text-2xl">Start a Flag Drawing Online</h2>
                   <p className="text-sm text-base-content/70">
-                    Pick one of the twenty published country guides, or let practice mode surprise you.
+                    Search ninety published country guides, or let practice mode surprise you.
                   </p>
                   <CountryFlagPicker
                     countries={publishedCountryFlagPages.map((page) => ({
@@ -195,12 +256,12 @@ export default function FlagsPage() {
           <section className={sectionClass} aria-labelledby="choose-country-title">
             <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
               <div className="max-w-md">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Twenty published guides</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Ninety published guides</p>
                 <h2 id="choose-country-title" className="mt-2 font-serif text-4xl">Choose a Country Flag to Draw</h2>
                 <p className="mt-4 text-base-content/75">
                   A useful flag drawing session starts with the right amount of structure. The list
                   moves from bands and a centered disc to crosses, emblems, and layered geometry.
-                  These twenty independently reviewed guides are the country pages currently presented
+                  These ninety independently reviewed guides are the country pages currently presented
                   for deliberate selection on Vexle.
                 </p>
               </div>
@@ -340,7 +401,7 @@ export default function FlagsPage() {
             <p className="mt-6 max-w-3xl text-base-content/75">
               Pattern-based flag drawing helps one lesson transfer to the next country. Once you can
               estimate thirds, every tricolor becomes easier to organize. Once you understand an
-              offset cross, related Nordic structures become easier to recall. Use the twenty published
+              offset cross, related Nordic structures become easier to recall. Use the ninety published
               country guides above for deliberate selection, or return to the random practice studio
               when you want a new prompt.
             </p>

@@ -21,7 +21,7 @@ CI also runs `npm run security:audit` against production dependencies.
 
 ## Current status
 
-- The current worktree includes Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges and social features alongside twenty reviewed guide entrances, 90 direct `/flags/{country-slug}` pages, password accounts and the homepage Daily Top 100. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback. Production currently contains the first ten reviewed guides; the ten additional guides remain local until this branch is integrated, deployed and live-verified.
+- The current worktree includes Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges and social features alongside ninety reviewed guide entrances, 90 direct `/flags/{country-slug}` pages, password accounts and the homepage Daily Top 100. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback. Production commit `4f1c13c` currently contains the first twenty reviewed guides; the remaining seventy guides stay local until this expansion is integrated, deployed and live-verified.
 - The chosen login identifier is normalized but unverified. No email provider, verification code, magic link, or email-based reset is part of this release.
 - Login and registration attempts are protected by server-authoritative digest-only rate limits; plaintext passwords are never stored.
 - Local completion is not a production claim. Verify Git, deployment, canonical URLs, cache, database migrations, and live user paths separately.

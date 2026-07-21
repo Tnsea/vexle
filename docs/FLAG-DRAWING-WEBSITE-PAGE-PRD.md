@@ -80,7 +80,7 @@ As an interested visitor, I want to browse all available country challenges so t
 
 - A primary or result-state CTA links to `/flags/` with descriptive anchor text.
 - Four featured-country cards link only to published country pages.
-- The page does not duplicate the complete twenty-country directory from `/flags/`.
+- The page does not duplicate the complete ninety-country directory from `/flags/`.
 - `/flags/` remains the main destination for country selection, filtering, and random practice.
 
 #### Story D: Understand the product boundary

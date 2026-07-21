@@ -32,7 +32,7 @@ export function PlayJourneyGuide() {
           <span aria-hidden="true">3</span>
           <div>
             <strong>Practice or check the Top 100</strong>
-            <p>Choose one of twenty published country guides, or compare today&apos;s eligible Daily score.</p>
+            <p>Choose one of ninety published country guides, or compare today&apos;s eligible Daily score.</p>
           </div>
         </li>
       </ol>

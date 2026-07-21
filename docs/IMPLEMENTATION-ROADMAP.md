@@ -2,7 +2,7 @@
 
 - Status: current release-gate roadmap
 - Last verified: 2026-07-21
-- Local implementation baseline: deployed Increment 67 + advanced-product launch, plus ten additional reviewed country guides pending integration
+- Local implementation baseline: deployed Increment 67 + advanced-product launch, plus seventy additional reviewed country guides pending integration
 - Product baseline: `docs/PRD.md`
 - Backend/release contract: `docs/BACKEND.md`
 
@@ -21,8 +21,8 @@ Never infer a later state from an earlier one.
 
 ## Current facts
 
-- Production deployment `d91f2c7` completed successfully on 2026-07-21 after PR #6. The canonical homepage, Account, Archive, Bounties, Events, Gallery, Growth, Map, Packs, Stats and Recall Ranking routes return 200; the homepage Draw Ranking API returns the Today public board with private no-store headers. The retired `/rankings/daily/` document correctly remains a private no-store 404.
-- Production currently exposes ten reviewed country guides. The current worktree adds ten more independently reviewed long-form guides, bringing the local total to twenty; those additional guides are not integrated, deployed or live-verified. In production `/flags/spain` remains a generic `noindex, nofollow` direct page and Spain is absent from the sitemap.
+- Production deployment `4f1c13c` completed successfully on 2026-07-21 after PR #7. The canonical homepage, Account, Archive, Bounties, Events, Gallery, Growth, Map, Packs, Stats and Recall Ranking routes return 200; the homepage Draw Ranking API returns the Today public board with private no-store headers. The retired `/rankings/daily/` document correctly remains a private no-store 404.
+- Production currently exposes twenty reviewed country guides. The current worktree adds seventy independently reviewed long-form guides, bringing the local total to ninety; those additional guides are not integrated, deployed or live-verified yet. Production `/flags/spain` is now indexable and the live sitemap contains twenty country-guide URLs.
 - The current branch HEAD is tree-equivalent to refreshed `origin/main`, but its country-page and documentation work is uncommitted. The separate local `main` branch remains behind and must not be used as evidence for the active worktree. Reconciliation must preserve the user-owned untracked backlink outputs and scripts.
 - Advanced product application routes are deployed and enabled by default. This does not prove that every real Supabase migration, permission, concurrency, capacity, secret, provider/cache, staging or rollback gate has been completed; those infrastructure and live-data-path gates remain open until evidence is recorded.
 - Gate results must be recorded from the current working tree after each change; older test counts, historical “not deployed” increment notes or screenshots are not current release evidence.
@@ -30,7 +30,7 @@ Never infer a later state from an earlier one.
 
 ## Eight production gates
 
-1. **Repository integration and CI** — review and commit the ten new guide modules, their hub/metadata/tests and synchronized documentation on top of current `origin/main`; preserve the user-owned backlink outputs/scripts, then open a PR and run required CI.
+1. **Repository integration and CI** — review and commit the seventy new guide modules, their hub/metadata/tests and synchronized documentation on top of current production; preserve the user-owned backlink outputs/scripts, then open a PR and run required CI.
 2. **Real Supabase migration lifecycle** — compile, apply, smoke, and rollback the migrations in order against an isolated staging project; Memory adapters and static SQL tests are not substitutes.
 3. **Permissions, concurrency, and capacity** — verify RLS/RPC/Storage ACLs with separate connections, idempotency and stale-write races, multi-worker claims, indexes/query plans, retention, object lifecycle, abuse limits, and representative P95 capacity.
 4. **Secrets and identity** — establish least-privilege Supabase credentials, independent production account/content secrets, KMS/HSM custody and rotation, operator provisioning/revocation, password-account rate-limit migration, trusted proxy/IP-header behavior, and recovery-code operational policy. Player Google/Apple and mail-provider configuration are not advanced-product release gates.
@@ -45,11 +45,11 @@ Never infer a later state from an earlier one.
 
 ## Recommended sequence
 
-1. Preserve and review the current dirty worktree; keep the ten new guides separate from user-owned backlink artifacts.
+1. Preserve and review the current dirty worktree; keep the seventy new guides separate from user-owned backlink artifacts.
 2. Create a reviewable integration commit/PR for the guide and knowledge-sync patch, then rerun the complete CI gate set.
 3. Execute the still-open database, permissions, capacity, secrets and provider/cache gates in isolated staging infrastructure.
 4. Complete the signed Staging canary for the exact integrated revision and retain the evidence.
-5. Obtain explicit production approval, deploy that revision, verify all twenty guide URLs plus canonical sitemap/cache behavior, and rehearse rollback.
+5. Use the existing explicit production approval, deploy the validated revision, verify all ninety guide URLs plus canonical sitemap/cache behavior, and rehearse rollback.
 6. Report the complete result while evidence is preserved; clean branches, artifacts or temporary data only after the user confirms cleanup from that report.
 
 Mexico authorization may proceed independently and must not delay non-Mexico infrastructure verification, but no implementation shortcut may bypass its publication gate.

@@ -1,23 +1,93 @@
+import { algeriaFlagPage } from "./algeria";
+import { argentinaFlagPage } from "./argentina";
+import { armeniaFlagPage } from "./armenia";
+import { austriaFlagPage } from "./austria";
+import { bangladeshFlagPage } from "./bangladesh";
+import { belgiumFlagPage } from "./belgium";
+import { beninFlagPage } from "./benin";
+import { boliviaFlagPage } from "./bolivia";
+import { botswanaFlagPage } from "./botswana";
 import { brazilFlagPage } from "./brazil";
+import { bulgariaFlagPage } from "./bulgaria";
+import { burkinaFasoFlagPage } from "./burkina-faso";
+import { cameroonFlagPage } from "./cameroon";
 import { canadaFlagPage } from "./canada";
+import { chadFlagPage } from "./chad";
+import { chileFlagPage } from "./chile";
+import { chinaFlagPage } from "./china";
+import { colombiaFlagPage } from "./colombia";
+import { costaRicaFlagPage } from "./costa-rica";
+import { coteDIvoireFlagPage } from "./cote-divoire";
+import { croatiaFlagPage } from "./croatia";
+import { czechiaFlagPage } from "./czechia";
 import { denmarkFlagPage } from "./denmark";
+import { dominicanRepublicFlagPage } from "./dominican-republic";
+import { estoniaFlagPage } from "./estonia";
 import { finlandFlagPage } from "./finland";
 import { franceFlagPage } from "./france";
+import { gabonFlagPage } from "./gabon";
 import { germanyFlagPage } from "./germany";
+import { ghanaFlagPage } from "./ghana";
 import { greeceFlagPage } from "./greece";
+import { guineaFlagPage } from "./guinea";
+import { hungaryFlagPage } from "./hungary";
+import { icelandFlagPage } from "./iceland";
 import { indiaFlagPage } from "./india";
+import { indonesiaFlagPage } from "./indonesia";
 import { irelandFlagPage } from "./ireland";
+import { israelFlagPage } from "./israel";
 import { italyFlagPage } from "./italy";
+import { jamaicaFlagPage } from "./jamaica";
 import { japanFlagPage } from "./japan";
+import { jordanFlagPage } from "./jordan";
+import { kuwaitFlagPage } from "./kuwait";
+import { laosFlagPage } from "./laos";
+import { latviaFlagPage } from "./latvia";
+import { lithuaniaFlagPage } from "./lithuania";
+import { luxembourgFlagPage } from "./luxembourg";
+import { madagascarFlagPage } from "./madagascar";
+import { maliFlagPage } from "./mali";
+import { mauritiusFlagPage } from "./mauritius";
+import { monacoFlagPage } from "./monaco";
+import { moroccoFlagPage } from "./morocco";
+import { myanmarFlagPage } from "./myanmar";
+import { nepalFlagPage } from "./nepal";
 import { netherlandsFlagPage } from "./netherlands";
+import { nigerFlagPage } from "./niger";
+import { nigeriaFlagPage } from "./nigeria";
 import { norwayFlagPage } from "./norway";
+import { pakistanFlagPage } from "./pakistan";
+import { palauFlagPage } from "./palau";
+import { palestineFlagPage } from "./palestine";
+import { panamaFlagPage } from "./panama";
+import { papuaNewGuineaFlagPage } from "./papua-new-guinea";
+import { peruFlagPage } from "./peru";
+import { philippinesFlagPage } from "./philippines";
 import { polandFlagPage } from "./poland";
+import { portugalFlagPage } from "./portugal";
+import { republicOfTheCongoFlagPage } from "./republic-of-the-congo";
+import { romaniaFlagPage } from "./romania";
+import { russiaFlagPage } from "./russia";
+import { senegalFlagPage } from "./senegal";
+import { sierraLeoneFlagPage } from "./sierra-leone";
+import { singaporeFlagPage } from "./singapore";
+import { southAfricaFlagPage } from "./south-africa";
+import { southKoreaFlagPage } from "./south-korea";
 import { spainFlagPage } from "./spain";
+import { sudanFlagPage } from "./sudan";
 import { swedenFlagPage } from "./sweden";
 import { switzerlandFlagPage } from "./switzerland";
+import { tanzaniaFlagPage } from "./tanzania";
+import { thailandFlagPage } from "./thailand";
+import { theBahamasFlagPage } from "./the-bahamas";
+import { theGambiaFlagPage } from "./the-gambia";
+import { trinidadAndTobagoFlagPage } from "./trinidad-and-tobago";
+import { turkiyeFlagPage } from "./turkiye";
 import { ukraineFlagPage } from "./ukraine";
+import { unitedArabEmiratesFlagPage } from "./united-arab-emirates";
 import { unitedKingdomFlagPage } from "./united-kingdom";
 import { unitedStatesFlagPage } from "./united-states";
+import { yemenFlagPage } from "./yemen";
 import type { CountryFlagPage } from "./schema";
 
 export const countryFlagPages = Object.freeze([
@@ -41,6 +111,76 @@ export const countryFlagPages = Object.freeze([
   netherlandsFlagPage,
   ukraineFlagPage,
   polandFlagPage,
+  belgiumFlagPage,
+  austriaFlagPage,
+  bangladeshFlagPage,
+  czechiaFlagPage,
+  nigeriaFlagPage,
+  icelandFlagPage,
+  jamaicaFlagPage,
+  theBahamasFlagPage,
+  palestineFlagPage,
+  sudanFlagPage,
+  madagascarFlagPage,
+  beninFlagPage,
+  unitedArabEmiratesFlagPage,
+  kuwaitFlagPage,
+  chileFlagPage,
+  trinidadAndTobagoFlagPage,
+  tanzaniaFlagPage,
+  republicOfTheCongoFlagPage,
+  papuaNewGuineaFlagPage,
+  panamaFlagPage,
+  romaniaFlagPage,
+  chadFlagPage,
+  maliFlagPage,
+  guineaFlagPage,
+  coteDIvoireFlagPage,
+  hungaryFlagPage,
+  russiaFlagPage,
+  bulgariaFlagPage,
+  estoniaFlagPage,
+  lithuaniaFlagPage,
+  latviaFlagPage,
+  luxembourgFlagPage,
+  sierraLeoneFlagPage,
+  gabonFlagPage,
+  armeniaFlagPage,
+  indonesiaFlagPage,
+  monacoFlagPage,
+  mauritiusFlagPage,
+  thailandFlagPage,
+  costaRicaFlagPage,
+  botswanaFlagPage,
+  theGambiaFlagPage,
+  palauFlagPage,
+  argentinaFlagPage,
+  colombiaFlagPage,
+  ghanaFlagPage,
+  senegalFlagPage,
+  cameroonFlagPage,
+  israelFlagPage,
+  singaporeFlagPage,
+  philippinesFlagPage,
+  dominicanRepublicFlagPage,
+  yemenFlagPage,
+  boliviaFlagPage,
+  peruFlagPage,
+  burkinaFasoFlagPage,
+  jordanFlagPage,
+  nigerFlagPage,
+  laosFlagPage,
+  myanmarFlagPage,
+  chinaFlagPage,
+  turkiyeFlagPage,
+  pakistanFlagPage,
+  moroccoFlagPage,
+  algeriaFlagPage,
+  southAfricaFlagPage,
+  southKoreaFlagPage,
+  portugalFlagPage,
+  croatiaFlagPage,
+  nepalFlagPage,
 ] satisfies readonly CountryFlagPage[]);
 
 export const publishedCountryFlagPages = Object.freeze(

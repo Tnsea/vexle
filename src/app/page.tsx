@@ -57,7 +57,7 @@ export default function Page() {
             <div className="card-body p-5">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Choose a country</span>
               <h2 className="card-title font-serif text-2xl">Vexle drawing practice</h2>
-              <p className="text-sm text-base-content/70">Browse twenty reviewed Vexle country guides or open a random memory challenge.</p>
+              <p className="text-sm text-base-content/70">Browse ninety reviewed Vexle country guides or open a random memory challenge.</p>
             </div>
           </Link>
           <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flag-drawing-website/">
