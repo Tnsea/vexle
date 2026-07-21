@@ -250,6 +250,7 @@ set search_path = pg_catalog, public, pg_temp
 as $function$
 declare
   v_operator public.content_operators%rowtype;
+  v_operator_id uuid;
   v_expires_at timestamptz;
 begin
   if p_session_digest is null
@@ -257,14 +258,19 @@ begin
      or p_now is null then
     return null;
   end if;
-  select operator_row, session_row.expires_at
-  into v_operator, v_expires_at
+  select operator_row.id, session_row.expires_at
+  into v_operator_id, v_expires_at
   from public.content_operator_sessions session_row
   join public.content_operators operator_row on operator_row.id = session_row.operator_id
   where session_row.session_digest = p_session_digest
     and session_row.revoked_at is null
     and session_row.expires_at > p_now
     and operator_row.active;
+  if not found then return null; end if;
+  select operator_row.*
+  into v_operator
+  from public.content_operators operator_row
+  where operator_row.id = v_operator_id;
   if not found then return null; end if;
   return jsonb_build_object(
     'operator', public.content_operator_json_v1(v_operator),
@@ -386,8 +392,8 @@ declare
   v_revision integer;
   v_note text;
 begin
-  select session_row, operator_row
-  into v_session, v_operator
+  select session_row.*
+  into v_session
   from public.content_operator_sessions session_row
   join public.content_operators operator_row on operator_row.id = session_row.operator_id
   where session_row.session_digest = p_session_digest
@@ -395,6 +401,13 @@ begin
     and session_row.expires_at > p_now
     and operator_row.active
   for update of session_row, operator_row;
+  if not found then
+    raise exception 'CONTENT_OPERATOR_AUTH_REQUIRED: Operator authentication is required.';
+  end if;
+  select operator_row.*
+  into v_operator
+  from public.content_operators operator_row
+  where operator_row.id = v_session.operator_id;
   if not found then
     raise exception 'CONTENT_OPERATOR_AUTH_REQUIRED: Operator authentication is required.';
   end if;

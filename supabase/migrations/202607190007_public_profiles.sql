@@ -324,7 +324,7 @@ begin
   where id = v_owner
   for update;
 
-  v_payload_digest := encode(digest(
+  v_payload_digest := encode(extensions.digest(
     convert_to(jsonb_build_object(
       'action', p_action,
       'publicKey', p_public_key,

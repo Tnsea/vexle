@@ -252,8 +252,8 @@ begin
   end if;
 
   if p_mode in ('create', 'cancel') then
-    select session_row, operator_row
-    into v_session, v_operator
+    select session_row.*
+    into v_session
     from public.content_operator_sessions session_row
     join public.content_operators operator_row on operator_row.id = session_row.operator_id
     where session_row.session_digest = p_session_digest
@@ -261,6 +261,13 @@ begin
       and session_row.expires_at > p_now
       and operator_row.active
     for update of session_row, operator_row;
+    if not found then
+      raise exception 'CONTENT_OPERATOR_AUTH_REQUIRED: Operator authentication is required.';
+    end if;
+    select operator_row.*
+    into v_operator
+    from public.content_operators operator_row
+    where operator_row.id = v_session.operator_id;
     if not found then
       raise exception 'CONTENT_OPERATOR_AUTH_REQUIRED: Operator authentication is required.';
     end if;
@@ -331,7 +338,7 @@ begin
        or p_plan -> 'cancellation' <> 'null'::jsonb
        or (p_plan ->> 'activateAt')::timestamptz < p_now
        or (p_plan ->> 'activateAt')::timestamptz >
-          p_now + case when v_kind = 'rollback' then interval '1 day' else interval '30 days' end
+          p_now + (case when v_kind = 'rollback' then interval '1 day' else interval '30 days' end)
        or (p_plan #>> '{target,builtAt}')::timestamptz > p_now + interval '30 seconds'
        or (v_kind = 'release' and (p_plan #>> '{target,builtAt}')::timestamptz < p_now - interval '30 days') then
       raise exception 'ACTIVATION_PAYLOAD_INVALID: The scheduled activation is invalid.';
@@ -552,7 +559,7 @@ begin
   if p_environment not in ('staging', 'production') or p_request_id is null or p_claim_id is null or p_now is null then
     raise exception 'ACTIVATION_REQUEST_INVALID: The worker claim is invalid.';
   end if;
-  v_meaning_digest := 'sha256:' || encode(digest(
+  v_meaning_digest := 'sha256:' || encode(extensions.digest(
     'claim|' || p_environment || '|' || p_claim_id::text,
     'sha256'
   ), 'hex');

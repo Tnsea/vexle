@@ -227,8 +227,8 @@ declare
   v_revision integer;
   v_note text;
 begin
-  select session_row, operator_row
-  into v_session, v_operator
+  select session_row.*
+  into v_session
   from public.content_operator_sessions session_row
   join public.content_operators operator_row on operator_row.id = session_row.operator_id
   where session_row.session_digest = p_session_digest
@@ -236,6 +236,13 @@ begin
     and session_row.expires_at > p_now
     and operator_row.active
   for update of session_row, operator_row;
+  if not found then
+    raise exception 'CONTENT_OPERATOR_AUTH_REQUIRED: Operator authentication is required.';
+  end if;
+  select operator_row.*
+  into v_operator
+  from public.content_operators operator_row
+  where operator_row.id = v_session.operator_id;
   if not found then
     raise exception 'CONTENT_OPERATOR_AUTH_REQUIRED: Operator authentication is required.';
   end if;

@@ -26,7 +26,7 @@ returns text
 language sql immutable
 set search_path = pg_catalog, public, pg_temp
 as $function$
-  select encode(digest(
+  select encode(extensions.digest(
     'party-pool-snapshot-v1' || E'\n' ||
     'party-pool-v1' || E'\n' ||
     p_type || E'\n' ||

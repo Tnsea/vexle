@@ -1,5 +1,7 @@
 begin;
 
+create extension if not exists pgcrypto with schema extensions;
+
 create table public.party_lobbies (
   id uuid primary key,
   host_player_id uuid not null,
@@ -173,7 +175,7 @@ create or replace function public.party_request_digest_v1(p_value text)
 returns text language sql immutable strict
 set search_path = pg_catalog, public, pg_temp
 as $function$
-  select 'sha256:' || encode(digest(p_value, 'sha256'), 'hex');
+  select 'sha256:' || encode(extensions.digest(p_value, 'sha256'), 'hex');
 $function$;
 
 create or replace function public.emit_party_event_v1(
