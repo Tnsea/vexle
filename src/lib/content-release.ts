@@ -46,7 +46,7 @@ export const CONTENT_SNAPSHOT_SCHEMA_VERSIONS = Object.freeze([
 ] as const);
 export type ContentSnapshotSchemaVersion =
   typeof CONTENT_SNAPSHOT_SCHEMA_VERSIONS[number];
-export const FLAG_CATALOG_RELEASE_VERSION = "flag-catalog-target-v2" as const;
+export const FLAG_CATALOG_RELEASE_VERSION = "flag-catalog-target-v3" as const;
 export const DAILY_ROTATION_VERSION = "daily-rotation-v1" as const;
 export const DAILY_ROTATION_EPOCH = "2026-01-01" as const;
 export const PACK_REGISTRY_VERSION = "pack-registry-v1" as const;

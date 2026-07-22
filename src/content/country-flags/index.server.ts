@@ -17,10 +17,12 @@ import { chileFlagPage } from "./chile";
 import { chinaFlagPage } from "./china";
 import { colombiaFlagPage } from "./colombia";
 import { costaRicaFlagPage } from "./costa-rica";
+import { cubaFlagPage } from "./cuba";
 import { coteDIvoireFlagPage } from "./cote-divoire";
 import { croatiaFlagPage } from "./croatia";
 import { czechiaFlagPage } from "./czechia";
 import { denmarkFlagPage } from "./denmark";
+import { democraticRepublicOfTheCongoFlagPage } from "./democratic-republic-of-the-congo";
 import { dominicanRepublicFlagPage } from "./dominican-republic";
 import { estoniaFlagPage } from "./estonia";
 import { finlandFlagPage } from "./finland";
@@ -30,6 +32,7 @@ import { germanyFlagPage } from "./germany";
 import { ghanaFlagPage } from "./ghana";
 import { greeceFlagPage } from "./greece";
 import { guineaFlagPage } from "./guinea";
+import { hondurasFlagPage } from "./honduras";
 import { hungaryFlagPage } from "./hungary";
 import { icelandFlagPage } from "./iceland";
 import { indiaFlagPage } from "./india";
@@ -46,6 +49,7 @@ import { latviaFlagPage } from "./latvia";
 import { lithuaniaFlagPage } from "./lithuania";
 import { luxembourgFlagPage } from "./luxembourg";
 import { madagascarFlagPage } from "./madagascar";
+import { maldivesFlagPage } from "./maldives";
 import { maliFlagPage } from "./mali";
 import { mauritiusFlagPage } from "./mauritius";
 import { monacoFlagPage } from "./monaco";
@@ -69,24 +73,30 @@ import { republicOfTheCongoFlagPage } from "./republic-of-the-congo";
 import { romaniaFlagPage } from "./romania";
 import { russiaFlagPage } from "./russia";
 import { senegalFlagPage } from "./senegal";
+import { seychellesFlagPage } from "./seychelles";
 import { sierraLeoneFlagPage } from "./sierra-leone";
 import { singaporeFlagPage } from "./singapore";
+import { somaliaFlagPage } from "./somalia";
 import { southAfricaFlagPage } from "./south-africa";
 import { southKoreaFlagPage } from "./south-korea";
 import { spainFlagPage } from "./spain";
 import { sudanFlagPage } from "./sudan";
+import { surinameFlagPage } from "./suriname";
 import { swedenFlagPage } from "./sweden";
 import { switzerlandFlagPage } from "./switzerland";
 import { tanzaniaFlagPage } from "./tanzania";
 import { thailandFlagPage } from "./thailand";
+import { timorLesteFlagPage } from "./timor-leste";
 import { theBahamasFlagPage } from "./the-bahamas";
 import { theGambiaFlagPage } from "./the-gambia";
+import { togoFlagPage } from "./togo";
 import { trinidadAndTobagoFlagPage } from "./trinidad-and-tobago";
 import { turkiyeFlagPage } from "./turkiye";
 import { ukraineFlagPage } from "./ukraine";
 import { unitedArabEmiratesFlagPage } from "./united-arab-emirates";
 import { unitedKingdomFlagPage } from "./united-kingdom";
 import { unitedStatesFlagPage } from "./united-states";
+import { vietnamFlagPage } from "./vietnam";
 import { yemenFlagPage } from "./yemen";
 import type { CountryFlagPage } from "./schema";
 
@@ -181,6 +191,16 @@ export const countryFlagPages = Object.freeze([
   portugalFlagPage,
   croatiaFlagPage,
   nepalFlagPage,
+  vietnamFlagPage,
+  somaliaFlagPage,
+  cubaFlagPage,
+  togoFlagPage,
+  maldivesFlagPage,
+  hondurasFlagPage,
+  surinameFlagPage,
+  democraticRepublicOfTheCongoFlagPage,
+  timorLesteFlagPage,
+  seychellesFlagPage,
 ] satisfies readonly CountryFlagPage[]);
 
 export const publishedCountryFlagPages = Object.freeze(

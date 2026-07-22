@@ -44,7 +44,7 @@ import { oauthSubjectHash } from "@/server/oauth-account";
 process.env.VEXLE_USE_MEMORY_DB = "1";
 
 const root = process.cwd();
-const NOW = Date.parse("2026-07-20T11:00:00.000Z");
+const NOW = Date.parse("2026-07-22T11:00:00.000Z");
 const SOURCE_REVISION = "0123456789abcdef0123456789abcdef01234567";
 const environmentKeys = [
   "SUPABASE_URL",
@@ -84,7 +84,7 @@ function configureProvider(provider: "google" | "apple") {
   process.env[`VEXLE_CONTENT_OAUTH_${provider.toUpperCase()}_ENABLED`] = "1";
 }
 
-function artifact(id: string, preparedBy: string, createdAt = "2026-07-20T11:00:00.000Z") {
+function artifact(id: string, preparedBy: string, createdAt = "2026-07-22T11:00:00.000Z") {
   const snapshot = buildCurrentContentSnapshot();
   const changed = {
     ...snapshot,
@@ -208,7 +208,7 @@ test("operator sessions use random bearer secrets, digest-only storage, expiry, 
 
 test("pure Draft workflow validates canonical import and independent review lifecycle", () => {
   const imported = createContentReleaseWorkflow({
-    artifact: artifact("content-release-2026-07-20-10", "release-editor"),
+    artifact: artifact("content-release-2026-07-22-10", "release-editor"),
     sourceRevision: SOURCE_REVISION,
     requestId: "11111111-1111-4111-8111-111111111111",
     operator: { actor: "release-editor", roles: ["editor", "reviewer"] },
@@ -265,7 +265,7 @@ test("Memory workbench persists import, idempotency, version conflicts, and two-
     actor: "release-reviewer",
     roles: ["reviewer"],
   });
-  const draftArtifact = artifact("content-release-2026-07-20-11", "release-editor");
+  const draftArtifact = artifact("content-release-2026-07-22-11", "release-editor");
   const importRequest = "11111111-1111-4111-8111-111111111111";
   const first = await importContentOperatorRelease({
     sessionToken: editor.token,
@@ -359,7 +359,7 @@ test("review rejection requires a bounded normalized reason and records it appen
   });
   const imported = await importContentOperatorRelease({
     sessionToken: editor.token,
-    artifact: artifact("content-release-2026-07-20-12", "reject-editor"),
+    artifact: artifact("content-release-2026-07-22-12", "reject-editor"),
     sourceRevision: SOURCE_REVISION,
     requestId: "66666666-6666-4666-8666-666666666666",
     now: NOW + 100,

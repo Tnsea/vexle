@@ -19,10 +19,10 @@ import sitemap from "@/app/sitemap";
 
 const root = process.cwd();
 
-test("all ninety country pages satisfy the deterministic word and keyword contract", () => {
+test("all one hundred country pages satisfy the deterministic word and keyword contract", () => {
   const summaries = validateCountryFlagPages();
-  assert.equal(countryFlagPages.length, 90);
-  assert.equal(summaries.length, 90);
+  assert.equal(countryFlagPages.length, 100);
+  assert.equal(summaries.length, 100);
   assert.deepEqual(
     countryFlagPages.map((page) => page.code).sort(),
     flagCatalog.map((flag) => flag.code).sort(),
@@ -41,14 +41,14 @@ test("all ninety country pages satisfy the deterministic word and keyword contra
 });
 
 test("all independently reviewed country pages are published", () => {
-  assert.equal(publishedCountryFlagPages.length, 90);
+  assert.equal(publishedCountryFlagPages.length, 100);
   assert.deepEqual(
     publishedCountryFlagPages.map((page) => page.slug).sort(),
     flagCatalog.map((flag) => flagCountrySlug(flag.country)).sort(),
   );
   assert.equal(publishedCountryFlagPages.every((page) => page.status === "published"), true);
   assert.equal(publishedCountryFlagPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
-  assert.equal(publishedCountryFlagPages.every((page) => page.reviewedAt === "2026-07-20" || page.reviewedAt === "2026-07-21"), true);
+  assert.equal(publishedCountryFlagPages.every((page) => ["2026-07-20", "2026-07-21", "2026-07-22"].includes(page.reviewedAt ?? "")), true);
   const waveTwoPages = countryFlagPages.filter((page) => page.wave === "wave-2");
   assert.equal(waveTwoPages.every((page) => page.status === "published"), true);
   assert.equal(waveTwoPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
@@ -60,6 +60,9 @@ test("all independently reviewed country pages are published", () => {
   assert.ok(countryUrls.includes("https://vexle.net/flags/sweden"));
   assert.ok(countryUrls.includes("https://vexle.net/flags/spain"));
   assert.ok(countryUrls.includes("https://vexle.net/flags/poland"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/vietnam"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/democratic-republic-of-the-congo"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/seychelles"));
 });
 
 test("every reviewed catalog country uses one clean canonical path", () => {
@@ -104,7 +107,7 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.match(hub, /href: `\/flags\/\$\{page\.slug\}`/);
   assert.doesNotMatch(hub, /countries=\{flagCatalog\.map/);
   assert.match(hub, /const launchCountries = publishedCountryFlagPages/);
-  assert.match(hub, /Choose a Country Flag to Draw|Ninety published guides/);
+  assert.match(hub, /Choose a Country Flag to Draw|One hundred published guides/);
   assert.doesNotMatch(hub, /Country Flag Practice Guides|country-guides-title/);
   assert.match(picker, /localeCompare\(right\.country, "en"/);
   assert.match(picker, /placeholder="Search countries"/);
@@ -120,13 +123,13 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.doesNotMatch(hub, /name="country"/);
   assert.doesNotMatch(hub, /flags\?country=/);
   assert.doesNotMatch(website, /flags\?country=/);
-  assert.match(website, /adds ninety reviewed country choices/);
+  assert.match(website, /adds one hundred reviewed country choices/);
   assert.doesNotMatch(website, /adds ten launch-country choices/);
-  assert.match(readme, /ninety reviewed guide entrances/);
+  assert.match(readme, /one hundred reviewed guide entrances/);
   assert.doesNotMatch(readme, /ten reviewed guide entrances/);
 });
 
-test("all ninety long-form bodies live in separate server-selected modules", async () => {
+test("all one hundred long-form bodies live in separate server-selected modules", async () => {
   for (const page of countryFlagPages) {
     const source = await readFile(join(root, `src/content/country-flags/${page.slug}.ts`), "utf8");
     assert.match(source, new RegExp(`slug: "${page.slug}"`));

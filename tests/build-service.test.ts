@@ -69,7 +69,7 @@ test("Daily Classic Build is idempotent, keeps the answer hidden for five attemp
   assert.equal(duplicate.deduplicated, true);
   assert.equal(created.run.answer, null);
   assert.equal(created.run.rulesVersion, "classic-build-v1");
-  assert.equal(created.run.flagModelVersion, "flag-model-v4");
+  assert.equal(created.run.flagModelVersion, "flag-model-v5");
   assert.match(created.run.canonicalAssetHash ?? "", /^sha256:[0-9a-f]{64}$/);
   assert.equal(created.run.packContentVersion, null);
   const storedRun = await getDatabase().findBuildRun(sessionId, created.run.id);
@@ -233,7 +233,7 @@ test("Pack Build pins its content version and rejects a stale stored Pack", asyn
     randomUUID(),
   );
   assert.equal(created.run.packContentVersion, pack.contentVersion);
-  assert.equal(created.run.flagModelVersion, "flag-model-v4");
+  assert.equal(created.run.flagModelVersion, "flag-model-v5");
   const stored = await getDatabase().findBuildRun(sessionId, created.run.id);
   assert.equal(stored?.pack_content_version, pack.contentVersion);
 

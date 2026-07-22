@@ -48,7 +48,7 @@ const profile: PublicProfileResponse = {
   draw: { completedDaily: 12, bestScore: 96, currentStreak: 4, scoreScale: 100 },
   recall: { completedRuns: 9, bestPoints: 440, currentDailyStreak: 3, scoreScale: 450 },
   collection: { stickers: 10, trophies: 1 },
-  map: { lit: 7, playable: 90, editorialEntities: 247 },
+  map: { lit: 7, playable: 100, editorialEntities: 247 },
   trophies: [{
     packKey: "open-flag-foundations",
     packSlug: "flag-foundations",
@@ -111,7 +111,7 @@ test("public page renders aggregate Card/Stats, share and report-only safety con
   assert.match(html, /Recall runs/);
   assert.match(html, /Best 440\/450/);
   assert.match(html, /World Map/);
-  assert.match(html, /of 90 playable/);
+  assert.match(html, /of 100 playable/);
   assert.match(html, /Flag Foundations/);
   assert.match(html, /Copy profile link/);
   assert.match(html, />Report</);

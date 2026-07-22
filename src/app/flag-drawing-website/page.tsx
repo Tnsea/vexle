@@ -165,7 +165,7 @@ export default function FlagDrawingWebsitePage() {
                 </p>
                 <p>
                   The full{" "}<Link className="link font-bold" href="/flags">country flag drawing hub</Link>{" "}
-                  adds ninety reviewed country choices and random practice. Packs group related structures
+                  adds one hundred reviewed country choices and random practice. Packs group related structures
                   into longer sessions, while the homepage supplies one shared Daily prompt. Each path
                   uses the same drawing language, so time spent learning the controls carries across
                   the whole product.

@@ -26,7 +26,7 @@ import {
 } from "@/lib/content-release-lock";
 
 const root = process.cwd();
-const DIGEST = "sha256:ae823b2910f04f025df7953d7145c197dafe880f51e27ab033f4eb11e91ad2f2";
+const DIGEST = "sha256:9331e13400e37c395a5fef4b8c0dc242deabe5a7fda0b30d869044901324d0cc";
 
 test("Content Release snapshot deterministically covers all six authoritative domains", () => {
   const first = buildCurrentContentSnapshot();
@@ -42,7 +42,7 @@ test("Content Release snapshot deterministically covers all six authoritative do
   assert.equal(first.events.items.length, 3);
   assert.equal(first.packs.items.length, 12);
   assert.equal(first.bounties.orderedEligibleFlagCodes.length, 89);
-  assert.equal(first.flags.items.length, 90);
+  assert.equal(first.flags.items.length, 100);
   assert.equal(first.flags.reviewedAssets.length, 1);
   assert.equal(first.flags.reviewedAssets[0]?.assetId, "pt-national-emblem-v1");
   assert.equal(first.flags.reviewedAssets[0]?.license.url, "https://www.presidencia.pt/avisos-legais/");
@@ -52,14 +52,14 @@ test("Content Release snapshot deterministically covers all six authoritative do
 test("Published Content Release lock matches the current snapshot and complete audit", () => {
   const snapshot = buildCurrentContentSnapshot();
   assert.equal(currentContentRelease.state, "published");
-  assert.equal(currentContentRelease.id, "content-release-2026-07-20-01");
+  assert.equal(currentContentRelease.id, "content-release-2026-07-22-01");
   assert.equal(currentContentRelease.digest, DIGEST);
   assert.equal(currentContentRelease.preparedBy, "content-editor");
   assert.equal(currentContentRelease.approvedBy, "content-reviewer");
   assert.equal(currentContentRelease.audit.length, 4);
   assert.equal(validateContentReleaseLock(currentContentRelease, snapshot), currentContentRelease);
   assert.equal(validateContentReleaseManifest(contentReleaseManifest), contentReleaseManifest);
-  assert.equal(contentReleaseManifest.length, 3);
+  assert.equal(contentReleaseManifest.length, 4);
   assert.equal(previousContentRelease.id, "content-release-2026-07-19-01");
   assert.equal(previousContentRelease.snapshotSchemaVersion, "content-snapshot-v1");
   assert.equal(previousContentRelease.digest, "sha256:25f6fb280a6a2942f4dbbaaea24b453c10f2b46373e94839fcd2bbd4435e6184");
@@ -145,10 +145,10 @@ test("Lifecycle rejects reversed audit time, invalid actors, and duplicate relea
 
 test("Rollback creates a new Draft without mutating the Published predecessor", () => {
   const rollback = createRollbackDraft({
-    id: "content-release-2026-07-20-03",
+    id: "content-release-2026-07-22-02",
     target: currentContentRelease,
     preparedBy: "rollback-editor",
-    createdAt: "2026-07-20T11:00:00.000Z",
+    createdAt: "2026-07-22T08:00:00.000Z",
   });
   assert.equal(rollback.state, "draft");
   assert.equal(rollback.rollbackOf, currentContentRelease.id);

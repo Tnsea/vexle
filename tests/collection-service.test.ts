@@ -103,7 +103,7 @@ test("World Map exposes the editorial 247 set and lights only verified Draw scor
 
   const map = await getWorldMap(sessionId, now);
   assert.equal(map.total, 247);
-  assert.equal(map.playable, 90);
+  assert.equal(map.playable, 100);
   assert.equal(map.threshold, 85);
   assert.equal(map.unlocked, 2);
   assert.equal(map.entities.find((entity) => entity.code === "fr")?.unlocked, false);

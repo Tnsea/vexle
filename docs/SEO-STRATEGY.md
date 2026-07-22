@@ -19,7 +19,7 @@
 - One H1: `Vexle — the daily flag drawing game.`
 - Current audited visible homepage copy: 748 English words and 23 case-insensitive `Vexle` occurrences, or 3.07% density, using the formula in `docs/PRD.md`.
 - Canonical `https://vexle.net`, `index, follow`, favicon/manifest, OG/Twitter metadata, and one JSON-LD graph are implemented and were live-verified on 2026-07-20.
-- `/flags` exposes ninety reviewed country guides and every canonical country has a direct, indexable `/flags/{country-slug}` route with unique long-form content, self-canonical metadata and sitemap membership.
+- The current worktree exposes one hundred reviewed country guides at direct, indexable `/flags/{country-slug}` routes with unique long-form content, self-canonical metadata and sitemap membership.
 - Production commit `2e3c333` was live-verified on 2026-07-21 with 90 country links on the hub, 90 country-guide sitemap URLs and self-canonical indexable samples from each content batch. See `docs/SITE-STRUCTURE.md`.
 - About, Privacy, Terms, the two flag-drawing landing pages, and the homepage have distinct metadata. Private/capability/operator routes use noindex and are excluded from sitemap; analytics exclusions are enforced by `analyticsPagePath` and route contracts.
 
