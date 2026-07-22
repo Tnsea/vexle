@@ -6,17 +6,19 @@ import {
   flagModelDetail,
 } from "@/lib/flag-catalog";
 import {
-  currentFlagModelProvenance,
+  resolveFlagModel,
   stableCanonicalJson,
   type CanonicalAssetHash,
   type FlagModelVersion,
   type FlagSceneCompilerVersion,
 } from "@/lib/flag-model";
+import { FLAG_MODEL_V4_MANIFEST } from "@/lib/flag-model-manifest";
 import { GRADE_CONFIG_VERSION } from "@/lib/grades";
 import type { FlagTemplateId } from "@/lib/flag-templates";
 
 export const DAILY_BOUNTY_RULES_VERSION = "daily-bounty-v1" as const;
 export const DAILY_BOUNTY_FLAG_CATALOG_VERSION = "flag-catalog-target-v1" as const;
+export const DAILY_BOUNTY_FLAG_MODEL_VERSION = "flag-model-v4" as const;
 export const DAILY_BOUNTY_SCORE_ALGORITHM_VERSION = "spatial-colour-v4" as const;
 export const DAILY_BOUNTY_THRESHOLD = 65 as const;
 export const DAILY_BOUNTY_TARGET_COUNT = 3 as const;
@@ -287,9 +289,15 @@ function targetFor(code: string, position: DailyBountyTargetPosition): DailyBoun
     throw new DailyBountyBoardError(`Bounty target ${code} is not publication-ready.`);
   }
 
-  let provenance: ReturnType<typeof currentFlagModelProvenance>;
+  const publishedHash = FLAG_MODEL_V4_MANIFEST[code as keyof typeof FLAG_MODEL_V4_MANIFEST];
+  if (!publishedHash) {
+    throw new DailyBountyBoardError(`Bounty target ${code} is absent from the frozen v4 model.`);
+  }
+  let provenance: NonNullable<ReturnType<typeof resolveFlagModel>>["provenance"];
   try {
-    provenance = currentFlagModelProvenance(flag);
+    const resolved = resolveFlagModel(code, DAILY_BOUNTY_FLAG_MODEL_VERSION, publishedHash);
+    if (!resolved) throw new TypeError("Missing frozen Bounty model.");
+    provenance = resolved.provenance;
   } catch {
     throw new DailyBountyBoardError(`Bounty target ${code} has no frozen full model.`);
   }

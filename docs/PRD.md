@@ -120,7 +120,7 @@ flowchart TD
 #### B. 评分系统（MVP）
 
 - 当前实现由服务器解码 900×540 PNG，使用 `spatial-colour-v4` 的 core 网格与自适应 semantic 层评估位置、官方色邻域、颜色面积、软边界、结构图形和关键徽记，再按版本化权重折算 0–100 分；浏览器传入的分数不会被信任。Canvas、SVG、命中测试、Recall、Build 与评分共用 `flag-scene-v2` 编译模型；结构化 path 支持 `M/L/H/V/C/Q/A/Z`、evenodd、stroke 与 stencil，`validMask` 已进入版本化模型和服务端评分分母。Portugal 使用葡萄牙总统府官方 SVG 经审核后写入 manifest 的本地 path 资产，Croatia 使用官方法律构造派生 scene，Nepal 的 Schedule 1 `validMask` 已贯通显示、交互、评分、Replay 与分享；Mexico 因 SEGOB 授权门禁继续 fail closed。历史结果保留原分数和算法版本且不追溯重算。
-- 每个新结果保存 `score-breakdown-v3`、当前 `flag-model-v4` 与 canonical SHA-256；v4 manifest 覆盖完整 90 面目录，历史 `flag-model-v3` 的 89 面、v2 的 86 面与 v1 的 78 面 manifest 继续精确解析。发布门禁仍独立决定某面旗帜能否进入当日题、排行榜与公开分享；刷新恢复显示原始版本，旧结果不追溯改写。
+- 每个新结果保存 `score-breakdown-v3`、当前 `flag-model-v5` 与 canonical SHA-256；v5 manifest 覆盖本地 100 面目录，历史 `flag-model-v4` 的 90 面、v3 的 89 面、v2 的 86 面与 v1 的 78 面 manifest 继续精确解析。发布门禁仍独立决定某面旗帜能否进入当日题、排行榜与公开分享；刷新恢复显示原始版本，旧结果不追溯改写。
 - 评分必须对大色块和布局敏感，对近似色、轻微位置偏移与手绘边缘适度容错；同一输入重复执行必须输出完全相同的分数和明细。
 - 反馈分段：90+ 优秀；70–89 接近；40–69 可识别；0–39 鼓励重试。
 - v1.1 需建立不少于 100 组人工标注样本，校准复杂旗帜、徽章旗帜和纯色边界的公平性。

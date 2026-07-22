@@ -31,7 +31,7 @@ interface FixtureOptions {
   mode?: "daily" | "practice" | "pack";
   startedAt?: number;
   responseMs?: number | readonly [number, number, number];
-  modelVersion?: "flag-model-v1" | "flag-model-v2" | "flag-model-v3" | "flag-model-v4";
+  modelVersion?: "flag-model-v1" | "flag-model-v2" | "flag-model-v3" | "flag-model-v4" | "flag-model-v5";
   packKey?: string;
   contentVersion?: string | null;
   wrongRounds?: readonly number[];
@@ -41,7 +41,7 @@ const DEFAULT_START = Date.parse("2026-07-18T08:00:00.000Z");
 const FLAG_CODES = ["fr", "de", "jp"] as const;
 
 function provenanceFor(code: string, version: NonNullable<FixtureOptions["modelVersion"]>) {
-  if (version === "flag-model-v4") return currentFlagModelProvenance(code);
+  if (version === "flag-model-v5") return currentFlagModelProvenance(code);
   const manifest = version === "flag-model-v1"
     ? FLAG_MODEL_V1_MANIFEST
     : version === "flag-model-v2"
@@ -62,7 +62,7 @@ function responseFor(options: FixtureOptions, index: number) {
 
 function completedFixture(options: FixtureOptions): Fixture {
   const mode = options.mode ?? "practice";
-  const modelVersion = options.modelVersion ?? "flag-model-v4";
+  const modelVersion = options.modelVersion ?? "flag-model-v5";
   const createdAt = options.startedAt ?? DEFAULT_START;
   let cursor = createdAt + 1_000;
   const rounds = recallRoundRules.map((rule, index): RecallRoundRow => {

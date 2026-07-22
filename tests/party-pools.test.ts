@@ -34,7 +34,7 @@ test("Party pool IDs and the two open snapshots are frozen and bounded", () => {
   assert.equal(world.flagCodes.length, 89);
   assert.equal(new Set(world.flagCodes).size, 89);
   assert.equal(world.flagCodes.includes("gr"), false);
-  assert.equal(flagCatalog.length, 90);
+  assert.equal(flagCatalog.length, 100);
   assert.equal(validatePartyPoolSnapshot(classics), classics);
   assert.equal(validatePartyPoolSnapshot(world), world);
   assert.equal(Object.isFrozen(world.flagCodes), true);

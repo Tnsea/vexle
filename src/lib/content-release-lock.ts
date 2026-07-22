@@ -573,7 +573,7 @@ export const secondContentRelease = frozenRecord({
 
 /** Local registry publication for the 90-model catalog baseline. This does not
  * deploy an environment or publish any draft country SEO page. */
-export const currentContentRelease = frozenRecord({
+export const thirdContentRelease = frozenRecord({
   id: "content-release-2026-07-20-01",
   schemaVersion: CONTENT_RELEASE_SCHEMA_VERSION,
   snapshotSchemaVersion: CONTENT_SNAPSHOT_SCHEMA_VERSION,
@@ -628,8 +628,66 @@ export const currentContentRelease = frozenRecord({
   ],
 });
 
+/** Local registry publication for the reviewed 100-model catalog. This records
+ * the immutable content snapshot only; it does not deploy any environment. */
+export const currentContentRelease = frozenRecord({
+  id: "content-release-2026-07-22-01",
+  schemaVersion: CONTENT_RELEASE_SCHEMA_VERSION,
+  snapshotSchemaVersion: CONTENT_SNAPSHOT_SCHEMA_VERSION,
+  digest: "sha256:9331e13400e37c395a5fef4b8c0dc242deabe5a7fda0b30d869044901324d0cc",
+  state: "published",
+  preparedBy: "content-editor",
+  approvedBy: "content-reviewer",
+  publishedBy: "release-operator",
+  createdAt: "2026-07-22T07:00:00.000Z",
+  reviewedAt: "2026-07-22T07:10:00.000Z",
+  approvedAt: "2026-07-22T07:20:00.000Z",
+  publishedAt: "2026-07-22T07:30:00.000Z",
+  rejectedAt: null,
+  rollbackOf: null,
+  audit: [
+    {
+      sequence: 1,
+      action: "draft-created",
+      actor: "content-editor",
+      at: "2026-07-22T07:00:00.000Z",
+      fromState: null,
+      toState: "draft",
+      digest: "sha256:9331e13400e37c395a5fef4b8c0dc242deabe5a7fda0b30d869044901324d0cc",
+    },
+    {
+      sequence: 2,
+      action: "submitted-for-review",
+      actor: "content-editor",
+      at: "2026-07-22T07:10:00.000Z",
+      fromState: "draft",
+      toState: "review",
+      digest: "sha256:9331e13400e37c395a5fef4b8c0dc242deabe5a7fda0b30d869044901324d0cc",
+    },
+    {
+      sequence: 3,
+      action: "approved",
+      actor: "content-reviewer",
+      at: "2026-07-22T07:20:00.000Z",
+      fromState: "review",
+      toState: "approved",
+      digest: "sha256:9331e13400e37c395a5fef4b8c0dc242deabe5a7fda0b30d869044901324d0cc",
+    },
+    {
+      sequence: 4,
+      action: "published",
+      actor: "release-operator",
+      at: "2026-07-22T07:30:00.000Z",
+      fromState: "approved",
+      toState: "published",
+      digest: "sha256:9331e13400e37c395a5fef4b8c0dc242deabe5a7fda0b30d869044901324d0cc",
+    },
+  ],
+});
+
 export const contentReleaseManifest = Object.freeze([
   previousContentRelease,
   secondContentRelease,
+  thirdContentRelease,
   currentContentRelease,
 ]);

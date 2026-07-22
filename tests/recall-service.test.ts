@@ -146,7 +146,7 @@ test("Practice Recall uses server flash windows, restores, scores 450, and award
   assert.equal(created.run.packContentVersion, null);
   assert.equal(created.run.rounds[0]?.status, "flashing");
   assert.equal(created.run.rounds[0]?.flashTarget?.flagCode.length, 2);
-  assert.equal(created.run.rounds.every((round) => round.flagModelVersion === "flag-model-v4"), true);
+  assert.equal(created.run.rounds.every((round) => round.flagModelVersion === "flag-model-v5"), true);
   assert.equal(
     created.run.rounds.every((round) => /^sha256:[0-9a-f]{64}$/.test(round.canonicalAssetHash ?? "")),
     true,

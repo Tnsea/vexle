@@ -1,0 +1,44 @@
+import { defineStructuredFlagGuide } from "./belgium";
+
+export const somaliaFlagPage = defineStructuredFlagGuide({
+  slug: "somalia",
+  code: "so",
+  country: "Somalia",
+  keyword: "Somalia flag",
+  secondaryKeywords: ["Somali flag drawing", "blue flag white star", "Somalia flag proportions", "draw Somalia online", "Somali national symbols"],
+  title: "Somalia Flag Drawing Guide, White Star and Blue Field",
+  description: "Draw the Somalia flag from memory and learn its azure field, centred white five-pointed star, visual history, common mistakes, and Vexle scoring cues.",
+  ogTitle: "Somalia Flag Drawing Practice and Star Placement Guide",
+  ogDescription: "Practise Somalia's azure field and central white star, then study construction, memory cues, history, look-alikes, and comparison feedback.",
+  hero: "The {k} is visually spare but unforgiving: one white five-pointed star must sit calmly at the centre of an uninterrupted azure field. With no stripes or secondary marks to distribute attention, colour coverage, emblem scale, and symmetry decide whether the remembered image feels balanced.",
+  practice: [
+    "Start the {k} exercise from a blank frame and do not open a reference. Cover the canvas in azure, find both midlines, and construct one upright white star around their crossing. Submit only when all five points feel evenly spaced.",
+    "Keep the {k} free of outlines, shadows, text, and extra stars. The comparison rewards the two official visual elements and their relationship. Decide field shade, star radius, and centre deliberately so the reveal can diagnose a specific memory choice.",
+  ],
+  sections: [
+    { id: "recall", heading: "Reduce the Design to Two Layers", a: "Recall the {k} as a full blue layer followed by a single white emblem. Before drawing, state the star count and its centre placement. After reveal, separate a field-colour error from a star error, because changing both at once makes the next score difficult to interpret.", b: "For the next {k} attempt, retain every accurate region. A correctly filled field needs no repainting if the star alone drifted. Move or resize the emblem while preserving its five points, then compare the same centre and outer-radius measurements again." },
+    { id: "legal-description", heading: "Follow the Constitutional Description", a: "Somalia's constitutional text describes the {k} as azure, rectangular, and bearing a white star with five equal points in its centre. That compact wording is also a practical build specification: one rectangle, one colour, one regular emblem, and no additional device.", b: "The {k} star should read as part of the field rather than as a tiny badge. Its exact visual scale matters in memory practice, but the first legal relationships are equality of the five points and central placement. Establish those before fine-tuning colour." },
+    { id: "star", heading: "Draw Five Equal White Points", a: "Place the upper point of the {k} star vertically, then distribute the remaining points at equal angular intervals. Keep all outer tips the same radius from the centre and all inner notches on a smaller circle. This prevents one arm from becoming a long directional arrow.", b: "A hand-drawn {k} often becomes lopsided at the lower pair of points. Compare their heights and their distance from the vertical centreline. The left and right arms should also mirror one another instead of pulling the apparent centre toward one side." },
+    { id: "field", heading: "Cover the Azure Field Cleanly", a: "The azure field of the {k} reaches all four edges without bands, borders, or a differently coloured canton. Use a broad fill and inspect the corners after finishing. Thin white gaps are disproportionately obvious because the design otherwise contains only one white area.", b: "Do not turn the {k} field into navy, teal, or a gradient. Browser colour reproduction varies, so prioritize a consistent clear blue region and its contrast with the star. The Vexle target is a structured visual model, not a physical textile colour certificate." },
+    { id: "memory", heading: "Remember Sky, Centre, Five", a: "Use “sky, centre, five” as a retrieval cue for the {k}. Sky recalls the azure field, centre fixes the placement, and five confirms the emblem. Say the words once, then draw in the same order so the cue supports action rather than replacing observation.", b: "Separate the {k} from Vietnam by swapping both palette roles: Somalia uses a blue field and white star, while Vietnam uses red and yellow. Keep the shared one-star centre structure, but retrieve the colour pair independently before making the first mark." },
+    { id: "history", heading: "Connect the Star to the Modern State", a: "The modern {k} was adopted in 1954, before independence in 1960, and its central white star became the defining national device. The constitutional description confirms the continuing azure rectangle and five equal white points rather than a later decorative elaboration.", b: "Use that history to remember the simplicity of the {k}. The national emblem is not placed on the flag, and the star is not surrounded by a wreath or inscription. Documented continuity is a better cue than inventing extra symbolic objects." },
+    { id: "mistakes", heading: "Avoid Extra Stars and Uneven Arms", a: "Common {k} mistakes include drawing a cluster, making six points, shrinking the emblem into a small dot, or placing it high like a canton badge. Count the outer points before reveal and check that the geometric centre remains at half the canvas width and height.", b: "Another {k} error is making the star's white interior translucent or leaving blue holes between disconnected triangles. Draw one continuous silhouette. If an outline tool creates a blue stroke around it, fill to the actual boundary rather than adding an unofficial border." },
+    { id: "comparison", heading: "Compare Negative Space Around the Star", a: "Negative space gives the fastest {k} placement test. Look at the blue gaps between the star's furthest left and right points and the canvas edges, then compare the top and bottom gaps. Matching opposing spaces reveals drift without relying on brightness.", b: "When the {k} star appears off centre despite equal gaps, inspect point lengths. One oversized arm can move the visual weight while the centre coordinate stays correct. Repair the single point instead of shifting the entire emblem and creating a new placement error." },
+    { id: "scoring", heading: "Use the Match Score as a Diagnostic", a: "Vexle compares the {k} drawing with a versioned model on a 300×180 surface. The large azure region drives palette and coverage evidence, while the star contributes placement, structure, and edge evidence. Both layers must agree for a high match.", b: "Review the {k} result in a fixed order: corners, field colour, star centre, outer radius, then five-point symmetry. The percentage describes similarity inside the game and does not certify official manufacturing proportions, fabric, or ceremonial display." },
+  ],
+  faqs: [
+    { question: "What appears in the centre of Somalia's flag?", answer: "The {k} has one white star with five equal points in the centre of an azure rectangular field. There are no stripes, words, borders, or smaller companion stars." },
+    { question: "Is the Somali star supposed to point upward?", answer: "In the standard {k} presentation, one point faces upward and the remaining four are evenly distributed. Keeping that rotation makes the emblem stable and easy to compare for symmetry." },
+    { question: "How is Somalia's design different from Vietnam's?", answer: "The {k} uses azure and white, while Vietnam uses a red field and yellow star. Both place one five-pointed star centrally, so retrieve the palette before relying on their shared layout." },
+  ],
+  relatedSlugs: ["vietnam", "ghana", "morocco"],
+  relatedIntro: "Continue with published star exercises that separate a single central emblem from canton marks, outlined pentagrams, and stars placed across striped fields.",
+  sourcesIntro: "The design description was checked against Somalia's parliamentary constitutional publication and an independent institutional country reference.",
+  sources: [
+    { title: "Somali Constitution", publisher: "Federal Parliament of Somalia", url: "https://parliament.gov.so/wp-content/uploads/2024/12/1960_somali_constitution_-_english.pdf", tier: "primary" },
+    { title: "Somalia country reference", publisher: "CIA World Factbook", url: "https://www.cia.gov/the-world-factbook/countries/somalia/", tier: "secondary" },
+  ],
+  finalHeading: "Retry Somalia From the Centre Out",
+  finalBody: "Rebuild the {k} with a complete azure field, one measured centre, and five equal white points. Preserve the negative space around the emblem before submitting the next comparison.",
+  reviewedAt: "2026-07-22",
+});

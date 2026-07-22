@@ -36,6 +36,18 @@ import {
   nepalValidMask,
 } from "@/lib/flag-scenes-wave-d-np";
 import { portugalSymbols } from "@/lib/flag-scenes-wave-d-pt";
+import {
+  cubaSymbols,
+  drCongoSymbols,
+  hondurasSymbols,
+  maldivesSymbols,
+  seychellesSymbols,
+  somaliaSymbols,
+  surinameSymbols,
+  timorLesteSymbols,
+  togoSymbols,
+  vietnamSymbols,
+} from "@/lib/flag-scenes-wave-e";
 import { withFlagValidMask } from "@/lib/flag-valid-mask";
 import type { FlagModelDetail } from "@/types/game";
 import { FLAG_MODEL_V3_MANIFEST } from "@/lib/flag-model-manifest";
@@ -401,6 +413,16 @@ export const flagCatalog: FlagCatalogEntry[] = [
   { code: "pt", country: "Portugal", modelDetail: "complete", pattern: { kind: "template", templateId: "vertical-3", colors: ["#006035", "#ed1c24", "#ed1c24"], regionWeights: [2, 1.5, 1.5], fixedSymbols: portugalSymbols } },
   { code: "hr", country: "Croatia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-3", colors: ["#ff0000", "#ffffff", "#171796"], fixedSymbols: croatiaSymbols } },
   { code: "np", country: "Nepal", modelDetail: "complete", pattern: withFlagValidMask({ kind: "template", templateId: "horizontal-2", colors: [NEPAL_CRIMSON, NEPAL_CRIMSON], fixedSymbols: nepalSymbols }, nepalValidMask) },
+  { code: "vn", country: "Vietnam", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#da251d", "#da251d"], fixedSymbols: vietnamSymbols } },
+  { code: "so", country: "Somalia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#4189dd", "#4189dd"], fixedSymbols: somaliaSymbols } },
+  { code: "cu", country: "Cuba", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-5", colors: ["#002a8f", "#ffffff", "#002a8f", "#ffffff", "#002a8f"], fixedSymbols: cubaSymbols } },
+  { code: "tg", country: "Togo", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-5", colors: ["#006a4e", "#ffce00", "#006a4e", "#ffce00", "#006a4e"], fixedSymbols: togoSymbols } },
+  { code: "mv", country: "Maldives", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#d21034", "#d21034"], fixedSymbols: maldivesSymbols } },
+  { code: "hn", country: "Honduras", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-3", colors: ["#00bce4", "#ffffff", "#00bce4"], fixedSymbols: hondurasSymbols } },
+  { code: "sr", country: "Suriname", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-5", colors: ["#377e3f", "#ffffff", "#b40a2d", "#ffffff", "#377e3f"], regionWeights: [2, 1, 4, 1, 2], fixedSymbols: surinameSymbols } },
+  { code: "cd", country: "Democratic Republic of the Congo", modelDetail: "complete", pattern: { kind: "template", templateId: "diagonal-band", colors: ["#00a3e0", "#00a3e0", "#f7d618", "#ce1021"], fixedSymbols: drCongoSymbols } },
+  { code: "tl", country: "Timor-Leste", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#da291c", "#da291c"], fixedSymbols: timorLesteSymbols } },
+  { code: "sc", country: "Seychelles", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#007a3d", "#007a3d"], fixedSymbols: seychellesSymbols } },
 ];
 
 // Fail at module load if a legally restricted emblem is accidentally exposed.

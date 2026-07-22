@@ -20,6 +20,7 @@ export interface StructuredFlagGuideInput {
   sources: Array<{ title: string; publisher: string; url: string; tier: "primary" | "secondary" }>;
   finalHeading: string;
   finalBody: string;
+  reviewedAt?: string;
 }
 
 /**
@@ -118,7 +119,7 @@ export function defineStructuredFlagGuide(input: StructuredFlagGuideInput) {
     finalCta: { heading: input.finalHeading, body: expand(input.finalBody) },
     author: "Vexle Editorial",
     reviewer: "Vexle Independent Review",
-    reviewedAt: "2026-07-21",
+    reviewedAt: input.reviewedAt ?? "2026-07-21",
   });
 }
 

@@ -217,7 +217,7 @@ export default function FlagsPage() {
                 <div className="card-body gap-3 p-4 sm:gap-4 sm:p-6">
                   <h2 className="card-title font-serif text-xl sm:text-2xl">Start a Flag Drawing Online</h2>
                   <p className="text-sm text-base-content/70">
-                    Search ninety published country guides, or let practice mode surprise you.
+                    Search one hundred published country guides, or let practice mode surprise you.
                   </p>
                   <CountryFlagPicker
                     countries={publishedCountryFlagPages.map((page) => ({
@@ -256,12 +256,12 @@ export default function FlagsPage() {
           <section className={sectionClass} aria-labelledby="choose-country-title">
             <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
               <div className="max-w-md">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">Ninety published guides</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">One hundred published guides</p>
                 <h2 id="choose-country-title" className="mt-2 font-serif text-4xl">Choose a Country Flag to Draw</h2>
                 <p className="mt-4 text-base-content/75">
                   A useful flag drawing session starts with the right amount of structure. The list
                   moves from bands and a centered disc to crosses, emblems, and layered geometry.
-                  These ninety independently reviewed guides are the country pages currently presented
+                  These one hundred independently reviewed guides are the country pages currently presented
                   for deliberate selection on Vexle.
                 </p>
               </div>
@@ -401,7 +401,7 @@ export default function FlagsPage() {
             <p className="mt-6 max-w-3xl text-base-content/75">
               Pattern-based flag drawing helps one lesson transfer to the next country. Once you can
               estimate thirds, every tricolor becomes easier to organize. Once you understand an
-              offset cross, related Nordic structures become easier to recall. Use the ninety published
+              offset cross, related Nordic structures become easier to recall. Use the one hundred published
               country guides above for deliberate selection, or return to the random practice studio
               when you want a new prompt.
             </p>

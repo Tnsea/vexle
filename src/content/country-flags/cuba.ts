@@ -1,0 +1,44 @@
+import { defineStructuredFlagGuide } from "./belgium";
+
+export const cubaFlagPage = defineStructuredFlagGuide({
+  slug: "cuba",
+  code: "cu",
+  country: "Cuba",
+  keyword: "Cuba flag",
+  secondaryKeywords: ["Cuban flag drawing", "Lone Star flag", "Cuba flag stripes", "red triangle white star", "draw Cuba online"],
+  title: "Cuba Flag Drawing Guide, Stripes, Triangle and Lone Star",
+  description: "Draw the Cuba flag from memory and learn its five blue-white stripes, red hoist triangle, white Lone Star, history, proportions, mistakes, and scoring.",
+  ogTitle: "Cuba Flag Drawing Practice and Lone Star Construction",
+  ogDescription: "Practise Cuba's striped field, red triangle, and white star, then study geometry, history, memory cues, look-alikes, and Vexle feedback.",
+  hero: "The {k} combines a repeated stripe rhythm with one forceful red triangle and a white Lone Star. Success depends on counting five bands, keeping their order, locating the triangle point, and centring the emblem inside that wedge. Draw before reading so each correction answers a real memory question.",
+  practice: [
+    "Begin the {k} with five equal horizontal bands, alternating blue and white from a blue top band. Add a red triangle whose base fills the hoist and whose point reaches toward the centre, then place one upright white star inside it.",
+    "Build the {k} from back to front. Complete the stripe field before covering its hoist ends with the triangle. That order prevents gaps, keeps every band parallel, and makes the revealed comparison useful for separating rhythm, wedge geometry, and emblem placement.",
+  ],
+  sections: [
+    { id: "recall", heading: "Count Five Bands Before Adding the Wedge", a: "Recall the {k} as blue-white-blue-white-blue, then triangle, then star. Count the stripe spaces aloud before filling them. After reveal, decide whether the mismatch came from the alternating sequence, equal heights, triangle reach, or the star rather than repainting the entire image.", b: "A controlled {k} retry changes only the failed layer. Preserve five clean bands if they were correct and redraw the wedge above them. If the triangle aligned but the Lone Star drifted, keep the red shape fixed and adjust only the emblem." },
+    { id: "stripes", heading: "Set an Equal Blue-and-White Rhythm", a: "The {k} contains five horizontal stripes of equal height, beginning and ending in blue. Three blue bands alternate with two white bands. Mark four parallel boundaries before applying colour so the middle blue stripe does not quietly become wider than its neighbours.", b: "Read the {k} from top to bottom after filling: blue, white, blue, white, blue. The repetition is not a six-band sequence and does not place white on either outer edge. Extend every stripe to the fly so the right side remains a clean five-part stack." },
+    { id: "triangle", heading: "Construct the Red Hoist Triangle", a: "The red triangle of the {k} uses the entire hoist as its vertical base and points horizontally into the striped field. Place its tip on the flag's mid-height line. Its straight upper and lower sides should meet that point without curving or forming a short trapezoid.", b: "For the {k}, cover the band ends completely beneath the wedge. A pale seam along the hoist or triangle edges is not part of the design. Compare the two sloping sides for symmetry around the horizontal centreline before adding the star." },
+    { id: "star", heading: "Centre the Lone Star Inside Red", a: "Place the white five-pointed star near the visual centre of the {k} triangle, with one point facing upward. Keep every tip inside the red area and leave a stable red margin around it. A star touching an edge changes both emblem and triangle readability.", b: "The {k} is called the Lone Star flag because only one star appears. Draw one continuous white silhouette with five outer points and five inner notches. Avoid a blue outline, a circle, or multiple small stars borrowed from another national design." },
+    { id: "memory", heading: "Use the Sequence Three Blue, Two White, One Star", a: "Retrieve the {k} with the count “three blue, two white, one star.” Then add “red at the hoist” to place the triangle. The descending count compresses colour, stripe, and emblem information into a short construction cue.", b: "Separate the {k} from Puerto Rico through the triangle and stripe colours. Cuba uses a red triangle with a white star and blue outer stripes. Checking the hoist wedge before drawing blocks the most common visual substitution between the related designs." },
+    { id: "history", heading: "Trace the Design From 1849", a: "Cuban official historical writing dates the creation of the {k} to 1849, associated with Miguel Teurbe Tolón and Narciso López. The design was first raised at Cárdenas in 1850 and later became the national banner, retaining its Lone Star composition.", b: "The documented story reinforces visible {k} elements without encouraging extra decoration. Remember the five stripes, equilateral-style red triangle, and solitary white star. The coat of arms uses related imagery but does not belong on the ordinary national flag." },
+    { id: "mistakes", heading: "Avoid Six Stripes and a Short Triangle", a: "Frequent {k} errors include drawing six bands, beginning with white, compressing the central stripe, or stopping the red wedge near the hoist. Count before colouring and extend the triangle point far enough to command the left side of the composition.", b: "Another {k} mistake is placing the star at the centre of the whole rectangle rather than inside the triangle. Find the wedge's own visual centre. If the star is too large, reduce it without narrowing the red margins unevenly." },
+    { id: "proportions", heading: "Balance the Wedge Against the Stripe Field", a: "The official {k} is commonly presented at one unit high by two units long, while Vexle normalizes every country to a shared 300×180 frame. Preserve the internal relationships: five equal stripe heights, full-height hoist base, centred triangle point, and contained star.", b: "Do not force a remembered physical dimension by leaving unused space inside the Vexle canvas. The {k} exercise fills the available rectangle and compares relative geometry. Manufacturing specifications and ceremonial use remain outside the browser game's purpose." },
+    { id: "scoring", heading: "Inspect Rhythm, Wedge, and Emblem Separately", a: "Vexle compares the {k} with a versioned structured model. Large stripe reversals affect placement and palette across broad regions, while the triangle and Lone Star add structural and emblem evidence. Clean boundaries therefore matter as much as selecting the correct colours.", b: "Read the revealed {k} from the fly toward the hoist: confirm five equal bands, then the triangle point and star centre. The percentage is visual-memory feedback, not a legal or textile certification of an official flag." },
+  ],
+  faqs: [
+    { question: "How many stripes are on Cuba's national flag?", answer: "The {k} has five equal horizontal stripes: three blue and two white, alternating from a blue stripe at the top to another blue stripe at the bottom." },
+    { question: "What colour is the triangle on Cuba's flag?", answer: "The {k} uses a red triangle at the hoist. Its vertical base covers the full height, its point extends into the striped field, and one white five-pointed star sits inside." },
+    { question: "How does Cuba's flag differ from Puerto Rico's?", answer: "The {k} has a red triangle with a white star and blue outer stripes. Puerto Rico reverses the principal red-blue roles, so checking the triangle colour is the quickest distinction." },
+  ],
+  relatedSlugs: ["the-bahamas", "chile", "united-states"],
+  relatedIntro: "Compare published exercises that combine stripes with hoist geometry or a Lone Star, then practise distinguishing repeated band counts and emblem placement.",
+  sourcesIntro: "The design history and symbolism were checked against Cuba's official national press and an independent institutional country reference.",
+  sources: [
+    { title: "Los símbolos nacionales son la Patria misma", publisher: "Granma, official organ of the Communist Party of Cuba", url: "https://www.granma.cu/opinion/2016-09-27/los-simbolos-nacionales-son-la-patria-misma-27-09-2016-20-09-05", tier: "primary" },
+    { title: "Cuba country reference", publisher: "CIA World Factbook", url: "https://www.cia.gov/the-world-factbook/countries/cuba/", tier: "secondary" },
+  ],
+  finalHeading: "Retry Cuba in Three Ordered Layers",
+  finalBody: "Rebuild the {k} as five alternating bands, one full-height red wedge, and one contained white star. Submit only after counting the stripes and checking the triangle's symmetry.",
+  reviewedAt: "2026-07-22",
+});

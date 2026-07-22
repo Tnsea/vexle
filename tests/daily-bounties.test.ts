@@ -5,6 +5,7 @@ import test from "node:test";
 import {
   DAILY_BOUNTY_ELIGIBLE_FLAG_CODES_V1,
   DAILY_BOUNTY_FLAG_CATALOG_VERSION,
+  DAILY_BOUNTY_FLAG_MODEL_VERSION,
   DAILY_BOUNTY_RULES_VERSION,
   DAILY_BOUNTY_SCORE_ALGORITHM_VERSION,
   DAILY_BOUNTY_TARGET_COUNT,
@@ -24,7 +25,8 @@ import {
   flagCodeMayEnterPublicSurface,
 } from "@/lib/flag-assets/publication-gates";
 import { findFlag, flagModelDetail } from "@/lib/flag-catalog";
-import { currentFlagModelProvenance } from "@/lib/flag-model";
+import { resolveFlagModel } from "@/lib/flag-model";
+import { FLAG_MODEL_V4_MANIFEST } from "@/lib/flag-model-manifest";
 import { GRADE_CONFIG_VERSION } from "@/lib/grades";
 import { SCORE_ALGORITHM_VERSION } from "@/server/scoring";
 
@@ -54,6 +56,7 @@ function copyBoard(
 test("daily-bounty-v1 pool is explicit, immutable, published, and full-model", () => {
   assert.equal(DAILY_BOUNTY_RULES_VERSION, "daily-bounty-v1");
   assert.equal(DAILY_BOUNTY_FLAG_CATALOG_VERSION, "flag-catalog-target-v1");
+  assert.equal(DAILY_BOUNTY_FLAG_MODEL_VERSION, "flag-model-v4");
   assert.equal(DAILY_BOUNTY_THRESHOLD, 65);
   assert.equal(DAILY_BOUNTY_TARGET_COUNT, 3);
   assert.equal(DAILY_BOUNTY_SCORE_ALGORITHM_VERSION, SCORE_ALGORITHM_VERSION);
@@ -68,7 +71,9 @@ test("daily-bounty-v1 pool is explicit, immutable, published, and full-model", (
     assert.equal(flagModelDetail(flag), "complete");
     assert.equal(flagCodeMayEnterPublicSurface(code, "catalog"), true);
     assert.equal(flagCodeMayEnterPublicSurface(code, "daily"), true);
-    assert.doesNotThrow(() => currentFlagModelProvenance(flag));
+    const hash = FLAG_MODEL_V4_MANIFEST[code as keyof typeof FLAG_MODEL_V4_MANIFEST];
+    assert.ok(hash, `Missing frozen v4 Bounty model ${code}`);
+    assert.ok(resolveFlagModel(code, DAILY_BOUNTY_FLAG_MODEL_VERSION, hash));
   }
 });
 
@@ -89,7 +94,10 @@ test("publisher returns one deeply frozen deterministic global board", () => {
   assert.deepEqual(first.targets.map((target) => target.position), [0, 1, 2]);
 
   for (const target of first.targets) {
-    const provenance = currentFlagModelProvenance(target.flagCode);
+    const hash = FLAG_MODEL_V4_MANIFEST[target.flagCode as keyof typeof FLAG_MODEL_V4_MANIFEST];
+    assert.ok(hash);
+    const provenance = resolveFlagModel(target.flagCode, DAILY_BOUNTY_FLAG_MODEL_VERSION, hash)?.provenance;
+    assert.ok(provenance);
     assert.equal(target.targetKey, `target-${target.position + 1}-${target.flagCode}`);
     assert.equal(target.flagCatalogVersion, DAILY_BOUNTY_FLAG_CATALOG_VERSION);
     assert.equal(target.modelDetail, "complete");

@@ -2,7 +2,7 @@
 
 - Status: current release-gate roadmap
 - Last verified: 2026-07-21
-- Local implementation baseline: deployed Increment 67 + advanced-product launch + all ninety reviewed country guides
+- Local implementation baseline: deployed Increment 67 + advanced-product launch + one hundred reviewed country guides; production remains the separately verified 90-guide baseline
 - Product baseline: `docs/PRD.md`
 - Backend/release contract: `docs/BACKEND.md`
 
@@ -26,7 +26,7 @@ Never infer a later state from an earlier one.
 - PR #8 passed required verify, advanced-integration, ci-required and Vercel checks. Production deployment `dpl_6WLb9nCo4ZW7h2DfAX4MatngarnW` reached Ready before the live smoke. User-owned untracked backlink outputs and scripts remain outside the release commits.
 - Advanced product application routes are deployed and enabled by default. This does not prove that every real Supabase migration, permission, concurrency, capacity, secret, provider/cache, staging or rollback gate has been completed; those infrastructure and live-data-path gates remain open until evidence is recorded.
 - Gate results must be recorded from the current working tree after each change; older test counts, historical “not deployed” increment notes or screenshots are not current release evidence.
-- The canonical model catalogue contains 90 entries under `flag-model-v4`; Mexico remains independently fail-closed for playable/public publication until the documented SEGOB authorization is satisfied.
+- The local canonical model catalogue contains 100 entries under `flag-model-v5`; historical `flag-model-v4` remains frozen at 90 entries, and Mexico remains independently fail-closed until the documented SEGOB authorization is satisfied.
 
 ## Eight production gates
 
