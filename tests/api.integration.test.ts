@@ -211,6 +211,7 @@ test("HTTP API completes the anonymous daily, practice, CSRF, persistence, and d
   const dailyResponse = await fetch(`${baseUrl}/api/v1/puzzles/daily`);
   assert.equal(dailyResponse.status, 200);
   assertPrivateNoStore(dailyResponse);
+  assert.match(dailyResponse.headers.get("x-vexle-daily-duration") ?? "", /^\d+(?:\.\d)?$/);
   const setCookie = dailyResponse.headers.get("set-cookie") ?? "";
   const cookie = setCookie.split(";")[0];
   assert.match(setCookie, /HttpOnly/i);

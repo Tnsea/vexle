@@ -100,9 +100,12 @@ test("Daily API keeps its cold-start bundle light and overlaps the hot read roun
   assert.match(route, /from "@\/server\/game-read-service"/);
   assert.doesNotMatch(route, /from "@\/server\/game-service"/);
   assert.match(route, /Server-Timing/);
+  assert.match(route, /X-Vexle-Daily-Duration/);
+  assert.match(route, /after\(task\)/);
   assert.doesNotMatch(service, /from "@\/server\/(?:game-service|bounty-service|scoring)"/);
   assert.match(
     service,
-    /Promise\.all\(\[\s*ensureSession\(rawSessionId\),\s*database\.resolveSessionId\(rawSessionId\),\s*getDailyPuzzle\(rawSessionId, now\),\s*\]\)/,
+    /Promise\.all\(\[\s*database\.resolveSessionId\(rawSessionId\),\s*getDailyPuzzle\(rawSessionId, now\),\s*\]\)/,
   );
+  assert.doesNotMatch(service, /await ensureSession\(rawSessionId/);
 });

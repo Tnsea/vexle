@@ -207,19 +207,26 @@ export async function getDailyPuzzleForRequest(
   rawSessionId: string,
   isNewSession: boolean,
   now = new Date(),
-): Promise<PuzzleResponse> {
+): Promise<{
+  puzzle: PuzzleResponse;
+  afterResponse: () => Promise<void>;
+}> {
   if (isNewSession) {
-    await ensureSession(rawSessionId, true);
-    return getFreshSessionDailyPuzzle(now);
+    return {
+      puzzle: getFreshSessionDailyPuzzle(now),
+      afterResponse: () => ensureSession(rawSessionId, true),
+    };
   }
 
   const database = getDatabase();
-  const [, canonicalSessionId, rawPuzzle] = await Promise.all([
-    ensureSession(rawSessionId),
+  const [canonicalSessionId, rawPuzzle] = await Promise.all([
     database.resolveSessionId(rawSessionId),
     getDailyPuzzle(rawSessionId, now),
   ]);
-  return canonicalSessionId === rawSessionId
-    ? rawPuzzle
-    : getDailyPuzzle(canonicalSessionId, now);
+  return {
+    puzzle: canonicalSessionId === rawSessionId
+      ? rawPuzzle
+      : await getDailyPuzzle(canonicalSessionId, now),
+    afterResponse: () => ensureSession(rawSessionId),
+  };
 }
