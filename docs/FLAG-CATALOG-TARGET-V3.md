@@ -1,6 +1,6 @@
 # Flag Catalog Target V3
 
-**Status:** Local reviewed registry; not a production deployment claim
+**Status:** Production registry, live-verified on 2026-07-22 at commit `8302d4f`
 **Catalog:** `flag-catalog-target-v3`
 **Current model:** 100 entries in `flag-model-v5`
 **Reviewed:** 2026-07-22
