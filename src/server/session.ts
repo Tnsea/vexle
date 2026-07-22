@@ -36,26 +36,36 @@ export async function getExistingSessionId() {
   return current ? getDatabase().resolveSessionId(current) : null;
 }
 
-async function readOrCreateRawSessionId() {
+export interface RawSessionContext {
+  sessionId: string;
+  isNew: boolean;
+}
+
+export async function getOrCreateRawSessionContext(): Promise<RawSessionContext> {
   const cookieStore = await cookies();
   const current = cookieStore.get(SESSION_COOKIE)?.value;
   const sessionId = current && SESSION_PATTERN.test(current) ? current : randomUUID();
+  const isNew = sessionId !== current;
 
-  if (sessionId !== current) {
+  if (isNew) {
     cookieStore.set(SESSION_COOKIE, sessionId, sessionCookieOptions());
   }
 
-  return sessionId;
+  return { sessionId, isNew };
 }
 
 export async function getOrCreateRawSessionId() {
-  const sessionId = await readOrCreateRawSessionId();
-  await ensureSession(sessionId);
+  const { sessionId, isNew } = await getOrCreateRawSessionContext();
+  await ensureSession(sessionId, isNew);
   return sessionId;
 }
 
 export async function getOrCreateSessionId() {
-  const sessionId = await readOrCreateRawSessionId();
+  const { sessionId, isNew } = await getOrCreateRawSessionContext();
+  if (isNew) {
+    await ensureSession(sessionId, true);
+    return sessionId;
+  }
   const [, resolvedSessionId] = await Promise.all([
     ensureSession(sessionId),
     getDatabase().resolveSessionId(sessionId),

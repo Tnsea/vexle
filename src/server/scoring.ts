@@ -26,11 +26,12 @@ import {
   type ScoreBreakdown,
   type ScoreComponent,
 } from "@/lib/score-breakdown";
+import { SCORE_ALGORITHM_VERSION } from "@/lib/scoring-contract";
+
+export { SCORE_ALGORITHM_VERSION } from "@/lib/scoring-contract";
 
 export const CANVAS_WIDTH = 900;
 export const CANVAS_HEIGHT = 540;
-export const SCORE_ALGORITHM_VERSION = "spatial-colour-v4";
-
 const MAX_PNG_BYTES = 3 * 1024 * 1024;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const SAMPLE_STEP = 12;
