@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
 import {
   GameServiceError,
@@ -11,19 +11,30 @@ import type { PuzzleResponse } from "@/types/api";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+async function scheduleAfterResponse(task: () => Promise<void>) {
+  try {
+    after(task);
+  } catch {
+    // Direct Route Handler tests do not install Next's after-context.
+    await task();
+  }
+}
+
 export async function GET() {
   try {
     const startedAt = performance.now();
     const { sessionId, isNew } = await getOrCreateRawSessionContext();
+    const daily = await getDailyPuzzleForRequest(sessionId, isNew);
     const response = privateNoStore(
-      NextResponse.json<PuzzleResponse>(
-        await getDailyPuzzleForRequest(sessionId, isNew),
-      ),
+      NextResponse.json<PuzzleResponse>(daily.puzzle),
     );
+    const duration = (performance.now() - startedAt).toFixed(1);
     response.headers.set(
       "Server-Timing",
-      `daily;dur=${(performance.now() - startedAt).toFixed(1)}`,
+      `daily;dur=${duration}`,
     );
+    response.headers.set("X-Vexle-Daily-Duration", duration);
+    await scheduleAfterResponse(daily.afterResponse);
     return response;
   } catch (error) {
     if (error instanceof GameServiceError) {
