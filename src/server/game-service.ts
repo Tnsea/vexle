@@ -1,6 +1,5 @@
 import { randomInt, randomUUID } from "node:crypto";
 
-import { percentileAgainstDailyPeers } from "@/lib/daily-insights";
 import type { DrawingTimeline } from "@/lib/drawing-timeline";
 import {
   dailyFlagEntry,
@@ -23,7 +22,6 @@ import { practiceHintForFlag } from "@/lib/practice-hints";
 import { analyzeBuildStatsRows } from "@/lib/build-stats-analysis";
 import {
   buildApiStats,
-  buildApiStatsFromDailyResults,
   buildStatsDashboard,
   type StatsSourceResult,
 } from "@/lib/stats-dashboard";
@@ -47,13 +45,14 @@ import {
   requirePackAccess,
 } from "@/server/pack-service";
 import { SCORE_ALGORITHM_VERSION, scoreDrawing } from "@/server/scoring";
+import { readDailyRecallHandoff } from "@/server/recall-handoff-service";
 import {
-  projectDailyRecallHandoff,
-  readDailyRecallHandoff,
-} from "@/server/recall-handoff-service";
+  GameServiceError,
+  getDailyInsights,
+  getStats,
+  toStoredResult,
+} from "@/server/game-read-service";
 import type {
-  ApiStats,
-  DailyResultInsights,
   DrawStatsModeFilter,
   GameMode,
   PackContentVersion,
@@ -61,107 +60,14 @@ import type {
   PuzzleResponse,
   ResultResponse,
   StatsResponse,
-  StoredResult,
 } from "@/types/api";
 
-export class GameServiceError extends Error {
-  constructor(
-    public status: number,
-    public code: string,
-    message: string,
-  ) {
-    super(message);
-  }
-}
-
-function dayBounds(dateKey: string) {
-  const startsAt = `${dateKey}T00:00:00.000Z`;
-  const endsAt = new Date(Date.parse(startsAt) + 86_400_000).toISOString();
-  return { startsAt, endsAt };
-}
-
-function storedModelIdentity(row: ResultRow) {
-  const flagModelVersion = row.flag_model_version ?? null;
-  const canonicalAssetHash = row.canonical_asset_hash ?? null;
-  if (flagModelVersion === null && canonicalAssetHash === null) {
-    return { flagModelVersion: null, canonicalAssetHash: null } as const;
-  }
-  if (
-    flagModelVersion === null ||
-    canonicalAssetHash === null ||
-    !/^flag-model-v[1-9][0-9]*$/.test(flagModelVersion) ||
-    !/^sha256:[0-9a-f]{64}$/.test(canonicalAssetHash)
-  ) {
-    throw new GameServiceError(
-      500,
-      "INVALID_STORED_PROVENANCE",
-      "The saved result has invalid flag model provenance.",
-    );
-  }
-  return {
-    flagModelVersion: flagModelVersion as FlagModelVersion,
-    canonicalAssetHash: canonicalAssetHash as CanonicalAssetHash,
-  };
-}
-
-export function toStoredResult(row: ResultRow, includeDrawing = false): StoredResult {
-  const flag = findFlag(row.flag_code);
-  const modelIdentity = storedModelIdentity(row);
-  const rawPackContentVersion = row.pack_content_version ?? null;
-  if (
-    rawPackContentVersion !== null &&
-    !/^pack-content-v[1-9][0-9]*$/.test(rawPackContentVersion)
-  ) {
-    throw new GameServiceError(
-      500,
-      "INVALID_STORED_PROVENANCE",
-      "The saved result has an invalid Pack content version.",
-    );
-  }
-  const packContentVersion = rawPackContentVersion as PackContentVersion | null;
-  return {
-    id: row.mode === "bounty" ? 0 : row.id,
-    puzzleId: row.puzzle_id,
-    mode: row.mode,
-    flagCode: row.flag_code,
-    country: flag?.country ?? row.flag_code.toUpperCase(),
-    score: row.score,
-    grade: row.grade_label,
-    gradeConfigVersion: row.grade_config_version,
-    algorithmVersion: row.algorithm_version,
-    ...modelIdentity,
-    packContentVersion,
-    scoreBreakdown: row.score_breakdown,
-    drawingTimeline: row.drawing_timeline,
-    createdAt: new Date(row.created_at).toISOString(),
-    dateKey: row.date_key,
-    packKey: row.pack_key,
-    packPosition: row.pack_position,
-    ...(includeDrawing ? { drawingDataUrl: `data:image/png;base64,${row.drawing_png_base64}` } : {}),
-  };
-}
-
-async function getDailyInsights(
-  row: ResultRow,
-  dateKey: string,
-  stats: ApiStats,
-  now: Date,
-): Promise<DailyResultInsights> {
-  const pool = await getDatabase().listDailyPool(
-    dateKey,
-    row.algorithm_version,
-    row.flag_model_version ?? null,
-    row.canonical_asset_hash ?? null,
-  );
-  const ranking = percentileAgainstDailyPeers(row.id, row.score, pool);
-  return {
-    ...ranking,
-    isPersonalBest: row.score === stats.best,
-    personalBest: stats.best,
-    nextDailyAt: dayBounds(dateKey).endsAt,
-    calculatedAt: now.toISOString(),
-  };
-}
+export {
+  GameServiceError,
+  getDailyPuzzle,
+  getStats,
+  toStoredResult,
+} from "@/server/game-read-service";
 
 function toStatsSource(rows: readonly StatsRow[]): StatsSourceResult[] {
   return rows.filter((row) =>
@@ -178,15 +84,6 @@ function toStatsSource(rows: readonly StatsRow[]): StatsSourceResult[] {
     flagCode: row.flag_code,
     createdAt: row.created_at,
   }));
-}
-
-export async function getStats(sessionId: string, now = new Date()): Promise<ApiStats> {
-  const snapshot = await getDatabase().getGameStatsSnapshot(sessionId);
-  return buildApiStatsFromDailyResults(
-    snapshot.daily.map((row) => ({ dateKey: row.date_key, score: row.score })),
-    snapshot.practiceCount,
-    now,
-  );
 }
 
 export async function getStatsPage(
@@ -220,52 +117,6 @@ export async function getStatsPage(
       buildCount: analyzeBuildStatsRows(buildRows, "all").validRuns.length,
       targetActiveDays: trainingGoal?.target_active_days ?? null,
     }),
-  };
-}
-
-export async function getDailyPuzzle(sessionId: string, now = new Date()): Promise<PuzzleResponse> {
-  const database = getDatabase();
-  const dateKey = utcDateKey(now);
-  const flag = dailyFlagEntry(dateKey);
-  const provenance = currentFlagModelProvenance(flag.code);
-  const puzzleId = `daily:${dateKey}:${flag.code}`;
-  const [row, stats, recallRun] = await Promise.all([
-    database.findDailyResult(sessionId, dateKey),
-    getStats(sessionId, now),
-    database.findDailyRecallRun(sessionId, dateKey),
-  ]);
-  const dailyRecallHandoff = projectDailyRecallHandoff(
-    dateKey,
-    Boolean(row),
-    recallRun?.status ?? null,
-  );
-  const [growthAward, dailyInsights] = row
-    ? await Promise.all([
-        getGrowthAwardForSource(sessionId, `draw-result:${row.id}`, now),
-        getDailyInsights(row, dateKey, stats, now),
-      ])
-    : [null, null];
-  return {
-    serverNow: now.toISOString(),
-    puzzle: {
-      id: puzzleId,
-      mode: "daily",
-      flagCode: flag.code,
-      country: flag.country,
-      modelDetail: flagModelDetail(flag),
-      dateKey,
-      ...dayBounds(dateKey),
-      algorithmVersion: SCORE_ALGORITHM_VERSION,
-      flagModelVersion: provenance.flagModelVersion,
-      canonicalAssetHash: provenance.canonicalAssetHash,
-    },
-    completed: Boolean(row),
-    result: row ? toStoredResult(row, true) : null,
-    stats,
-    dailyInsights,
-    dailyRecallHandoff,
-    growthAward,
-    packProgress: null,
   };
 }
 

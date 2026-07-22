@@ -461,7 +461,7 @@ flowchart LR
 ### 已实现 API（MVP）
 
 - `GET /api/v1/health`：数据库健康检查。
-- `GET /api/v1/puzzles/daily`：返回 UTC 日题、是否完成、可恢复结果、统计，以及已完成 Daily 的 `dailyInsights`。
+- `GET /api/v1/puzzles/daily`：返回 UTC 日题、是否完成、可恢复结果、统计，以及已完成 Daily 的 `dailyInsights`；首个随机会话跳过必为空的结果读取，回访会话将 touch、规范 owner 解析与私密 Daily 投影压在同一网络轮次，规范 owner 不同时才丢弃 raw 投影并重读。路由不加载评分/Bounty/提交模块，继续 `private, no-store`、按 Cookie 区分，并用聚合 `Server-Timing` 暴露服务端耗时。
 - `GET /api/v1/puzzles/practice?exclude=:flagCode`：返回不同于当前国旗的练习题。
 - `GET /api/v1/puzzles/practice/hint?puzzleId=:practicePuzzleId`：返回防剧透结构提示。
 - `POST /api/v1/puzzles/practice/skip`：跳过当前练习题，不写入结果与统计。

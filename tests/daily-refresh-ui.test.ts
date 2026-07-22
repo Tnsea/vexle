@@ -86,3 +86,23 @@ test("Daily client bypasses browser cache", () => {
   assert.match(source, /cache: "no-store"/);
   assert.doesNotMatch(source, /dailyPuzzleNeedsRefresh|Date\.now\(\)/);
 });
+
+test("Daily API keeps its cold-start bundle light and overlaps the hot read round trip", () => {
+  const route = readFileSync(
+    new URL("../src/app/api/v1/puzzles/daily/route.ts", import.meta.url),
+    "utf8",
+  );
+  const service = readFileSync(
+    new URL("../src/server/game-read-service.ts", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(route, /from "@\/server\/game-read-service"/);
+  assert.doesNotMatch(route, /from "@\/server\/game-service"/);
+  assert.match(route, /Server-Timing/);
+  assert.doesNotMatch(service, /from "@\/server\/(?:game-service|bounty-service|scoring)"/);
+  assert.match(
+    service,
+    /Promise\.all\(\[\s*ensureSession\(rawSessionId\),\s*database\.resolveSessionId\(rawSessionId\),\s*getDailyPuzzle\(rawSessionId, now\),\s*\]\)/,
+  );
+});

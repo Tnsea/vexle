@@ -1096,7 +1096,7 @@ export type RecallRunPatch = Partial<
 >;
 
 export interface VexleDatabase {
-  ensureSession(sessionId: string, now: number): Promise<void>;
+  ensureSession(sessionId: string, now: number, knownNew?: boolean): Promise<void>;
   resolveSessionId(sessionId: string): Promise<string>;
   getAccountBySession(sessionId: string): Promise<{
     account: AccountRow;
@@ -3437,12 +3437,18 @@ export class SupabaseDatabase implements VexleDatabase {
     };
   }
 
-  async ensureSession(sessionId: string, now: number) {
+  async ensureSession(sessionId: string, now: number, knownNew = false) {
+    const insertedPromise = this.client.from("anonymous_sessions").upsert(
+      { id: sessionId, created_at: now, last_seen_at: now },
+      { onConflict: "id", ignoreDuplicates: true },
+    );
+    if (knownNew) {
+      const inserted = await insertedPromise;
+      assertNoError(inserted.error);
+      return;
+    }
     const [inserted, updated] = await Promise.all([
-      this.client.from("anonymous_sessions").upsert(
-        { id: sessionId, created_at: now, last_seen_at: now },
-        { onConflict: "id", ignoreDuplicates: true },
-      ),
+      insertedPromise,
       this.client
         .from("anonymous_sessions")
         .update({ last_seen_at: now })
@@ -4507,7 +4513,7 @@ export class SupabaseDatabase implements VexleDatabase {
           date_key: row.date_key === null ? null : String(row.date_key),
           score: Number(row.score),
         })));
-        if (page.length === 0) break;
+        if (page.length < STATS_RESULT_PAGE_SIZE) break;
         const last = page.at(-1);
         if (!last) throw new Error("Daily Stats paging returned an invalid row.");
         cursorId = Number(last.id);
@@ -14738,8 +14744,8 @@ export function getDatabase(): VexleDatabase {
   return globalThis.vexleDatabase;
 }
 
-export async function ensureSession(sessionId: string) {
-  await getDatabase().ensureSession(sessionId, Date.now());
+export async function ensureSession(sessionId: string, knownNew = false) {
+  await getDatabase().ensureSession(sessionId, Date.now(), knownNew);
 }
 
 export function resetDatabaseForTests() {
