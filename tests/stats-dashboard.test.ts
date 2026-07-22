@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   buildApiStats,
+  buildApiStatsFromDailyResults,
   buildStatsDashboard,
   statsShareText,
   type StatsSourceResult,
@@ -111,6 +112,19 @@ test("current streak survives until the next Daily window closes and longest sta
   assert.equal(stats.today, null);
   assert.equal(stats.streak, 3);
   assert.equal(dashboard.overview.longestStreak, 4);
+});
+
+test("compact game stats preserve the Daily summary without loading Practice history", () => {
+  const now = new Date("2026-07-17T08:00:00.000Z");
+  const expected = buildApiStats(history, now);
+  const compact = buildApiStatsFromDailyResults(
+    history
+      .filter((item) => item.mode === "daily")
+      .map((item) => ({ dateKey: item.dateKey, score: item.score })),
+    history.filter((item) => item.mode === "practice").length,
+    now,
+  );
+  assert.deepEqual(compact, expected);
 });
 
 test("stats share copy is aggregate-only and handles an empty period", () => {

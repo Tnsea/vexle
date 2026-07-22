@@ -362,6 +362,16 @@ export interface StatsRow {
   created_at: number;
 }
 
+export interface DailyGameStatsRow {
+  date_key: string | null;
+  score: number;
+}
+
+export interface GameStatsSnapshot {
+  daily: DailyGameStatsRow[];
+  practiceCount: number;
+}
+
 export type PublicProfileDrawRow = Pick<
   ResultRow,
   | "date_key"
@@ -1395,6 +1405,7 @@ export interface VexleDatabase {
     family: TrainingGoalFamily,
     scope: TrainingGoalScope,
   ): Promise<boolean>;
+  getGameStatsSnapshot(sessionId: string): Promise<GameStatsSnapshot>;
   listResultsForSession(sessionId: string): Promise<StatsRow[]>;
   listPublicProfileDrawRows(sessionId: string): Promise<PublicProfileDrawRow[]>;
   listCompletedRecallRunsForSession(sessionId: string): Promise<RecallStatsRow[]>;
@@ -3427,16 +3438,17 @@ export class SupabaseDatabase implements VexleDatabase {
   }
 
   async ensureSession(sessionId: string, now: number) {
-    const inserted = await this.client.from("anonymous_sessions").upsert(
-      { id: sessionId, created_at: now, last_seen_at: now },
-      { onConflict: "id", ignoreDuplicates: true },
-    );
+    const [inserted, updated] = await Promise.all([
+      this.client.from("anonymous_sessions").upsert(
+        { id: sessionId, created_at: now, last_seen_at: now },
+        { onConflict: "id", ignoreDuplicates: true },
+      ),
+      this.client
+        .from("anonymous_sessions")
+        .update({ last_seen_at: now })
+        .eq("id", sessionId),
+    ]);
     assertNoError(inserted.error);
-
-    const updated = await this.client
-      .from("anonymous_sessions")
-      .update({ last_seen_at: now })
-      .eq("id", sessionId);
     assertNoError(updated.error);
   }
 
@@ -4473,6 +4485,48 @@ export class SupabaseDatabase implements VexleDatabase {
       cursorId = Number(last.id);
     }
     return rows;
+  }
+
+  async getGameStatsSnapshot(sessionId: string) {
+    const dailyRowsPromise = (async () => {
+      const rows: DailyGameStatsRow[] = [];
+      let cursorId: number | null = null;
+      while (true) {
+        let query = this.client
+          .from("results")
+          .select("id, date_key, score")
+          .eq("session_id", sessionId)
+          .eq("mode", "daily")
+          .order("id", { ascending: false })
+          .limit(STATS_RESULT_PAGE_SIZE);
+        if (cursorId !== null) query = query.lt("id", cursorId);
+        const response = await query;
+        assertNoError(response.error);
+        const page = response.data ?? [];
+        rows.push(...page.map((row) => ({
+          date_key: row.date_key === null ? null : String(row.date_key),
+          score: Number(row.score),
+        })));
+        if (page.length === 0) break;
+        const last = page.at(-1);
+        if (!last) throw new Error("Daily Stats paging returned an invalid row.");
+        cursorId = Number(last.id);
+      }
+      return rows;
+    })();
+    const [daily, practiceResponse] = await Promise.all([
+      dailyRowsPromise,
+      this.client
+        .from("results")
+        .select("id", { count: "exact", head: true })
+        .eq("session_id", sessionId)
+        .eq("mode", "practice"),
+    ]);
+    assertNoError(practiceResponse.error);
+    return {
+      daily,
+      practiceCount: practiceResponse.count ?? 0,
+    };
   }
 
   async listPublicProfileDrawRows(sessionId: string) {
@@ -11963,6 +12017,16 @@ class MemoryDatabase implements VexleDatabase {
         flag_code,
         created_at,
       }));
+  }
+
+  async getGameStatsSnapshot(sessionId: string) {
+    const results = this.results.filter((row) => row.session_id === sessionId);
+    return {
+      daily: results
+        .filter((row) => row.mode === "daily")
+        .map((row) => ({ date_key: row.date_key, score: row.score })),
+      practiceCount: results.filter((row) => row.mode === "practice").length,
+    };
   }
 
   async listPublicProfileDrawRows(sessionId: string) {
