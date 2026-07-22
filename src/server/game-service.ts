@@ -21,7 +21,12 @@ import { currentGradeSnapshot } from "@/lib/grades";
 import { packFlagAt, packPuzzleId, parsePackPuzzleId } from "@/lib/packs";
 import { practiceHintForFlag } from "@/lib/practice-hints";
 import { analyzeBuildStatsRows } from "@/lib/build-stats-analysis";
-import { buildApiStats, buildStatsDashboard, type StatsSourceResult } from "@/lib/stats-dashboard";
+import {
+  buildApiStats,
+  buildApiStatsFromDailyResults,
+  buildStatsDashboard,
+  type StatsSourceResult,
+} from "@/lib/stats-dashboard";
 import { buildRecallStatsDashboard } from "@/lib/recall-stats-dashboard";
 import {
   BountyDatabaseError,
@@ -42,7 +47,10 @@ import {
   requirePackAccess,
 } from "@/server/pack-service";
 import { SCORE_ALGORITHM_VERSION, scoreDrawing } from "@/server/scoring";
-import { readDailyRecallHandoff } from "@/server/recall-handoff-service";
+import {
+  projectDailyRecallHandoff,
+  readDailyRecallHandoff,
+} from "@/server/recall-handoff-service";
 import type {
   ApiStats,
   DailyResultInsights,
@@ -173,8 +181,12 @@ function toStatsSource(rows: readonly StatsRow[]): StatsSourceResult[] {
 }
 
 export async function getStats(sessionId: string, now = new Date()): Promise<ApiStats> {
-  const rows = await getDatabase().listResultsForSession(sessionId);
-  return buildApiStats(toStatsSource(rows), now);
+  const snapshot = await getDatabase().getGameStatsSnapshot(sessionId);
+  return buildApiStatsFromDailyResults(
+    snapshot.daily.map((row) => ({ dateKey: row.date_key, score: row.score })),
+    snapshot.practiceCount,
+    now,
+  );
 }
 
 export async function getStatsPage(
@@ -217,15 +229,24 @@ export async function getDailyPuzzle(sessionId: string, now = new Date()): Promi
   const flag = dailyFlagEntry(dateKey);
   const provenance = currentFlagModelProvenance(flag.code);
   const puzzleId = `daily:${dateKey}:${flag.code}`;
-  const row = await database.findDailyResult(sessionId, dateKey);
-  const [stats, dailyRecallHandoff] = await Promise.all([
+  const [row, stats, recallRun] = await Promise.all([
+    database.findDailyResult(sessionId, dateKey),
     getStats(sessionId, now),
-    readDailyRecallHandoff(sessionId, now, Boolean(row)),
+    database.findDailyRecallRun(sessionId, dateKey),
   ]);
-  const growthAward = row
-    ? await getGrowthAwardForSource(sessionId, `draw-result:${row.id}`, now)
-    : null;
+  const dailyRecallHandoff = projectDailyRecallHandoff(
+    dateKey,
+    Boolean(row),
+    recallRun?.status ?? null,
+  );
+  const [growthAward, dailyInsights] = row
+    ? await Promise.all([
+        getGrowthAwardForSource(sessionId, `draw-result:${row.id}`, now),
+        getDailyInsights(row, dateKey, stats, now),
+      ])
+    : [null, null];
   return {
+    serverNow: now.toISOString(),
     puzzle: {
       id: puzzleId,
       mode: "daily",
@@ -241,7 +262,7 @@ export async function getDailyPuzzle(sessionId: string, now = new Date()): Promi
     completed: Boolean(row),
     result: row ? toStoredResult(row, true) : null,
     stats,
-    dailyInsights: row ? await getDailyInsights(row, dateKey, stats, now) : null,
+    dailyInsights,
     dailyRecallHandoff,
     growthAward,
     packProgress: null,

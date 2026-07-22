@@ -99,6 +99,7 @@ test("daily submissions are server-scored, idempotent, restorable, and included 
   const now = new Date("2026-07-16T12:00:00.000Z");
   await ensureSession(sessionId);
   const puzzle = await getDailyPuzzle(sessionId, now);
+  assert.equal(puzzle.serverNow, now.toISOString());
   assert.equal(puzzle.puzzle.id, "daily:2026-07-16:ie");
   assert.equal(puzzle.completed, false);
 

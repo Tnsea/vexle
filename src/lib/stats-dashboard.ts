@@ -93,7 +93,10 @@ function resultsWithinDays(
   });
 }
 
-function currentDailyStreak(results: readonly StatsSourceResult[], today: number) {
+function currentDailyStreak(
+  results: readonly Pick<StatsSourceResult, "mode" | "dateKey">[],
+  today: number,
+) {
   const dailyDays = new Set(
     results
       .filter((result) => result.mode === "daily" && result.dateKey)
@@ -167,16 +170,31 @@ export function buildApiStats(
   results: readonly StatsSourceResult[],
   now = new Date(),
 ): ApiStats {
+  return buildApiStatsFromDailyResults(
+    results.filter((result) => result.mode === "daily"),
+    results.filter((result) => result.mode === "practice").length,
+    now,
+  );
+}
+
+export function buildApiStatsFromDailyResults(
+  dailyResults: readonly Pick<StatsSourceResult, "dateKey" | "score">[],
+  practiceCount: number,
+  now = new Date(),
+): ApiStats {
   const dateKey = utcDateKey(now);
   const today = dayNumber(dateKey);
-  const daily = results.filter((result) => result.mode === "daily" && result.dateKey);
+  const daily = dailyResults.filter((result) => result.dateKey);
   const todayResult = daily.find((result) => result.dateKey === dateKey);
   return {
     today: todayResult?.score ?? null,
     best: daily.length ? Math.max(...daily.map((result) => result.score)) : 0,
-    streak: currentDailyStreak(results, today),
+    streak: currentDailyStreak(
+      daily.map((result) => ({ mode: "daily" as const, dateKey: result.dateKey })),
+      today,
+    ),
     playedDaily: daily.length,
-    practiceCount: results.filter((result) => result.mode === "practice").length,
+    practiceCount,
   };
 }
 

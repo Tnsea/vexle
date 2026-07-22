@@ -55,6 +55,7 @@ export interface DailyRecallHandoff {
 }
 
 export interface PuzzleResponse {
+  serverNow?: string;
   puzzle: {
     id: string;
     mode: GameMode;

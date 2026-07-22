@@ -17,6 +17,11 @@ import { ResultPanel } from "@/components/ResultPanel";
 import { BoundedHistory } from "@/lib/bounded-history";
 import { trackCountryPracticeEvent } from "@/lib/analytics";
 import {
+  dailyRefreshDelay,
+  subscribeToDailyRefreshEvents,
+  type DailyRefreshWindow,
+} from "@/lib/daily-refresh";
+import {
   isAdjustableShapeTool,
   isPointInsideAdjustableShape,
   isShapeTool,
@@ -191,6 +196,7 @@ async function apiRequest<T>(input: string, init?: RequestInit) {
   try {
     const response = await fetch(input, {
       ...init,
+      cache: "no-store",
       headers,
       signal: init?.signal ?? controller.signal,
     });
@@ -221,7 +227,7 @@ function resultMessage(score: number) {
   return "Bold. Wrong, but bold.";
 }
 
-export function FlagGame({ pack, archive, practice, challenge, bounty, party }: FlagGameProps = {}) {
+export function FlagGame({ pack, archive, practice, challenge, bounty, party }: FlagGameProps) {
   if (
     practice?.lockedFlagCode &&
     (practice.initialFlagCode !== practice.lockedFlagCode ||
@@ -298,11 +304,18 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
   const canonicalAssetHashRef = useRef<PuzzleResponse["puzzle"]["canonicalAssetHash"] | null>(null);
   const packContentVersionRef = useRef<PuzzleResponse["puzzle"]["packContentVersion"] | null>(null);
   const initializedRef = useRef(false);
+  const dailyRefreshInFlightRef = useRef(false);
   const challengeSubmissionRef = useRef<ChallengeDrawingSubmission | null>(null);
   const bountyClaimRequestRef = useRef<{ resultId: string; requestId: string } | null>(null);
   const countryPracticeStartedRef = useRef(false);
 
   const [flag, setFlag] = useState(initialFlag);
+  const [hasAuthoritativePuzzle, setHasAuthoritativePuzzle] = useState(
+    Boolean(bounty || party || challenge),
+  );
+  const [dailyRefreshWindow, setDailyRefreshWindow] = useState<DailyRefreshWindow | null>(
+    null,
+  );
   const [experience, setExperience] = useState<Experience>("draw");
   const [mode, setMode] = useState<GameMode>(initialMode);
   const [activeColor, setActiveColor] = useState<string>(palette[0][1]);
@@ -359,6 +372,30 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
   const [historyState, setHistoryState] = useState({ canUndo: false, canRedo: false });
   const [stats, setStats] = useState<GameStats>({ today: null, best: 0, streak: 0 });
   const isLoading = loadingKind !== null;
+  const countryLoadingKind = loadingKind ?? (
+    bounty
+      ? "bounty"
+      : party || challenge
+        ? "challenge"
+        : archive
+          ? "archive"
+          : pack
+            ? "pack"
+            : practice || mode === "practice"
+              ? "practice"
+              : "daily"
+  );
+  const loadingCountryLabel = countryLoadingKind === "archive"
+    ? `Loading Archive Daily ${archive?.dateKey ?? "country"}…`
+    : countryLoadingKind === "pack"
+      ? `Loading ${pack?.title ?? "Pack"} country…`
+      : countryLoadingKind === "practice" || countryLoadingKind === "skip"
+        ? "Loading a practice country…"
+        : countryLoadingKind === "bounty"
+          ? "Loading the Bounty target country…"
+          : countryLoadingKind === "challenge"
+            ? "Loading the private game country…"
+            : "Loading today’s country…";
 
   function getContext() {
     return canvasRef.current?.getContext("2d", { willReadFrequently: true }) ?? null;
@@ -970,6 +1007,12 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
     setDrawingTimeline(response.result?.drawingTimeline ?? null);
     setFlag(nextFlag);
     setMode(response.puzzle.mode);
+    setHasAuthoritativePuzzle(true);
+    setDailyRefreshWindow(
+      response.puzzle.mode === "daily" && response.serverNow && response.puzzle.endsAt
+        ? { serverNow: response.serverNow, endsAt: response.puzzle.endsAt }
+        : null,
+    );
     setPracticeHint(null);
     setIsHintOpen(false);
     setIsHintLoading(false);
@@ -1682,6 +1725,8 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
 
   async function returnToDaily() {
     if (isLoading || isSubmitting) return;
+    dailyRefreshInFlightRef.current = true;
+    setHasAuthoritativePuzzle(false);
     setLoadingKind("daily");
     setRevealDisabled(true);
     setStatus("Loading today's flag…");
@@ -1693,6 +1738,7 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
       setStatus(error instanceof Error ? error.message : "Today's flag could not be loaded.");
       setTone("bad");
     } finally {
+      dailyRefreshInFlightRef.current = false;
       setLoadingKind(null);
     }
   }
@@ -1744,6 +1790,19 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
       return;
     }
     void (async () => {
+      const isDailyRequest = !archive && !pack && !practice;
+      if (isDailyRequest) dailyRefreshInFlightRef.current = true;
+      setHasAuthoritativePuzzle(false);
+      setRevealDisabled(true);
+      setStatus(
+        archive
+          ? `Loading Archive Daily ${archive.dateKey}…`
+          : pack
+            ? `Loading ${pack.title}…`
+            : practice
+              ? "Loading a practice flag…"
+              : "Loading today's flag…",
+      );
       try {
         const response = await apiRequest<PuzzleResponse>(
           archive
@@ -1764,10 +1823,52 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
         setTone("bad");
         setRevealDisabled(true);
       } finally {
+        if (isDailyRequest) dailyRefreshInFlightRef.current = false;
         setLoadingKind(null);
       }
     })();
   }, [archive?.dateKey, bounty?.target.targetKey, challenge?.initialPuzzle.puzzle.id, challenge?.token, pack?.slug, party?.roundKey, practice?.initialFlagCode]);
+
+  useEffect(() => {
+    if (party || challenge || archive || pack || practice || bounty) return;
+
+    function refreshDaily() {
+      if (
+        modeRef.current !== "daily" ||
+        dailyRefreshInFlightRef.current
+      ) {
+        return;
+      }
+
+      dailyRefreshInFlightRef.current = true;
+      setHasAuthoritativePuzzle(false);
+      setLoadingKind("daily");
+      setRevealDisabled(true);
+      setStatus("Checking today's flag with the server…");
+      setTone("");
+      void apiRequest<PuzzleResponse>("/api/v1/puzzles/daily")
+        .then((response) => applyPuzzle(response))
+        .catch((error) => {
+          setStatus(error instanceof Error ? error.message : "Today's flag could not be loaded.");
+          setTone("bad");
+        })
+        .finally(() => {
+          dailyRefreshInFlightRef.current = false;
+          setLoadingKind(null);
+        });
+    }
+
+    const unsubscribe = subscribeToDailyRefreshEvents(window, document, refreshDaily);
+    const delay = dailyRefreshWindow ? dailyRefreshDelay(dailyRefreshWindow) : null;
+    const timer = delay === null
+      ? null
+      : window.setTimeout(refreshDaily, delay);
+
+    return () => {
+      unsubscribe();
+      if (timer !== null) window.clearTimeout(timer);
+    };
+  }, [archive, bounty, challenge, dailyRefreshWindow, pack, party, practice]);
 
   useEffect(() => {
     if (experience !== "draw" || !revealed || isSubmitting) return;
@@ -1834,7 +1935,9 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
       <section
         className="game-panel vexle-game"
         aria-label={
-          bounty
+          !hasAuthoritativePuzzle
+            ? "Loading the flag memory game"
+            : bounty
             ? `Daily Bounty target ${bounty.target.position + 1} of 3 for ${flag.country}`
             : party
               ? party.battleMode === "spy"
@@ -2003,9 +2106,16 @@ export function FlagGame({ pack, archive, practice, challenge, bounty, party }: 
                     : "Draw the flag of"}
               </p>
               <p className="prompt-country" id="countryName">
-                {party?.battleMode === "spy"
-                  ? party.drawingRegion?.label ?? "Assigned region"
-                  : flag.country}
+                {!hasAuthoritativePuzzle ? (
+                  <>
+                    <span className="skeleton inline-block h-[1em] w-48 max-w-full align-middle" aria-hidden="true" />
+                    <span className="sr-only">{loadingCountryLabel}</span>
+                  </>
+                ) : party?.battleMode === "spy" ? (
+                  party.drawingRegion?.label ?? "Assigned region"
+                ) : (
+                  flag.country
+                )}
               </p>
               <p className="status-line" id="statusLine" aria-live="polite" data-tone={tone}>
                 {status}

@@ -1,9 +1,29 @@
 import { utcDateKey } from "@/lib/flag-catalog";
-import { getDatabase } from "@/server/db";
+import { getDatabase, type RecallRunRow } from "@/server/db";
 import type { DailyRecallHandoff } from "@/types/api";
 
 function nextDailyAt(dateKey: string) {
   return new Date(Date.parse(`${dateKey}T00:00:00.000Z`) + 86_400_000).toISOString();
+}
+
+export function projectDailyRecallHandoff(
+  dateKey: string,
+  dailyDrawCompleted: boolean,
+  recallStatus: RecallRunRow["status"] | null,
+): DailyRecallHandoff {
+  const status = !dailyDrawCompleted
+    ? "locked"
+    : recallStatus === "completed"
+      ? "completed"
+      : recallStatus === "active"
+        ? "active"
+        : "available";
+
+  return {
+    dateKey,
+    status,
+    nextDailyAt: nextDailyAt(dateKey),
+  };
 }
 
 /**
@@ -24,17 +44,5 @@ export async function readDailyRecallHandoff(
     database.findDailyRecallRun(sessionId, dateKey),
   ]);
 
-  const status = !dailyDraw
-    ? "locked"
-    : run?.status === "completed"
-      ? "completed"
-      : run?.status === "active"
-        ? "active"
-        : "available";
-
-  return {
-    dateKey,
-    status,
-    nextDailyAt: nextDailyAt(dateKey),
-  };
+  return projectDailyRecallHandoff(dateKey, Boolean(dailyDraw), run?.status ?? null);
 }
