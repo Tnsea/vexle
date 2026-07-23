@@ -107,10 +107,10 @@ test("SEO discovery and privacy-safe client boundaries stay wired", async () => 
     readFile(join(root, "src/lib/community.ts"), "utf8"),
   ]);
 
-  assert.match(changelogPage, /canonical: "\/changelog\/"/);
-  assert.match(contactPage, /canonical: "\/contact\/"/);
-  assert.match(sitemap, /`\$\{SITE_URL\}\/changelog\/`/);
-  assert.match(sitemap, /`\$\{SITE_URL\}\/contact\/`/);
+  assert.match(changelogPage, /canonical: "\/changelog"/);
+  assert.match(contactPage, /canonical: "\/contact"/);
+  assert.match(sitemap, /`\$\{SITE_URL\}\/changelog`/);
+  assert.match(sitemap, /`\$\{SITE_URL\}\/contact`/);
   assert.doesNotMatch(home, /LatestUpdateNotice/);
   assert.match(notice, /vexle:last-read-changelog|LAST_READ_CHANGELOG_STORAGE_KEY/);
   assert.match(notice, /window\.localStorage\.getItem/);

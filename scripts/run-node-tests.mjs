@@ -8,6 +8,7 @@ const allTestNames = readdirSync(testDirectory)
   .sort();
 const coreTestNames = [
   "account-center.test.ts",
+  "adsense-readiness.test.ts",
   "community-changelog-support.test.ts",
   "core-release-scope.test.ts",
   "country-flag-pages.test.ts",

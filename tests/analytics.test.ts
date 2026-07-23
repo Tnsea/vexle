@@ -25,6 +25,12 @@ test("analytics keeps ordinary paths but rejects every bearer-token path", () =>
   assert.equal(analyticsPagePath("/league/private-capability-token?source=copy"), null);
   assert.equal(analyticsPagePath("/profile/public-profile-key"), null);
   assert.equal(analyticsPagePath("/profile/public-profile-key?source=copy"), null);
+  assert.equal(analyticsPagePath("/archive"), null);
+  assert.equal(analyticsPagePath("/archive/2026-07-22"), null);
+  assert.equal(analyticsPagePath("/gallery"), null);
+  assert.equal(analyticsPagePath("/growth"), null);
+  assert.equal(analyticsPagePath("/map"), null);
+  assert.equal(analyticsPagePath("/stats"), null);
   assert.equal(analyticsPagePath("/party"), "/party");
   assert.equal(analyticsPagePath("/party/"), "/party/");
   assert.equal(analyticsPagePath("/party/private-capability-token"), null);
@@ -36,7 +42,12 @@ test("country Practice analytics sends only the allowlisted code and destination
   const previousWindow = globalThis.window;
   Object.defineProperty(globalThis, "window", {
     configurable: true,
-    value: { gtag: (...args: unknown[]) => calls.push(args) },
+    value: {
+      gtag: (...args: unknown[]) => calls.push(args),
+      localStorage: {
+        getItem: (key: string) => key === "vexle:analytics-consent-v1" ? "granted" : null,
+      },
+    },
   });
   try {
     trackCountryPracticeEvent("country_practice_continue", {
@@ -68,5 +79,7 @@ test("analytics is optional and the root layout contains no hard-coded measureme
   assert.doesNotMatch(layout, /G-WRX89X8LF1/);
   assert.match(component, /send_page_view:\s*false/);
   assert.match(component, /ga-disable-/);
+  assert.match(component, /consent !== "granted"/);
+  assert.match(component, /ad_storage: 'denied'/);
   assert.doesNotMatch(component, /location\.href/);
 });

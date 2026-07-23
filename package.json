@@ -26,7 +26,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.110.6",
     "@svg-maps/world": "^2.0.0",
-    "next": "16.2.10",
+    "next": "16.2.11",
     "pngjs": "^7.0.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
