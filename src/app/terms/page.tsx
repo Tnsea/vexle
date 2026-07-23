@@ -6,13 +6,14 @@ export const metadata: Metadata = {
   title: "Vexle Terms of Use - Daily Flag Drawing Game",
   description:
     "Vexle terms of use cover personal gameplay, flag content, service availability, and future online game features.",
-  alternates: { canonical: "/terms/" },
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
     <ContentPage active="terms" title="Vexle Terms of Use - Daily Flag Drawing Game">
       <h2>Terms of Use</h2>
+      <p><strong>Last updated:</strong> July 23, 2026.</p>
       <p>
         Vexle is provided as a browser-based flag drawing game for entertainment, education, and casual daily
         play. By using the website, you agree to use it lawfully and in a way that does not interfere with the
@@ -28,8 +29,10 @@ export default function TermsPage() {
         public result, so you are responsible for choosing where to send it.
       </p>
       <p>
-        Vexle does not sell access, run advertising, or offer paid subscriptions or purchases. Sharing
-        never unlocks game access or changes reward odds; optional access comes only from server-verified play.
+        Vexle does not sell access or offer paid subscriptions or purchases. Advertising is not currently
+        displayed. If advertising is introduced later, it will remain separate from gameplay, navigation,
+        rewards, rankings, and private or capability pages. Sharing never unlocks game access, changes reward
+        odds, or earns an advertising benefit; optional access comes only from server-verified play.
       </p>
       <p>
         Draw and Recall public rankings are optional and use separate visibility choices. Completing one mode

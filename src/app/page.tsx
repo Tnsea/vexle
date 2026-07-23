@@ -60,7 +60,7 @@ export default function Page() {
               <p className="text-sm text-base-content/70">Browse one hundred reviewed Vexle country guides or open a random memory challenge.</p>
             </div>
           </Link>
-          <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flag-drawing-website/">
+          <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flag-drawing-website">
             <div className="card-body p-5">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Evaluate the tool</span>
               <h2 className="card-title font-serif text-2xl">Vexle browser-based flag drawing website</h2>

@@ -506,7 +506,7 @@ export default function FlagsPage() {
                 <p className="mt-3 text-base-content/75">
                   Choose a country for deliberate practice or return to the studio for a random test.
                   If you are evaluating the product itself, read about the{" "}
-                  <Link className="link font-bold" href="/flag-drawing-website/">browser-based flag drawing website</Link>.
+                  <Link className="link font-bold" href="/flag-drawing-website">browser-based flag drawing website</Link>.
                 </p>
               </div>
               <a className="btn btn-neutral" href="#drawing-studio">Draw another country</a>

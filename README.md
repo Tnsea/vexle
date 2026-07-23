@@ -37,6 +37,7 @@ CI also runs `npm run security:audit` against production dependencies.
 - [Current release roadmap](docs/IMPLEMENTATION-ROADMAP.md)
 - [Current route and indexing structure](docs/SITE-STRUCTURE.md)
 - [SEO strategy](docs/SEO-STRATEGY.md)
+- [AdSense readiness and external gates](docs/ADSENSE-READINESS.md)
 - [Flag catalogue target](docs/FLAG-CATALOG-TARGET-V2.md)
 - [Normative component contracts](docs/research/components/)
 

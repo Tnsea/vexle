@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Vexle Changelog - Features, Rules, and Fixes",
   description:
     "Read dated Vexle updates covering new game features, scoring and Growth rule changes, privacy boundaries, and product fixes.",
-  alternates: { canonical: "/changelog/" },
+  alternates: { canonical: "/changelog" },
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en", {

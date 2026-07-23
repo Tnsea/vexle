@@ -7,13 +7,14 @@ export const metadata: Metadata = {
   title: "Vexle Privacy Policy - Game and Account Data",
   description:
     "Vexle privacy policy explains game data, optional account credentials, essential cookies, server storage, analytics, and deletion choices.",
-  alternates: { canonical: "/privacy/" },
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
     <ContentPage active="privacy" title="Vexle Privacy Policy - Game and Account Data">
       <h2>Privacy Policy</h2>
+      <p><strong>Last updated:</strong> July 23, 2026.</p>
       <p>
         Vexle is designed to be playable without creating an account. You do not need to provide a username,
         email address, or password to play the daily flag drawing game.
@@ -289,22 +290,52 @@ export default function PrivacyPage() {
       </p>
       <h2>Analytics and Cookies</h2>
       <p>
-        Vexle may use privacy-conscious analytics to understand general site usage, such as page views, device
-        type, browser type, and approximate region. Analytics helps us improve performance, fix issues, and
-        understand which pages are useful.
+        Vexle uses an optional analytics choice to understand general site usage, such as page views, device
+        type, browser type, and approximate region. Google Analytics remains off until you choose
+        <em> Allow analytics</em>. Your choice is stored in this browser and can be changed with the
+        <em> Privacy choices</em> control in the footer.
       </p>
       <p>
         The Google Analytics tag is only included when the operator configures a valid <code>VEXLE_GA_ID</code>
-        environment variable. Signed <code>/share/**</code>, private <code>/challenge/**</code>, personal
+        environment variable and the browser has granted analytics consent. Signed <code>/share/**</code>,
+        private <code>/challenge/**</code>, personal
         <code>/invite/**</code>, Private League <code>/league/**</code>, Public Profile <code>/profile/**</code>, and nested private or public-capability Party
-        <code>/party/**</code> pages do not load the analytics tag or send their bearer-token paths; navigation
-        into any of those pages disables any tag already loaded in the current tab.
-        If analytics is enabled elsewhere, Google may process limited usage data according to its own privacy
-        policies. Vexle does not use analytics to collect account credentials.
+        <code>/party/**</code> pages, together with private Archive, Gallery, Growth, Map, and Stats routes, do
+        not load the analytics tag or send their paths; navigation into any of those pages disables a tag already
+        loaded in the current tab. If analytics is enabled elsewhere, Google may place or read analytics cookies
+        and process limited usage data, including IP address, device and browser information, approximate
+        location, page URL, and interaction events, according to its own privacy policies. Vexle does not use
+        analytics to collect account credentials.
         Submitted gameplay drawings are used to calculate and restore results, and private drawing timelines
         are used to rebuild Replay previews; neither is sent to analytics providers. When your browser supports
         Replay video export, the portrait frames, MediaRecorder encoding, Blob, and file download are created
         locally in that browser. Vexle does not upload or retain the generated video.
+      </p>
+      <h2>Advertising and Google AdSense</h2>
+      <p>
+        Vexle does not currently display advertising. If Google AdSense is enabled in the future, third-party
+        vendors, including Google, may place or read cookies or use web beacons, IP addresses, and other
+        identifiers to serve, limit, personalize, and measure ads. Google and its partners may use advertising
+        cookies to select ads based on visits to Vexle and other websites.
+      </p>
+      <p>
+        You can manage personalized advertising in{" "}
+        <a className="link" href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">
+          Google Ads Settings
+        </a>
+        . You can also review industry opt-out choices at{" "}
+        <a className="link" href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">
+          aboutads.info
+        </a>
+        . Available controls and legal rights can vary by location.
+      </p>
+      <p>
+        Advertising will remain disabled until Vexle has a valid publisher identity and completes the applicable
+        consent setup. For users in the EEA, the United Kingdom, or Switzerland, any future AdSense serving must
+        use a Google-certified consent management platform where required. Vexle will not intentionally include
+        account login identifiers, public display names, drawings, private tokens, or precise location in ad
+        requests, and private, capability, account, game-workspace, and low-value routes are excluded from the
+        advertising plan.
       </p>
       <h2>Third-Party Services</h2>
       <p>
@@ -313,10 +344,22 @@ export default function PrivacyPage() {
         URL as part of normal web delivery.
       </p>
       <p>
-        We do not sell personal information, run advertising, or process payments. Account registration is optional,
-        does not create marketing consent, and does not affect Growth or play-earned access. If Vexle adds
+        We do not sell personal information or process payments. Advertising is not currently enabled, and a
+        future advertising choice would not create marketing consent or affect Growth or play-earned access.
+        Account registration is optional and does not create marketing or advertising consent. If Vexle adds
         comments, profile discovery, or other public social features, this policy will be updated before those
         features are used.
+      </p>
+      <h2>Precise Location and Children&apos;s Privacy</h2>
+      <p>
+        Vexle does not request or store precise device location. Hosting, security, analytics, or future
+        advertising providers may infer an approximate region from an IP address as described above.
+      </p>
+      <p>
+        Vexle is a general-audience geography game and is not designed as a child-directed service. We do not
+        knowingly request a child&apos;s real name, school, precise location, or contact details for basic play.
+        If a parent or guardian believes a child has submitted personal information through an account or public
+        feature, use the Contact page to request review or deletion.
       </p>
       <h2>Your Choices</h2>
       <p>

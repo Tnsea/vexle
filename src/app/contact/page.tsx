@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Contact Vexle - Support and Flag Corrections",
   description:
     "Find the official Vexle support path for account data, Growth corrections, bugs, flag corrections, and product feedback.",
-  alternates: { canonical: "/contact/" },
+  alternates: { canonical: "/contact" },
 };
 
 const supportRoutes = [

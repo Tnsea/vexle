@@ -23,7 +23,7 @@ export function ContentPage({ active, title, children }: ContentPageProps) {
   const structuredData = createSchemaGraph([
     createBreadcrumbSchemaNode([
       { name: "Home", path: "/" },
-      { name: breadcrumbName, path: `/${active}/` },
+      { name: breadcrumbName, path: `/${active}` },
     ]),
   ]);
 
