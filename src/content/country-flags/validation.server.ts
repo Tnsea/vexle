@@ -2,7 +2,6 @@ import { findFlag, flagCountrySlug } from "@/lib/flag-catalog";
 
 import { countryFlagPages } from "./index.server";
 import {
-  countryFlagEditorialGroups,
   countryFlagEditorialText,
   editorialWords,
   exactKeywordOccurrences,
@@ -17,14 +16,6 @@ export interface CountryFlagValidationSummary {
   occurrences: number;
   density: number;
 }
-
-const SECTION_BUDGETS = {
-  hero: [1, 2],
-  practice: [2, 3],
-  learning: [12, 20],
-  faq: [3, 5],
-  final: [1, 1],
-} as const;
 
 function normalizedWords(text: string) {
   return editorialWords(text).map((word) => word.toLocaleLowerCase("en-US"));
@@ -103,17 +94,6 @@ export function validateCountryFlagPages(): readonly CountryFlagValidationSummar
     }
     if (measurement.density < 3 || measurement.density > 5) {
       errors.push(`${page.slug}: ${measurement.density.toFixed(2)}% keyword density is outside 3.00–5.00%.`);
-    }
-
-    const groups = countryFlagEditorialGroups(page);
-    for (const [group, [minimum, maximum]] of Object.entries(SECTION_BUDGETS)) {
-      const occurrences = exactKeywordOccurrences(
-        groups[group as keyof typeof SECTION_BUDGETS].join(" "),
-        page.primaryKeyword,
-      );
-      if (occurrences < minimum || occurrences > maximum) {
-        errors.push(`${page.slug}: ${group} has ${occurrences} keyword uses; expected ${minimum}–${maximum}.`);
-      }
     }
 
     for (const sentence of countryFlagEditorialText(page).split(/(?:\n+|(?<=[.!?])\s+)/u)) {

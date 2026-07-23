@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   title: "Flag Drawing Website – Draw Country Flags Online | Vexle",
   description:
     "Use Vexle as a free flag drawing website for real country flags. Draw from memory in your browser, reveal the answer, compare your score, and practice more flags.",
-  alternates: { canonical: `${SITE_URL}/flag-drawing-website/` },
+  alternates: { canonical: `${SITE_URL}/flag-drawing-website` },
   openGraph: {
     title: "Flag Drawing Website for Country Flag Practice | Vexle",
     description:
       "Try a country flag drawing in your browser, reveal the real design, compare your accuracy, and continue through the Vexle flag library.",
-    url: `${SITE_URL}/flag-drawing-website/`,
+    url: `${SITE_URL}/flag-drawing-website`,
     type: "website",
   },
 };
@@ -58,9 +58,9 @@ export default function FlagDrawingWebsitePage() {
   const structuredData = createSchemaGraph([
     {
       "@type": ["WebPage", "WebApplication"],
-      "@id": `${SITE_URL}/flag-drawing-website/#application`,
+      "@id": `${SITE_URL}/flag-drawing-website#application`,
       name: "Vexle Flag Drawing Website",
-      url: `${SITE_URL}/flag-drawing-website/`,
+      url: `${SITE_URL}/flag-drawing-website`,
       applicationCategory: "GameApplication",
       operatingSystem: "Web Browser",
       browserRequirements: "Requires a modern browser with Canvas support.",
@@ -69,11 +69,11 @@ export default function FlagDrawingWebsitePage() {
     },
     createBreadcrumbSchemaNode([
       { name: "Home", path: "/" },
-      { name: "Flag Drawing Website", path: "/flag-drawing-website/" },
+      { name: "Flag Drawing Website", path: "/flag-drawing-website" },
     ]),
     {
       "@type": "FAQPage",
-      "@id": `${SITE_URL}/flag-drawing-website/#faq`,
+      "@id": `${SITE_URL}/flag-drawing-website#faq`,
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -314,7 +314,7 @@ export default function FlagDrawingWebsitePage() {
                   Basic play starts anonymously. The server creates a session so it can return scores
                   and remember game progress, but the quick demo does not ask for a name, email address,
                   or social login. Sharing is optional. For details about storage and measurement, read
-                  the plain-language{" "}<Link className="link font-bold" href="/privacy/">privacy policy</Link>.
+                  the plain-language{" "}<Link className="link font-bold" href="/privacy">privacy policy</Link>.
                 </p>
                 <p className="mt-4 text-base-content/75">
                   A responsible flag drawing website should avoid sending drawing bitmaps in analytics

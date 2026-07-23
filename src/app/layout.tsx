@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { PrivacyPreferences } from "@/components/PrivacyPreferences";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { adSensePublisherIdentityFromEnvironment } from "@/lib/adsense";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
+
+const adSensePublisher = adSensePublisherIdentityFromEnvironment(process.env);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,6 +43,9 @@ export const metadata: Metadata = {
     images: ["/seo/og-image.svg"],
   },
   robots: { index: true, follow: true },
+  ...(adSensePublisher
+    ? { other: { "google-adsense-account": adSensePublisher.accountId } }
+    : {}),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -51,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" data-theme="vexle" data-scroll-behavior="smooth">
       <body>
         <SiteAnalytics measurementId={analyticsId} />
+        <PrivacyPreferences />
         {children}
       </body>
     </html>

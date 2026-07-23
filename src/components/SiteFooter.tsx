@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PrivacyChoicesButton } from "@/components/PrivacyPreferences";
 import { currentCommunityLinks } from "@/lib/community";
 import { ADVANCED_SURFACES_ENABLED } from "@/lib/release-scope";
 
@@ -61,7 +62,7 @@ export function SiteFooter() {
         <nav className="footer-nav" aria-label="footer">
           <Link href="/">Play</Link>
           <Link href="/flags">Flag Drawing</Link>
-          <Link href="/flag-drawing-website/">Drawing Website</Link>
+          <Link href="/flag-drawing-website">Drawing Website</Link>
           {ADVANCED_SURFACES_ENABLED && (
             <>
               <Link href="/party/">Party Games</Link>
@@ -77,11 +78,12 @@ export function SiteFooter() {
           )}
           <Link href="/#daily-ranking">Ranking</Link>
           <Link href="/account/">Account</Link>
-          <Link href="/changelog/">Changelog</Link>
-          <Link href="/contact/">Contact</Link>
-          <Link href="/about/">About</Link>
-          <Link href="/privacy/">Privacy</Link>
-          <Link href="/terms/">Terms</Link>
+          <Link href="/changelog">Changelog</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/about">About</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <PrivacyChoicesButton />
         </nav>
       </div>
       {communityLinks.length > 0 ? (

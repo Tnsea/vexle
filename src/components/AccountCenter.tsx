@@ -236,7 +236,7 @@ function AnonymousAccountCard({
 
             {isLoading && <p className="account-auth-status" role="status">Checking this browser’s account…</p>}
             <p className="account-auth-legal">
-              By continuing you agree to our <Link href="/terms/">Terms</Link> and <Link href="/privacy/">Privacy Policy</Link>.
+              By continuing you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
             </p>
           </div>
         </section>

@@ -42,7 +42,7 @@ test("game formats and progress destinations move into their natural journey con
 test("informational and legal destinations remain available in the footer only", () => {
   assert.ok(topNavigation, "SiteHeader must expose the primary navigation links");
 
-  for (const href of ["/about/", "/privacy/", "/terms/"]) {
+  for (const href of ["/about", "/privacy", "/terms"]) {
     assert.doesNotMatch(topNavigation[1], new RegExp(`href="${href}"`));
     assert.match(footerSource, new RegExp(`href="${href}"`));
   }

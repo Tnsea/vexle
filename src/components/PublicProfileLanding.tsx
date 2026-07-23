@@ -231,7 +231,7 @@ export function PublicProfileLanding({
           ) : (
             <p>Sign in to your Vexle account to submit a private safety report. Public Profile reporting never creates a reward or automatic sanction.</p>
           )}
-          <p><Link className="link inline-flex min-h-11 items-center" href="/privacy/">Read the privacy policy</Link></p>
+          <p><Link className="link inline-flex min-h-11 items-center" href="/privacy">Read the privacy policy</Link></p>
         </div>
       </section>
     </article>
