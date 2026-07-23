@@ -98,6 +98,18 @@ import { unitedKingdomFlagPage } from "./united-kingdom";
 import { unitedStatesFlagPage } from "./united-states";
 import { vietnamFlagPage } from "./vietnam";
 import { yemenFlagPage } from "./yemen";
+import {
+  azerbaijanFlagPage,
+  bosniaAndHerzegovinaFlagPage,
+  georgiaFlagPage,
+  guyanaFlagPage,
+  liberiaFlagPage,
+  liechtensteinFlagPage,
+  nauruFlagPage,
+  qatarFlagPage,
+  saintLuciaFlagPage,
+  samoaFlagPage,
+} from "./wave-f";
 import type { CountryFlagPage } from "./schema";
 
 export const countryFlagPages = Object.freeze([
@@ -201,6 +213,16 @@ export const countryFlagPages = Object.freeze([
   democraticRepublicOfTheCongoFlagPage,
   timorLesteFlagPage,
   seychellesFlagPage,
+  azerbaijanFlagPage,
+  bosniaAndHerzegovinaFlagPage,
+  georgiaFlagPage,
+  guyanaFlagPage,
+  liberiaFlagPage,
+  liechtensteinFlagPage,
+  nauruFlagPage,
+  qatarFlagPage,
+  saintLuciaFlagPage,
+  samoaFlagPage,
 ] satisfies readonly CountryFlagPage[]);
 
 export const publishedCountryFlagPages = Object.freeze(

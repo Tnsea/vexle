@@ -220,7 +220,7 @@ test("HTTP API completes the anonymous daily, practice, CSRF, persistence, and d
   assert.equal(daily.completed, false);
   assert.equal(daily.dailyInsights, null);
   assert.equal(daily.puzzle.algorithmVersion, "spatial-colour-v4");
-  assert.equal(daily.puzzle.flagModelVersion, "flag-model-v5");
+  assert.equal(daily.puzzle.flagModelVersion, "flag-model-v6");
   assert.match(daily.puzzle.canonicalAssetHash, /^sha256:[0-9a-f]{64}$/);
 
   const lockedRecallResponse = await fetch(`${baseUrl}/api/v1/recall/daily`, {

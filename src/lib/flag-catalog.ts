@@ -48,6 +48,18 @@ import {
   togoSymbols,
   vietnamSymbols,
 } from "@/lib/flag-scenes-wave-e";
+import {
+  azerbaijanSymbols,
+  bosniaAndHerzegovinaSymbols,
+  georgiaSymbols,
+  guyanaSymbols,
+  liberiaSymbols,
+  liechtensteinSymbols,
+  nauruSymbols,
+  qatarSymbols,
+  saintLuciaSymbols,
+  samoaSymbols,
+} from "@/lib/flag-scenes-wave-f";
 import { withFlagValidMask } from "@/lib/flag-valid-mask";
 import type { FlagModelDetail } from "@/types/game";
 import { FLAG_MODEL_V3_MANIFEST } from "@/lib/flag-model-manifest";
@@ -423,6 +435,16 @@ export const flagCatalog: FlagCatalogEntry[] = [
   { code: "cd", country: "Democratic Republic of the Congo", modelDetail: "complete", pattern: { kind: "template", templateId: "diagonal-band", colors: ["#00a3e0", "#00a3e0", "#f7d618", "#ce1021"], fixedSymbols: drCongoSymbols } },
   { code: "tl", country: "Timor-Leste", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#da291c", "#da291c"], fixedSymbols: timorLesteSymbols } },
   { code: "sc", country: "Seychelles", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#007a3d", "#007a3d"], fixedSymbols: seychellesSymbols } },
+  { code: "az", country: "Azerbaijan", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-3", colors: ["#00b5e2", "#ed2939", "#509e2f"], fixedSymbols: azerbaijanSymbols } },
+  { code: "ba", country: "Bosnia and Herzegovina", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#002395", "#002395"], fixedSymbols: bosniaAndHerzegovinaSymbols } },
+  { code: "ge", country: "Georgia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#ffffff", "#ffffff"], fixedSymbols: georgiaSymbols } },
+  { code: "gy", country: "Guyana", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#009e49", "#009e49"], fixedSymbols: guyanaSymbols } },
+  { code: "lr", country: "Liberia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#bf0a30", "#bf0a30"], fixedSymbols: liberiaSymbols } },
+  { code: "li", country: "Liechtenstein", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#002b7f", "#ce1126"], fixedSymbols: liechtensteinSymbols } },
+  { code: "nr", country: "Nauru", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#002b7f", "#002b7f"], fixedSymbols: nauruSymbols } },
+  { code: "qa", country: "Qatar", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#8a1538", "#8a1538"], fixedSymbols: qatarSymbols } },
+  { code: "lc", country: "Saint Lucia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#66ccff", "#66ccff"], fixedSymbols: saintLuciaSymbols } },
+  { code: "ws", country: "Samoa", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#ce1126", "#ce1126"], fixedSymbols: samoaSymbols } },
 ];
 
 // Fail at module load if a legally restricted emblem is accidentally exposed.

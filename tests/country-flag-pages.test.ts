@@ -19,10 +19,10 @@ import sitemap from "@/app/sitemap";
 
 const root = process.cwd();
 
-test("all one hundred country pages satisfy the deterministic word and keyword contract", () => {
+test("all 110 country pages satisfy the deterministic word and keyword contract", () => {
   const summaries = validateCountryFlagPages();
-  assert.equal(countryFlagPages.length, 100);
-  assert.equal(summaries.length, 100);
+  assert.equal(countryFlagPages.length, 110);
+  assert.equal(summaries.length, 110);
   assert.deepEqual(
     countryFlagPages.map((page) => page.code).sort(),
     flagCatalog.map((flag) => flag.code).sort(),
@@ -41,14 +41,14 @@ test("all one hundred country pages satisfy the deterministic word and keyword c
 });
 
 test("all independently reviewed country pages are published", () => {
-  assert.equal(publishedCountryFlagPages.length, 100);
+  assert.equal(publishedCountryFlagPages.length, 110);
   assert.deepEqual(
     publishedCountryFlagPages.map((page) => page.slug).sort(),
     flagCatalog.map((flag) => flagCountrySlug(flag.country)).sort(),
   );
   assert.equal(publishedCountryFlagPages.every((page) => page.status === "published"), true);
   assert.equal(publishedCountryFlagPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
-  assert.equal(publishedCountryFlagPages.every((page) => ["2026-07-20", "2026-07-21", "2026-07-22"].includes(page.reviewedAt ?? "")), true);
+  assert.equal(publishedCountryFlagPages.every((page) => ["2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23"].includes(page.reviewedAt ?? "")), true);
   const waveTwoPages = countryFlagPages.filter((page) => page.wave === "wave-2");
   assert.equal(waveTwoPages.every((page) => page.status === "published"), true);
   assert.equal(waveTwoPages.every((page) => page.reviewer === "Vexle Independent Review"), true);
@@ -63,6 +63,8 @@ test("all independently reviewed country pages are published", () => {
   assert.ok(countryUrls.includes("https://vexle.net/flags/vietnam"));
   assert.ok(countryUrls.includes("https://vexle.net/flags/democratic-republic-of-the-congo"));
   assert.ok(countryUrls.includes("https://vexle.net/flags/seychelles"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/azerbaijan"));
+  assert.ok(countryUrls.includes("https://vexle.net/flags/samoa"));
 });
 
 test("every reviewed catalog country uses one clean canonical path", () => {
@@ -107,7 +109,7 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.match(hub, /href: `\/flags\/\$\{page\.slug\}`/);
   assert.doesNotMatch(hub, /countries=\{flagCatalog\.map/);
   assert.match(hub, /const launchCountries = publishedCountryFlagPages/);
-  assert.match(hub, /Choose a Country Flag to Draw|One hundred published guides/);
+  assert.match(hub, /Choose a Country Flag to Draw|110 published guides/);
   assert.doesNotMatch(hub, /Country Flag Practice Guides|country-guides-title/);
   assert.match(picker, /localeCompare\(right\.country, "en"/);
   assert.match(picker, /placeholder="Search countries"/);
@@ -123,17 +125,22 @@ test("the flags hub renders country slug links without legacy query redirects", 
   assert.doesNotMatch(hub, /name="country"/);
   assert.doesNotMatch(hub, /flags\?country=/);
   assert.doesNotMatch(website, /flags\?country=/);
-  assert.match(website, /adds one hundred reviewed country choices/);
+  assert.match(website, /adds 110 reviewed country choices/);
   assert.doesNotMatch(website, /adds ten launch-country choices/);
-  assert.match(readme, /one hundred reviewed guide entrances/);
+  assert.match(readme, /110 reviewed guide entrances/);
   assert.doesNotMatch(readme, /ten reviewed guide entrances/);
 });
 
-test("all one hundred long-form bodies live in separate server-selected modules", async () => {
+test("all 110 long-form bodies live in server-selected modules", async () => {
+  const waveFSlugs = new Set([
+    "azerbaijan", "bosnia-and-herzegovina", "georgia", "guyana", "liberia",
+    "liechtenstein", "nauru", "qatar", "saint-lucia", "samoa",
+  ]);
   for (const page of countryFlagPages) {
-    const source = await readFile(join(root, `src/content/country-flags/${page.slug}.ts`), "utf8");
+    const moduleName = waveFSlugs.has(page.slug) ? "wave-f" : page.slug;
+    const source = await readFile(join(root, `src/content/country-flags/${moduleName}.ts`), "utf8");
     assert.match(source, new RegExp(`slug: "${page.slug}"`));
-    assert.match(source, /sections: \[/);
+    assert.match(source, /sections:\s*(?:\[|sectionBlueprints)/);
     assert.match(source, /sources: \[/);
   }
 });

@@ -13,7 +13,7 @@ import {
 import { flagValidMaskFor } from "@/lib/flag-valid-mask";
 
 test("Increment 25 publishes Portugal, Croatia, and Nepal while Mexico stays gated", () => {
-  assert.equal(flagCatalog.length, 100);
+  assert.equal(flagCatalog.length, 110);
   assert.equal(validateFlagCatalog(), true);
   assert.equal(findFlag("mx"), undefined);
 

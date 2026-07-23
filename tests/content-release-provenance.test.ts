@@ -88,9 +88,9 @@ test("Draft scaffold emits a frozen review artifact only for an intentional cont
     daily: { ...snapshot.daily, epochDateKey: "2026-01-02" as const },
   } as unknown as ContentReleaseSnapshot;
   const artifact = scaffoldContentReleaseDraft({
-    id: "content-release-2026-07-22-03",
+    id: "content-release-2026-07-23-03",
     preparedBy: "next-editor",
-    createdAt: "2026-07-22T11:00:00.000Z",
+    createdAt: "2026-07-23T11:00:00.000Z",
     snapshot: changed,
     baseRelease: currentContentRelease,
     manifest: contentReleaseManifest,
