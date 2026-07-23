@@ -62,6 +62,7 @@ export function SiteFooter() {
         <nav className="footer-nav" aria-label="footer">
           <Link href="/">Play</Link>
           <Link href="/flags">Flag Drawing</Link>
+          <Link href="/learn">Flag Learning</Link>
           <Link href="/flag-drawing-website">Drawing Website</Link>
           {ADVANCED_SURFACES_ENABLED && (
             <>

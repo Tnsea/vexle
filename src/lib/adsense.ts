@@ -6,12 +6,13 @@ export interface AdSensePublisherIdentity {
 
 export interface AdSenseRoutePolicy {
   eligible: boolean;
-  zone: "country-guide-editorial" | null;
+  zone: "country-guide-editorial" | "learning-guide-editorial" | null;
   reason: string;
 }
 
 const ADSENSE_PUBLISHER_ID_PATTERN = /^(?:ca-)?pub-(\d{16})$/;
 const COUNTRY_GUIDE_PATH_PATTERN = /^\/flags\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const LEARNING_GUIDE_PATH_PATTERN = /^\/learn\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function adSensePublisherIdentityFromEnvironment(
   environment: Readonly<Record<string, string | undefined>>,
@@ -41,6 +42,15 @@ export function adSenseRoutePolicy(pathname: string): AdSenseRoutePolicy {
       zone: "country-guide-editorial",
       reason:
         "Only a manually placed slot inside the sourced editorial guide may be considered; the drawing workspace and result controls remain ad-free.",
+    };
+  }
+
+  if (LEARNING_GUIDE_PATH_PATTERN.test(normalizedPath)) {
+    return {
+      eligible: true,
+      zone: "learning-guide-editorial",
+      reason:
+        "Only a manually placed slot inside the sourced long-form article may be considered; navigation, practice controls, and private surfaces remain ad-free.",
     };
   }
 

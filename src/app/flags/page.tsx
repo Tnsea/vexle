@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import {
   publishedCountryFlagPages,
 } from "@/content/country-flags/index.server";
+import { flagLearningArticles } from "@/content/flag-learning";
 import { findFlag } from "@/lib/flag-catalog";
 import { createBreadcrumbSchemaNode, createSchemaGraph } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
@@ -320,6 +321,44 @@ export default function FlagsPage() {
                 </div>
               </li>
             </ul>
+          </section>
+
+          <section className={sectionClass} aria-labelledby="field-guides-title">
+            <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr]">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/55">
+                  New long-form learning centre
+                </p>
+                <h2 id="field-guides-title" className="mt-2 font-serif text-4xl">
+                  Compare Flag Patterns Before the Next Drawing
+                </h2>
+                <p className="mt-4 leading-7 text-base-content/75">
+                  Move beyond one-country recognition with source-linked comparisons, colour and
+                  shape browsing, official-proportion context, and memory drills. Every lesson leads
+                  back to a flag drawing round so the distinction is tested instead of merely read.
+                </p>
+                <Link className="btn btn-neutral mt-6" href="/learn">
+                  Browse the flag learning centre
+                </Link>
+              </div>
+              <div className="grid gap-3">
+                {flagLearningArticles.map((article) => (
+                  <Link
+                    key={article.slug}
+                    className="card card-border bg-base-100 shadow-none transition-colors hover:bg-base-200"
+                    href={`/learn/${article.slug}`}
+                  >
+                    <div className="card-body gap-2 p-5">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">
+                        {article.eyebrow}
+                      </p>
+                      <h3 className="card-title font-serif text-2xl">{article.h1}</h3>
+                      <p className="text-sm leading-6 text-base-content/70">{article.description}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </section>
 
           <section className={sectionClass} aria-labelledby="tools-title">

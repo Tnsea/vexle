@@ -96,6 +96,20 @@ export function validateCountryFlagPages(): readonly CountryFlagValidationSummar
       errors.push(`${page.slug}: ${measurement.density.toFixed(2)}% keyword density is outside 3.00–5.00%.`);
     }
 
+    const sectionLabels = page.sections.map((section) => `${section.id} ${section.heading}`);
+    const historySections = sectionLabels.filter((label) =>
+      /(histor|story|origin|evolution|tradition|adoption|independence)/iu.test(label),
+    );
+    const memorySections = sectionLabels.filter((label) =>
+      /(memory|recall|mnemonic)/iu.test(label),
+    );
+    if (historySections.length < 1) {
+      errors.push(`${page.slug}: a country-specific history or origin section is required.`);
+    }
+    if (memorySections.length < 1) {
+      errors.push(`${page.slug}: a country-specific memory or recall section is required.`);
+    }
+
     for (const sentence of countryFlagEditorialText(page).split(/(?:\n+|(?<=[.!?])\s+)/u)) {
       if (exactKeywordOccurrences(sentence, page.primaryKeyword) > 1) {
         errors.push(`${page.slug}: one sentence repeats the exact keyword.`);
