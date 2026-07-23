@@ -10,12 +10,18 @@ import {
   validateContentReleaseManifest,
 } from "../src/lib/content-release-lock";
 import { validateCountryFlagPages } from "../src/content/country-flags/validation.server";
+import { validateFlagLearningPages } from "../src/content/flag-learning.server";
 
 try {
   const countryPages = validateCountryFlagPages();
   console.log("Country flag pages:");
   console.log(countryPages.map((page) =>
     `${page.slug}: ${page.totalWords} words · ${page.occurrences} exact uses · ${page.density.toFixed(2)}% · ${page.status}`
+  ).join("\n"));
+  const learningPages = validateFlagLearningPages();
+  console.log("Flag learning pages:");
+  console.log(learningPages.map((page) =>
+    `${page.slug}: ${page.totalWords} words · ${page.occurrences} exact uses · ${page.density.toFixed(2)}%`
   ).join("\n"));
   const snapshot = buildCurrentContentSnapshot();
   validateContentReleaseManifest(contentReleaseManifest);

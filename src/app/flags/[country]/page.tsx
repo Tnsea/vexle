@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FlagGame } from "@/components/FlagGame";
+import { FlagConstructionLesson } from "@/components/FlagConstructionLesson";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -12,6 +13,7 @@ import {
   findCountryFlagPage,
   publishedCountryFlagPages,
 } from "@/content/country-flags/index.server";
+import { flagLearningArticles } from "@/content/flag-learning";
 import {
   findFlagByCountrySlug,
   flagCatalog,
@@ -218,6 +220,9 @@ export default async function CountryFlagPage({
     const relatedPage = publishedCountryFlagPages.find((candidate) => candidate.slug === slug);
     return relatedPage ? [{ slug, country: relatedPage.country }] : [];
   });
+  const learningGuide = flagLearningArticles.find((article) =>
+    article.relatedFlagSlugs.includes(page.slug),
+  );
   const structuredData = createSchemaGraph([
     {
       "@type": "WebPage",
@@ -304,6 +309,11 @@ export default async function CountryFlagPage({
             />
           </section>
 
+          <FlagConstructionLesson
+            code={page.code}
+            country={page.country}
+          />
+
           {page.sections.map((section) => (
             <section key={section.id} id={section.id} className={sectionClass} aria-labelledby={`${section.id}-title`}>
               <div className="grid gap-6 lg:grid-cols-[0.68fr_1.32fr]">
@@ -321,6 +331,26 @@ export default async function CountryFlagPage({
               </div>
             </section>
           ))}
+
+          {learningGuide ? (
+            <aside className="card card-border my-10 bg-secondary text-secondary-content shadow-none" aria-labelledby="field-guide-title">
+              <div className="card-body gap-3 p-6 sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] opacity-65">Compare the pattern</p>
+                <h2 id="field-guide-title" className="card-title font-serif text-3xl">
+                  Place This {page.primaryKeyword} in a Wider Visual Family
+                </h2>
+                <p className="max-w-3xl leading-7 opacity-80">
+                  The field guide compares this construction with nearby national designs, explains
+                  the deciding differences, and ends with a deliberate drawing sequence.
+                </p>
+                <div className="card-actions">
+                  <Link className="btn btn-neutral min-h-11" href={`/learn/${learningGuide.slug}`}>
+                    Read {learningGuide.h1}
+                  </Link>
+                </div>
+              </div>
+            </aside>
+          ) : null}
 
           <section className={sectionClass} aria-labelledby="related-guides-title">
             <h2 id="related-guides-title" className="font-serif text-3xl sm:text-4xl">{page.relatedHeading}</h2>

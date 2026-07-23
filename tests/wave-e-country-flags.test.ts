@@ -18,8 +18,8 @@ function colorAt(code: string, x: number, y: number) {
   return flagPatternColorAt(flag.pattern, x, y, 300, 180).toLowerCase();
 }
 
-test("wave E publishes ten complete v5 models while Mexico remains gated", () => {
-  assert.equal(flagCatalog.length, 100);
+test("wave E remains complete under v6 while Mexico stays gated", () => {
+  assert.equal(flagCatalog.length, 110);
   assert.equal(validateFlagCatalog(), true);
   assert.equal(findFlag("mx"), undefined);
 
@@ -28,7 +28,7 @@ test("wave E publishes ten complete v5 models while Mexico remains gated", () =>
     assert.ok(flag, `${code} must be published`);
     assert.equal(flag.modelDetail, "complete");
     assert.ok((flag.pattern.fixedSymbols?.length ?? 0) > 0);
-    assert.equal(currentFlagModelProvenance(code).flagModelVersion, "flag-model-v5");
+    assert.equal(currentFlagModelProvenance(code).flagModelVersion, "flag-model-v6");
   }
 });
 

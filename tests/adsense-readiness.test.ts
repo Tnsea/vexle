@@ -70,7 +70,7 @@ test("ads.txt fails closed until the account publisher ID is configured", async 
   }
 });
 
-test("the ad policy permits only a manual country-guide editorial zone", () => {
+test("the ad policy permits only manual sourced-editorial zones", () => {
   assert.deepEqual(adSenseRoutePolicy("/flags/france"), {
     eligible: true,
     zone: "country-guide-editorial",
@@ -78,10 +78,17 @@ test("the ad policy permits only a manual country-guide editorial zone", () => {
       "Only a manually placed slot inside the sourced editorial guide may be considered; the drawing workspace and result controls remain ad-free.",
   });
   assert.equal(adSenseRoutePolicy("/flags/cote-divoire/?ref=test").eligible, true);
+  assert.deepEqual(adSenseRoutePolicy("/learn/tricolour-flags"), {
+    eligible: true,
+    zone: "learning-guide-editorial",
+    reason:
+      "Only a manually placed slot inside the sourced long-form article may be considered; navigation, practice controls, and private surfaces remain ad-free.",
+  });
 
   for (const path of [
     "/",
     "/flags",
+    "/learn",
     "/flag-drawing-website",
     "/account/",
     "/archive/2026-07-22",

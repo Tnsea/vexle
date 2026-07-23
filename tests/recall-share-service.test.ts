@@ -255,7 +255,7 @@ test("Daily Recall shares hide every answer signal until the UTC reset and revea
     revealed.share.rounds.map((round) => [round.country, round.flagCode, round.difficulty, round.accuracy]),
     [["France", "fr", "Easy", 100], ["Germany", "de", "Medium", 100], ["Japan", "jp", "Hard", 100]],
   );
-  assert.equal(revealed.share.rounds.every((round) => round.flagModelVersion === "flag-model-v5"), true);
+  assert.equal(revealed.share.rounds.every((round) => round.flagModelVersion === "flag-model-v6"), true);
   assert.equal(
     revealed.share.rounds.every((round) => /^sha256:[0-9a-f]{64}$/.test(round.canonicalAssetHash ?? "")),
     true,

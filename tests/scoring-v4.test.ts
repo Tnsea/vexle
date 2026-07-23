@@ -62,8 +62,8 @@ test("v4 activates the versioned breakdown and exact no-symbol weights", () => {
   );
 });
 
-test("all 100 canonical drawings score 100 and every weight plan sums to 100", () => {
-  assert.equal(flagCatalog.length, 100);
+test("all 110 canonical drawings score 100 and every weight plan sums to 100", () => {
+  assert.equal(flagCatalog.length, 110);
   for (const flag of flagCatalog) {
     const result = scoreDrawing(flag.code, flagPatternPngDataUrl(flag.pattern));
     assert.equal(result.score, 100, `${flag.code} ${flag.country}`);
