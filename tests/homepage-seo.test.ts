@@ -59,7 +59,7 @@ function visibleWords(markup: string) {
   return text.match(/[a-z0-9]+(?:['’][a-z0-9]+)*/gi)?.map((word) => word.toLowerCase()) ?? [];
 }
 
-test("Vexle remains the homepage's leading meaningful keyword at a natural density", () => {
+test("Vexle remains the homepage's leading meaningful keyword at 3%–5% density", () => {
   const markup = renderToStaticMarkup(createElement(HomePage));
   const words = visibleWords(markup);
   const counts = new Map<string, number>();
@@ -74,5 +74,8 @@ test("Vexle remains the homepage's leading meaningful keyword at a natural densi
   const density = (vexleCount / words.length) * 100;
 
   assert.equal(rankedKeywords[0]?.[0], "vexle", JSON.stringify(rankedKeywords.slice(0, 10)));
-  assert.ok(density >= 1 && density <= 3, `Expected 1-3% Vexle density, received ${density.toFixed(3)}%`);
+  assert.ok(
+    density >= 3 && density <= 5,
+    `Expected 3-5% Vexle density, received ${density.toFixed(3)}% (${vexleCount}/${words.length})`,
+  );
 });

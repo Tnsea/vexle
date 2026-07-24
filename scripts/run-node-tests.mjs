@@ -18,6 +18,7 @@ const coreTestNames = [
   "daily-ranking.test.ts",
   "flag-asset-publication-gates.test.ts",
   "header-account-actions.test.ts",
+  "homepage-seo.test.ts",
   "password-account.test.ts",
   "publication-gate-runtime.test.ts",
   "site-navigation.test.ts",
