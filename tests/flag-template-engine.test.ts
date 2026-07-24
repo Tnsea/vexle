@@ -63,7 +63,7 @@ test("Greece uses nine equal stripes, a five-stripe square canton, and edge-to-e
 });
 
 test("catalog expansion does not rewrite the versioned historical Daily rotation", () => {
-  assert.equal(flagCatalog.length, 110);
+  assert.equal(flagCatalog.length, 120);
   assert.equal(dailyFlagEntry("2026-07-16").code, "ie");
   assert.equal(dailyFlagEntry("2026-07-17").code, "nl");
   assert.equal(dailyFlagEntry("2026-07-16").country, "Ireland");

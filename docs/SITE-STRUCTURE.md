@@ -1,18 +1,18 @@
 # Vexle Site Structure
 
 - Status: current local advanced-product route and indexing map
-- Last verified locally: 2026-07-23
+- Last verified locally: 2026-07-24
 - Authority: `src/app`, `src/app/sitemap.ts`, page metadata, and `next.config.ts`
 - API details: `docs/BACKEND.md`
 
-The local candidate contains 110 reviewed guides. Production is a separate fact surface: production `8302d4f` has the advanced application routes and 100 reviewed guides; the hub, its ten newest canonicals and the 100-guide sitemap were live-verified on 2026-07-22.
+The local candidate contains 120 reviewed guides. Production is a separate fact surface: production `8302d4f` has the advanced application routes and 100 reviewed guides; the hub, its ten newest deployed canonicals and the 100-guide sitemap were live-verified on 2026-07-22.
 
 ## Core sitemap
 
 ```text
 /
 ├── flags
-│   └── {110 reviewed country slugs locally; 100 currently verified in production}
+│   └── {120 reviewed country slugs locally; 100 currently verified in production}
 ├── flag-drawing-website/
 ├── about/
 ├── changelog/
@@ -21,11 +21,11 @@ The local candidate contains 110 reviewed guides. Production is a separate fact 
 └── terms/
 ```
 
-All 110 local catalogue country pages have reviewed long-form content. The separately verified production sitemap currently contains the 100 pages from `8302d4f`.
+All 120 local catalogue country pages have reviewed long-form content. The separately verified production sitemap currently contains the 100 pages from `8302d4f`.
 
 ## Direct country routes
 
-All 110 local canonical catalogue countries are generated directly at `/flags/{country-slug}`. There is no
+All 120 local canonical catalogue countries are generated directly at `/flags/{country-slug}`. There is no
 `?country=` public contract and no redirect-based selector. Every catalogue slug now has reviewed
 long-form content, a self-canonical, an `/flags` choice and sitemap membership. Mexico remains outside the
 catalogue and fail-closed until its independent authorization gate is satisfied.

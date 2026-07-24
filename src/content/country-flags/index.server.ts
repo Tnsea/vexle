@@ -110,6 +110,18 @@ import {
   saintLuciaFlagPage,
   samoaFlagPage,
 } from "./wave-f";
+import {
+  bahrainFlagPage,
+  burundiFlagPage,
+  centralAfricanRepublicFlagPage,
+  djiboutiFlagPage,
+  guineaBissauFlagPage,
+  malawiFlagPage,
+  namibiaFlagPage,
+  northMacedoniaFlagPage,
+  rwandaFlagPage,
+  saoTomeAndPrincipeFlagPage,
+} from "./wave-g";
 import type { CountryFlagPage } from "./schema";
 
 export const countryFlagPages = Object.freeze([
@@ -223,6 +235,16 @@ export const countryFlagPages = Object.freeze([
   qatarFlagPage,
   saintLuciaFlagPage,
   samoaFlagPage,
+  bahrainFlagPage,
+  northMacedoniaFlagPage,
+  rwandaFlagPage,
+  namibiaFlagPage,
+  malawiFlagPage,
+  burundiFlagPage,
+  djiboutiFlagPage,
+  guineaBissauFlagPage,
+  centralAfricanRepublicFlagPage,
+  saoTomeAndPrincipeFlagPage,
 ] satisfies readonly CountryFlagPage[]);
 
 export const publishedCountryFlagPages = Object.freeze(
