@@ -1,8 +1,8 @@
 # Vexle Implementation and Release Roadmap
 
 - Status: current release-gate roadmap
-- Last verified locally: 2026-07-23
-- Local baseline: Increment 67 + advanced-product launch + 110 reviewed country guides; production remains the separately verified 100-guide baseline
+- Last verified locally: 2026-07-24
+- Local baseline: Increment 67 + advanced-product launch + 120 reviewed country guides; production remains the separately verified 100-guide baseline
 - Product baseline: `docs/PRD.md`
 - Backend/release contract: `docs/BACKEND.md`
 
@@ -26,7 +26,7 @@ Never infer a later state from an earlier one.
 - PR #13 passed verify, advanced-integration, ci-required and Vercel checks. Production deployment `dpl_uJEJq4u3Qdf1jD1Y4PMZZPdxD6RF` reached Ready and the new static pages returned Vercel cache hits before the live smoke completed. User-owned untracked backlink outputs and scripts remained outside the release commits.
 - Advanced product application routes are deployed and enabled by default. This does not prove that every real Supabase migration, permission, concurrency, capacity, secret, provider/cache, staging or rollback gate has been completed; those infrastructure and live-data-path gates remain open until evidence is recorded.
 - Gate results must be recorded from the current working tree after each change; older test counts, historical “not deployed” increment notes or screenshots are not current release evidence.
-- The local canonical model catalogue contains 110 entries under `flag-model-v6`; production and historical `flag-model-v5` remain frozen at 100 entries, `flag-model-v4` remains frozen at 90 entries, and Mexico remains independently fail-closed until the documented SEGOB authorization is satisfied.
+- The local canonical model catalogue contains 120 entries under `flag-model-v7`; historical `flag-model-v6` remains frozen at 110 entries, while production and historical `flag-model-v5` remain frozen at 100 entries. `flag-model-v4` remains frozen at 90 entries, and Mexico remains independently fail-closed until the documented SEGOB authorization is satisfied.
 
 ## Eight production gates
 

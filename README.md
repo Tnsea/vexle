@@ -21,7 +21,7 @@ CI also runs `npm run security:audit` against production dependencies.
 
 ## Current status
 
-- The current worktree includes 110 reviewed guide entrances and 110 direct `/flags/{country-slug}` pages alongside Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges, password accounts and the homepage Daily Top 100. Production commit `8302d4f` remains the separately verified 100-guide baseline from 2026-07-22; the ten 2026-07-23 guides are local release candidates until explicitly deployed. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback.
+- The current worktree includes 120 reviewed guide entrances and 120 direct `/flags/{country-slug}` pages alongside Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges, password accounts and the homepage Daily Top 100. Production commit `8302d4f` remains the separately verified 100-guide baseline from 2026-07-22; the twenty guides added on 2026-07-23 and 2026-07-24 are local release candidates until explicitly deployed. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback.
 - The chosen login identifier is normalized but unverified. No email provider, verification code, magic link, or email-based reset is part of this release.
 - Login and registration attempts are protected by server-authoritative digest-only rate limits; plaintext passwords are never stored.
 - Local completion is not a production claim. Verify Git, deployment, canonical URLs, cache, database migrations, and live user paths separately.
@@ -38,7 +38,7 @@ CI also runs `npm run security:audit` against production dependencies.
 - [Current route and indexing structure](docs/SITE-STRUCTURE.md)
 - [SEO strategy](docs/SEO-STRATEGY.md)
 - [AdSense readiness and external gates](docs/ADSENSE-READINESS.md)
-- [Flag catalogue target](docs/FLAG-CATALOG-TARGET-V2.md)
+- [Flag catalogue target](docs/FLAG-CATALOG-TARGET-V5.md)
 - [Normative component contracts](docs/research/components/)
 
 ## Release boundary

@@ -60,6 +60,18 @@ import {
   saintLuciaSymbols,
   samoaSymbols,
 } from "@/lib/flag-scenes-wave-f";
+import {
+  bahrainSymbols,
+  burundiSymbols,
+  centralAfricanRepublicSymbols,
+  djiboutiSymbols,
+  guineaBissauSymbols,
+  malawiSymbols,
+  namibiaSymbols,
+  northMacedoniaSymbols,
+  rwandaSymbols,
+  saoTomeAndPrincipeSymbols,
+} from "@/lib/flag-scenes-wave-g";
 import { withFlagValidMask } from "@/lib/flag-valid-mask";
 import type { FlagModelDetail } from "@/types/game";
 import { FLAG_MODEL_V3_MANIFEST } from "@/lib/flag-model-manifest";
@@ -445,6 +457,16 @@ export const flagCatalog: FlagCatalogEntry[] = [
   { code: "qa", country: "Qatar", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#8a1538", "#8a1538"], fixedSymbols: qatarSymbols } },
   { code: "lc", country: "Saint Lucia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#66ccff", "#66ccff"], fixedSymbols: saintLuciaSymbols } },
   { code: "ws", country: "Samoa", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#ce1126", "#ce1126"], fixedSymbols: samoaSymbols } },
+  { code: "bh", country: "Bahrain", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#ce1126", "#ce1126"], fixedSymbols: bahrainSymbols } },
+  { code: "mk", country: "North Macedonia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#d20000", "#d20000"], fixedSymbols: northMacedoniaSymbols } },
+  { code: "rw", country: "Rwanda", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-3", colors: ["#00a1de", "#fad201", "#20603d"], regionWeights: [2, 1, 1], fixedSymbols: rwandaSymbols } },
+  { code: "na", country: "Namibia", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#003580", "#003580"], fixedSymbols: namibiaSymbols } },
+  { code: "mw", country: "Malawi", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-3", colors: ["#000000", "#ce1126", "#339e35"], fixedSymbols: malawiSymbols } },
+  { code: "bi", country: "Burundi", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-2", colors: ["#ffffff", "#ffffff"], fixedSymbols: burundiSymbols } },
+  { code: "dj", country: "Djibouti", modelDetail: "complete", pattern: { kind: "template", templateId: "triangle-bands-2", colors: ["#6ab2e7", "#12ad2b", "#ffffff"], fixedSymbols: djiboutiSymbols } },
+  { code: "gw", country: "Guinea-Bissau", modelDetail: "complete", pattern: { kind: "template", templateId: "hoist-band-2", colors: ["#ce1126", "#fcd116", "#009e49"], fixedSymbols: guineaBissauSymbols } },
+  { code: "cf", country: "Central African Republic", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-4", colors: ["#003082", "#ffffff", "#289728", "#ffce00"], fixedSymbols: centralAfricanRepublicSymbols } },
+  { code: "st", country: "São Tomé and Príncipe", modelDetail: "complete", pattern: { kind: "template", templateId: "horizontal-3", colors: ["#12ad2b", "#ffce00", "#12ad2b"], regionWeights: [1, 1.5, 1], fixedSymbols: saoTomeAndPrincipeSymbols } },
 ];
 
 // Fail at module load if a legally restricted emblem is accidentally exposed.

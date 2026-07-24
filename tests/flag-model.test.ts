@@ -19,6 +19,7 @@ import {
   FLAG_MODEL_V5_MANIFEST,
   FLAG_MODEL_V6_MANIFEST,
 } from "@/lib/flag-model-manifest";
+import { FLAG_MODEL_V7_MANIFEST } from "@/lib/flag-model-manifest-v7";
 import {
   findFlag,
   flagCatalog,
@@ -408,34 +409,54 @@ test("flag-model-v5 remains the immutable 100-flag historical set", () => {
   }
 });
 
-test("flag-model-v6 manifest is the exact whole-catalog 110-flag golden set", () => {
-  const catalogCodes = flagCatalog.map(({ code }) => code);
+test("flag-model-v6 remains the immutable 110-flag historical set", () => {
   const manifestCodes = Object.keys(FLAG_MODEL_V6_MANIFEST);
 
-  assert.equal(flagCatalog.length, 110);
+  assert.equal(manifestCodes.length, 110);
+
+  for (const code of manifestCodes) {
+    const flagEntry = findFlag(code);
+    assert.ok(flagEntry);
+    const expected = FLAG_MODEL_V6_MANIFEST[
+      code as keyof typeof FLAG_MODEL_V6_MANIFEST
+    ];
+    assert.match(expected, /^sha256:[0-9a-f]{64}$/, code);
+    assert.equal(
+      digest(canonicalFlagModelSource(flagEntry, "flag-model-v6")),
+      expected,
+      `${code} no longer matches its immutable flag-model-v6 source`,
+    );
+  }
+});
+
+test("flag-model-v7 manifest is the exact whole-catalog 120-flag golden set", () => {
+  const catalogCodes = flagCatalog.map(({ code }) => code);
+  const manifestCodes = Object.keys(FLAG_MODEL_V7_MANIFEST);
+
+  assert.equal(flagCatalog.length, 120);
   assert.equal(new Set(catalogCodes).size, catalogCodes.length, "catalog codes must be unique");
   assert.deepEqual([...manifestCodes].sort(), [...catalogCodes].sort());
 
   for (const flagEntry of flagCatalog) {
-    const expected = FLAG_MODEL_V6_MANIFEST[
-      flagEntry.code as keyof typeof FLAG_MODEL_V6_MANIFEST
+    const expected = FLAG_MODEL_V7_MANIFEST[
+      flagEntry.code as keyof typeof FLAG_MODEL_V7_MANIFEST
     ];
     assert.match(expected, /^sha256:[0-9a-f]{64}$/, flagEntry.code);
     assert.equal(
-      digest(canonicalFlagModelSource(flagEntry, "flag-model-v6")),
+      digest(canonicalFlagModelSource(flagEntry, "flag-model-v7")),
       expected,
       `${flagEntry.code} changed without a flag-model version or manifest update`,
     );
   }
 });
 
-test("current v6 and historical v1-v5 resolution require exact published pairs", () => {
+test("current v7 and historical v1-v6 resolution require exact published pairs", () => {
   const france = findFlag("fr");
   assert.ok(france);
   const provenance = currentFlagModelProvenance(france);
   assert.deepEqual(currentFlagModelProvenance("fr"), provenance);
-  assert.equal(provenance.flagModelVersion, "flag-model-v6");
-  assert.equal(provenance.canonicalAssetHash, FLAG_MODEL_V6_MANIFEST.fr);
+  assert.equal(provenance.flagModelVersion, "flag-model-v7");
+  assert.equal(provenance.canonicalAssetHash, FLAG_MODEL_V7_MANIFEST.fr);
   assert.equal(provenance.sceneCompilerVersion, "flag-scene-v2");
   assert.equal(provenance.templateSetVersion, FLAG_TEMPLATE_SET_V2_VERSION);
 
@@ -473,6 +494,11 @@ test("current v6 and historical v1-v5 resolution require exact published pairs",
   assert.ok(historicalV5);
   assert.equal(historicalV5.provenance.flagModelVersion, "flag-model-v5");
   assert.equal(historicalV5.provenance.canonicalAssetHash, FLAG_MODEL_V5_MANIFEST.fr);
+
+  const historicalV6 = resolveFlagModel("fr", "flag-model-v6", FLAG_MODEL_V6_MANIFEST.fr);
+  assert.ok(historicalV6);
+  assert.equal(historicalV6.provenance.flagModelVersion, "flag-model-v6");
+  assert.equal(historicalV6.provenance.canonicalAssetHash, FLAG_MODEL_V6_MANIFEST.fr);
 
   assert.equal(resolveFlagModel("fr", null, provenance.canonicalAssetHash), null);
   assert.equal(resolveFlagModel("fr", provenance.flagModelVersion, null), null);

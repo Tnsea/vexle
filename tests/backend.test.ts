@@ -249,7 +249,7 @@ test("practice hints are spoiler-safe and skip leaves results and stats unchange
   const greece = await getPracticePuzzle(sessionId, undefined, "gr");
   assert.equal(greece.puzzle.id, "practice:gr");
   assert.equal(greece.puzzle.country, "Greece");
-  assert.equal(greece.puzzle.flagModelVersion, "flag-model-v6");
+  assert.equal(greece.puzzle.flagModelVersion, "flag-model-v7");
   const current = await getPracticePuzzle(sessionId);
   assert.notEqual(current.puzzle.flagCode, "gr");
   const hint = getPracticeHint(current.puzzle.id);

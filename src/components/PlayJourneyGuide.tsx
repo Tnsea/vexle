@@ -32,7 +32,7 @@ export function PlayJourneyGuide() {
           <span aria-hidden="true">3</span>
           <div>
             <strong>Practice Vexle or check the Top 100</strong>
-            <p>Choose one of 110 published Vexle country guides, or compare today&apos;s eligible Daily score.</p>
+            <p>Choose one of 120 published Vexle country guides, or compare today&apos;s eligible Daily score.</p>
           </div>
         </li>
       </ol>

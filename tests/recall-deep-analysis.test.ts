@@ -14,6 +14,7 @@ import {
   FLAG_MODEL_V3_MANIFEST,
   FLAG_MODEL_V4_MANIFEST,
   FLAG_MODEL_V5_MANIFEST,
+  FLAG_MODEL_V6_MANIFEST,
 } from "@/lib/flag-model-manifest";
 import { buildRecallDeepAnalysis } from "@/lib/recall-deep-analysis";
 import {
@@ -32,7 +33,7 @@ interface FixtureOptions {
   mode?: "daily" | "practice" | "pack";
   startedAt?: number;
   responseMs?: number | readonly [number, number, number];
-  modelVersion?: "flag-model-v1" | "flag-model-v2" | "flag-model-v3" | "flag-model-v4" | "flag-model-v5" | "flag-model-v6";
+  modelVersion?: "flag-model-v1" | "flag-model-v2" | "flag-model-v3" | "flag-model-v4" | "flag-model-v5" | "flag-model-v6" | "flag-model-v7";
   packKey?: string;
   contentVersion?: string | null;
   wrongRounds?: readonly number[];
@@ -42,7 +43,7 @@ const DEFAULT_START = Date.parse("2026-07-18T08:00:00.000Z");
 const FLAG_CODES = ["fr", "de", "jp"] as const;
 
 function provenanceFor(code: string, version: NonNullable<FixtureOptions["modelVersion"]>) {
-  if (version === "flag-model-v6") return currentFlagModelProvenance(code);
+  if (version === "flag-model-v7") return currentFlagModelProvenance(code);
   const manifest = version === "flag-model-v1"
     ? FLAG_MODEL_V1_MANIFEST
     : version === "flag-model-v2"
@@ -51,7 +52,9 @@ function provenanceFor(code: string, version: NonNullable<FixtureOptions["modelV
         ? FLAG_MODEL_V3_MANIFEST
         : version === "flag-model-v4"
           ? FLAG_MODEL_V4_MANIFEST
-          : FLAG_MODEL_V5_MANIFEST;
+          : version === "flag-model-v5"
+            ? FLAG_MODEL_V5_MANIFEST
+            : FLAG_MODEL_V6_MANIFEST;
   const hash = (manifest as Record<string, string>)[code];
   assert.ok(hash, `${code} must exist in ${version}`);
   return { flagModelVersion: version, canonicalAssetHash: hash };
@@ -65,7 +68,7 @@ function responseFor(options: FixtureOptions, index: number) {
 
 function completedFixture(options: FixtureOptions): Fixture {
   const mode = options.mode ?? "practice";
-  const modelVersion = options.modelVersion ?? "flag-model-v6";
+  const modelVersion = options.modelVersion ?? "flag-model-v7";
   const createdAt = options.startedAt ?? DEFAULT_START;
   let cursor = createdAt + 1_000;
   const rounds = recallRoundRules.map((rule, index): RecallRoundRow => {

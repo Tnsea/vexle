@@ -45,7 +45,7 @@ function approximately(actual: number, expected: number, epsilon = 0.001) {
 }
 
 test("Wave B and pure-geometry Wave C entries expand the catalog without changing Daily v1", () => {
-  assert.equal(flagCatalog.length, 110);
+  assert.equal(flagCatalog.length, 120);
   assert.equal(validateFlagCatalog(), true);
   assert.deepEqual(
     ["cn", "us", "tr", "pk", "ma", "dz", "za", "kr"].map((code) =>
