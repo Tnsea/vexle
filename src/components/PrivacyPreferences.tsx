@@ -32,7 +32,7 @@ export function PrivacyPreferences() {
       storedConsent = null;
     }
     setConsent(storedConsent);
-    setOpen(storedConsent === null);
+    setOpen(false);
     setLoaded(true);
 
     const openPreferences = () => setOpen(true);
@@ -51,7 +51,7 @@ export function PrivacyPreferences() {
     dispatchAnalyticsConsent(nextConsent);
   }
 
-  if (!loaded || safePath === null || (!open && consent !== null)) return null;
+  if (!loaded || safePath === null || !open) return null;
 
   return (
     <div className="toast toast-bottom toast-center z-50 w-full max-w-2xl px-4 pb-4">
