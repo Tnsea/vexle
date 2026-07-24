@@ -43,7 +43,7 @@ export default function Page() {
           </h1>
           <p className="topbar-note">
             One country. One blank canvas. Draw the flag before Vexle reveals the answer.
-            <strong> A new prompt arrives every UTC day.</strong>
+            <strong> A new Vexle prompt arrives every UTC day.</strong>
           </p>
         </header>
         <div className="home-game-grid">
@@ -55,9 +55,9 @@ export default function Page() {
         <section className="mt-6 grid gap-4 sm:grid-cols-2" aria-label="Flag practice paths">
           <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flags">
             <div className="card-body p-5">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Choose a country</span>
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-base-content/55">Choose a Vexle country</span>
               <h2 className="card-title font-serif text-2xl">Vexle drawing practice</h2>
-              <p className="text-sm text-base-content/70">Browse one hundred reviewed Vexle country guides or open a random memory challenge.</p>
+              <p className="text-sm text-base-content/70">Browse 110 reviewed Vexle country guides or open a random memory challenge.</p>
             </div>
           </Link>
           <Link className="card border border-base-content/25 bg-base-100 shadow-none" href="/flag-drawing-website">
