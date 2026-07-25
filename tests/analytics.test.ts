@@ -44,9 +44,6 @@ test("country Practice analytics sends only the allowlisted code and destination
     configurable: true,
     value: {
       gtag: (...args: unknown[]) => calls.push(args),
-      localStorage: {
-        getItem: (key: string) => key === "vexle:analytics-consent-v1" ? "granted" : null,
-      },
     },
   });
   try {
@@ -79,7 +76,7 @@ test("analytics is optional and the root layout contains no hard-coded measureme
   assert.doesNotMatch(layout, /G-WRX89X8LF1/);
   assert.match(component, /send_page_view:\s*false/);
   assert.match(component, /ga-disable-/);
-  assert.match(component, /consent !== "granted"/);
+  assert.doesNotMatch(component, /consent !== "granted"/);
   assert.match(component, /ad_storage: 'denied'/);
   assert.doesNotMatch(component, /location\.href/);
 });

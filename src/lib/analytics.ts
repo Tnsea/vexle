@@ -1,8 +1,3 @@
-import {
-  ANALYTICS_CONSENT_STORAGE_KEY,
-  parseAnalyticsConsent,
-} from "@/lib/privacy-preferences";
-
 export function analyticsPagePath(pathname: string): string | null {
   const safePath = pathname.split(/[?#]/, 1)[0] || "/";
   if (safePath === "/ops" || safePath.startsWith("/ops/")) return null;
@@ -42,11 +37,6 @@ export function trackCountryPracticeEvent(
   input: { flagCode: string; destinationCategory?: CountryPracticeDestination },
 ) {
   if (typeof window === "undefined" || !/^[a-z]{2}$/.test(input.flagCode)) return;
-  try {
-    if (parseAnalyticsConsent(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY)) !== "granted") return;
-  } catch {
-    return;
-  }
   const analyticsWindow = window as unknown as Record<string, unknown>;
   if (typeof analyticsWindow.gtag !== "function") return;
   const params: Record<string, string> = { flag_code: input.flagCode };

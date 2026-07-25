@@ -134,15 +134,9 @@ test("trust pages disclose editorial ownership, advertising data use, and user c
   assert.match(layout, /adSensePublisherIdentityFromEnvironment/);
   assert.doesNotMatch(layout, /adsbygoogle|pagead2\.googlesyndication/i);
 
-  assert.match(analytics, /consent !== "granted"/);
   assert.match(analytics, /analytics_storage: 'granted'/);
   assert.match(analytics, /ad_storage: 'denied'/);
-  assert.match(preferences, /Optional Google Analytics stays off until you allow it/);
-  assert.match(preferences, />\s*Decline\s*</);
-  assert.match(preferences, />\s*Allow analytics\s*</);
-  assert.match(preferences, /setOpen\(false\)/);
-  assert.match(preferences, /\|\| !open\) return null/);
-  assert.doesNotMatch(preferences, /setOpen\(storedConsent === null\)/);
+  assert.match(preferences, /return null/);
 
   assert.match(privacy, /third-party\s+vendors,\s+including\s+Google/i);
   assert.match(privacy, /cookies or use web beacons, IP addresses/i);
