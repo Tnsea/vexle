@@ -290,14 +290,12 @@ export default function PrivacyPage() {
       </p>
       <h2>Analytics and Cookies</h2>
       <p>
-        Vexle uses an optional analytics choice to understand general site usage, such as page views, device
-        type, browser type, and approximate region. Google Analytics remains off until you choose
-        <em> Allow analytics</em>. Your choice is stored in this browser and can be changed with the
-        <em> Privacy choices</em> control in the footer.
+        Vexle uses Google Analytics to understand general site usage, such as page views, device type, browser
+        type, and approximate region.
       </p>
       <p>
         The Google Analytics tag is only included when the operator configures a valid <code>VEXLE_GA_ID</code>
-        environment variable and the browser has granted analytics consent. Signed <code>/share/**</code>,
+        environment variable is configured. Signed <code>/share/**</code>,
         private <code>/challenge/**</code>, personal
         <code>/invite/**</code>, Private League <code>/league/**</code>, Public Profile <code>/profile/**</code>, and nested private or public-capability Party
         <code>/party/**</code> pages, together with private Archive, Gallery, Growth, Map, and Stats routes, do

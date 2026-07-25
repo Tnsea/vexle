@@ -5,12 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { analyticsPagePath } from "@/lib/analytics";
-import {
-  ANALYTICS_CONSENT_EVENT,
-  ANALYTICS_CONSENT_STORAGE_KEY,
-  type AnalyticsConsent,
-  parseAnalyticsConsent,
-} from "@/lib/privacy-preferences";
 
 interface SiteAnalyticsProps {
   measurementId: string | null;
@@ -20,26 +14,11 @@ export function SiteAnalytics({ measurementId }: SiteAnalyticsProps) {
   const pathname = usePathname();
   const safePath = analyticsPagePath(pathname);
   const [ready, setReady] = useState(false);
-  const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
-
-  useEffect(() => {
-    try {
-      setConsent(parseAnalyticsConsent(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY)));
-    } catch {
-      setConsent(null);
-    }
-
-    const updateConsent = (event: Event) => {
-      setConsent(parseAnalyticsConsent((event as CustomEvent<unknown>).detail));
-    };
-    window.addEventListener(ANALYTICS_CONSENT_EVENT, updateConsent);
-    return () => window.removeEventListener(ANALYTICS_CONSENT_EVENT, updateConsent);
-  }, []);
 
   useEffect(() => {
     if (!measurementId) return;
     const analyticsWindow = window as unknown as Record<string, unknown>;
-    const analyticsAllowed = consent === "granted" && safePath !== null;
+    const analyticsAllowed = safePath !== null;
     analyticsWindow[`ga-disable-${measurementId}`] = !analyticsAllowed;
 
     if (typeof analyticsWindow.gtag === "function") {
@@ -56,9 +35,9 @@ export function SiteAnalytics({ measurementId }: SiteAnalyticsProps) {
       page_path: safePath,
       page_location: `${window.location.origin}${safePath}`,
     });
-  }, [consent, measurementId, ready, safePath]);
+  }, [measurementId, ready, safePath]);
 
-  if (!measurementId || consent !== "granted" || safePath === null) return null;
+  if (!measurementId || safePath === null) return null;
 
   return (
     <>
