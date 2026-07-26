@@ -1,6 +1,6 @@
 # Flag Catalog Target V3
 
-**Status:** Production registry, live-verified on 2026-07-22 at commit `8302d4f`
+**Status:** Historical 100-entry production milestone, live-verified on 2026-07-22 at commit `8302d4f`; superseded by Target V5
 **Catalog:** `flag-catalog-target-v3`
 **Current model:** 100 entries in `flag-model-v5`
 **Reviewed:** 2026-07-22
@@ -30,6 +30,7 @@ rewritten as v5. Mexico remains excluded from the catalog, country-guide
 registry, sitemap, Daily surfaces, and public gameplay until the documented
 SEGOB authorization gate is satisfied.
 
-Production commit `2e3c333` remains the separately verified 90-guide baseline.
-This document describes the local candidate only; deployment, cache purge,
-production migration, and live verification require their own explicit gates.
+Production commit `2e3c333` remains the separately verified 90-guide historical
+baseline. Target V3 itself was deployed at `8302d4f`; the current production
+catalogue and live evidence are recorded by Target V5 and
+`docs/IMPLEMENTATION-ROADMAP.md`.

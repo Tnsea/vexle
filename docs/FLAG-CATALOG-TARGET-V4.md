@@ -1,6 +1,6 @@
 # Flag Catalog Target V4
 
-**Status:** Local reviewed release candidate; not yet deployed  
+**Status:** Historical 110-entry production milestone; deployed in `11597bf` on 2026-07-23 and superseded by Target V5
 **Reviewed:** 2026-07-23  
 **Catalog:** `flag-catalog-target-v4`  
 **Current model:** 110 entries in `flag-model-v6`  
@@ -34,6 +34,6 @@ of Saint Lucia, and Samoa's Office of the Attorney General. The CIA World
 Factbook is retained only as a secondary institutional reference.
 
 Mexico remains absent and fail-closed under the existing SEGOB authorization
-gate. This local release record does not claim that Target V4 is deployed:
-production commit `8302d4f` remains the separately verified 100-guide,
-`flag-model-v5` baseline until an explicitly authorized deployment succeeds.
+gate. Target V4 was deployed in application release `11597bf`; its 110-entry
+`flag-model-v6` remains immutable historical provenance. The current 120-entry
+production catalogue and placement contract are recorded by Target V5.

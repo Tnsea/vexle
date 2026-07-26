@@ -1,7 +1,7 @@
 # Vexle 在线国旗绘画游戏产品需求文档（PRD）
 
-- 文档版本：2.7 Deployed Application + 100 Guide Catalogue — Increment 67（应用版本 `8302d4f` 已部署并线上验证全部一百个审核指南；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与正式发布验收仍待完成）
-- 日期：2026-07-21
+- 文档版本：2.8 Deployed Application + 120 Guide Catalogue — Increment 67（应用版本 `5723c3d` 已部署并线上验证全部 120 个审核指南与 how-to-draw 元数据合同；真实 Supabase 增量迁移、生产凭据闭环、Mexico 授权与剩余基础设施验收仍待完成）
+- 日期：2026-07-26
 - 产品类型：浏览器在线游戏
 - 产品域名：`https://vexle.net/`
 - 功能参考：`https://vexle.org/`
@@ -10,7 +10,7 @@
 
 > **当前账户方向（2026-07-20）：** 顶部导航只保留 `Play / Flags / Account`。玩家注册时填写一个“用户名或邮箱”登录标识和密码；该标识不验证，不接邮件服务，不发送验证码，也不提供邮件找回。Google、Apple 与恢复码不出现在玩家界面，旧数据结构仅作服务端兼容。
 
-> **高级产品发布边界（2026-07-22）：** Production `8302d4f` 已开放 Daily Draw/Practice、Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交模块、首页 Daily Top 100、密码账户、100 个直接国家 slug 和全部一百个审核指南。生产 `/flags`、十个新增 canonical 与包含 100 个国家页的 sitemap 已完成 live verification。`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 只用于紧急回滚。玩家 Google OAuth、独立 `/rankings/daily/` 文档与 Mexico 继续单独 fail closed。应用路由已部署不等于真实 Supabase 增量迁移、权限、容量、凭据、staging、rollback 和正式生产验收已闭环。
+> **高级产品发布边界（2026-07-26）：** Production 应用版本 `5723c3d` 已开放 Daily Draw/Practice、Recall、Build、Packs、Events、Bounties、Growth、Archive、Map、Gallery、Stats、Party、Challenge、社交模块、首页 Daily Top 100、密码账户、120 个直接国家 slug 和全部 120 个审核指南。生产 `/flags`、十个最新 canonical、how-to-draw Title/H1 合同与包含 120 个唯一国家页的 sitemap 已完成 live verification。`NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` 只用于紧急回滚。玩家 Google OAuth、独立 `/rankings/daily/` 文档与 Mexico 继续单独 fail closed。应用路由与内容已部署不等于真实 Supabase 增量迁移、权限、容量、凭据、staging、rollback 和剩余基础设施验收已闭环。
 
 > **历史增量说明：** 下文各 Increment 中的“尚未部署”保留的是该增量完成当日的历史状态，不得覆盖上述当前生产事实。现役发布状态和剩余门禁以 `docs/IMPLEMENTATION-ROADMAP.md` 为唯一入口。
 

@@ -1,6 +1,6 @@
 # Flag Catalog Target V5
 
-**Status:** Local reviewed release candidate; not yet deployed
+**Status:** Production registry; deployed and live-verified on 2026-07-26 in application release `5723c3d` (PR #20)
 **Reviewed:** 2026-07-24
 **Catalog:** `flag-catalog-target-v5`
 **Current model:** 120 entries in `flag-model-v7`
@@ -36,6 +36,7 @@ and Príncipe. The CIA World Factbook remains a secondary institutional
 reference rather than the construction authority.
 
 Mexico remains absent and fail-closed under the existing SEGOB authorization
-gate. This local release record does not claim that Target V5 is deployed:
-production commit `8302d4f` remains the separately verified 100-guide,
-`flag-model-v5` baseline until an explicitly authorized deployment succeeds.
+gate. PR #20 passed the required CI and Vercel Preview gates before application
+release `5723c3d` reached Vercel Production. Live smoke then verified all ten
+new routes at HTTP 200, the Germany how-to Title/H1/canonical, exactly 120
+unique country-guide sitemap URLs, and `/flags/mexico` at HTTP 404.

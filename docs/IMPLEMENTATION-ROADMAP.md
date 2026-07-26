@@ -1,8 +1,8 @@
 # Vexle Implementation and Release Roadmap
 
 - Status: current release-gate roadmap
-- Last verified locally: 2026-07-24
-- Local baseline: Increment 67 + advanced-product launch + 120 reviewed country guides; production remains the separately verified 100-guide baseline
+- Last verified locally and in production: 2026-07-26
+- Current baseline: Increment 67 + advanced-product launch + 120 reviewed country guides in application release `5723c3d`
 - Product baseline: `docs/PRD.md`
 - Backend/release contract: `docs/BACKEND.md`
 
@@ -21,16 +21,16 @@ Never infer a later state from an earlier one.
 
 ## Current facts
 
-- Production commit `8302d4f` completed successfully on 2026-07-22 after PR #13. The existing advanced application baseline remains available, while `/flags` now exposes all 100 independently reviewed direct slug links and the live sitemap contains exactly 100 country-guide URLs.
-- All ten newest routes return indexable 200 responses with one H1, no `noindex`, and exact self-canonicals: Vietnam, Somalia, Cuba, Togo, Maldives, Honduras, Suriname, Democratic Republic of the Congo, Timor-Leste and Seychelles.
-- PR #13 passed verify, advanced-integration, ci-required and Vercel checks. Production deployment `dpl_uJEJq4u3Qdf1jD1Y4PMZZPdxD6RF` reached Ready and the new static pages returned Vercel cache hits before the live smoke completed. User-owned untracked backlink outputs and scripts remained outside the release commits.
+- Application release `5723c3d` completed successfully on 2026-07-26 after PR #20. `/flags` exposes all 120 independently reviewed direct slug links, every guide uses its page-specific how-to-draw metadata contract, and the live sitemap contains exactly 120 unique country-guide URLs.
+- All ten newest routes return HTTP 200 with self-canonicals: Bahrain, North Macedonia, Rwanda, Namibia, Malawi, Burundi, Djibouti, Guinea-Bissau, Central African Republic, and São Tomé and Príncipe. Germany returns the expected how-to Title, Description, single H1, and canonical; Mexico remains HTTP 404 and absent from the sitemap.
+- PR #20 passed verify, advanced-integration, ci-required and Vercel checks. GitHub Production deployment `5606671915` for `5723c3d` reached success before canonical live smoke completed. User-owned privacy/analytics changes, backlink outputs and scripts, generated outputs, and screenshots remained outside the release commits.
 - Advanced product application routes are deployed and enabled by default. This does not prove that every real Supabase migration, permission, concurrency, capacity, secret, provider/cache, staging or rollback gate has been completed; those infrastructure and live-data-path gates remain open until evidence is recorded.
 - Gate results must be recorded from the current working tree after each change; older test counts, historical “not deployed” increment notes or screenshots are not current release evidence.
-- The local canonical model catalogue contains 120 entries under `flag-model-v7`; historical `flag-model-v6` remains frozen at 110 entries, while production and historical `flag-model-v5` remain frozen at 100 entries. `flag-model-v4` remains frozen at 90 entries, and Mexico remains independently fail-closed until the documented SEGOB authorization is satisfied.
+- The local and production canonical model catalogue contains 120 entries under `flag-model-v7`. Historical `flag-model-v6`, `flag-model-v5`, and `flag-model-v4` remain frozen at 110, 100, and 90 entries respectively, and Mexico remains independently fail-closed until the documented SEGOB authorization is satisfied.
 
 ## Eight production gates
 
-1. **Repository integration and CI** — completed for the 100-guide catalogue in PR #13; future changes must preserve the same review, SEO, CI and user-owned-artifact boundaries.
+1. **Repository integration and CI** — completed for the 120-guide catalogue and how-to metadata contract in PR #20; future changes must preserve the same review, SEO, CI and user-owned-artifact boundaries.
 2. **Real Supabase migration lifecycle** — compile, apply, smoke, and rollback the migrations in order against an isolated staging project; Memory adapters and static SQL tests are not substitutes.
 3. **Permissions, concurrency, and capacity** — verify RLS/RPC/Storage ACLs with separate connections, idempotency and stale-write races, multi-worker claims, indexes/query plans, retention, object lifecycle, abuse limits, and representative P95 capacity.
 4. **Secrets and identity** — establish least-privilege Supabase credentials, independent production account/content secrets, KMS/HSM custody and rotation, operator provisioning/revocation, password-account rate-limit migration, trusted proxy/IP-header behavior, and recovery-code operational policy. Player Google/Apple and mail-provider configuration are not advanced-product release gates.
@@ -45,7 +45,7 @@ Never infer a later state from an earlier one.
 
 ## Recommended sequence
 
-1. Preserve the live 100-guide catalogue and keep user-owned backlink artifacts outside release commits.
+1. Preserve the live 120-guide catalogue and keep user-owned backlink artifacts outside release commits.
 2. Execute the still-open database, permissions, capacity, secrets and provider/cache gates in isolated staging infrastructure.
 3. Complete the signed Staging canary for the exact integrated revision and retain the evidence.
 4. Rehearse rollback and record production observability evidence for the remaining infrastructure gates.

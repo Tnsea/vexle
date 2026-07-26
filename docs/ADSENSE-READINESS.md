@@ -11,7 +11,7 @@ supports ownership verification and `ads.txt` without inventing an account ident
 contains no AdSense ad-serving script or ad unit.
 
 The automated precheck's low-value-content conclusion is not supported by its own sample: it measured 1,699–2,435
-words on the core sampled guide pages. The current worktree has 120 published country guides with 1,200–1,500 editorial words,
+words on the core sampled guide pages. Production has 120 published country guides with 1,200–1,500 editorial words,
 country-specific sections, a playable practice task, source links, review records, unique metadata, and a
 cross-page duplicate-copy gate. New filler pages or unsupported statistics must not be manufactured to increase
 URL count.
