@@ -1,7 +1,7 @@
 # Flag Drawing Hub Page PRD
 
 **Page:** `/flags/`
-**Status:** Implemented and deployed at `/flags`; all 100 detail pages are live in production commit `8302d4f`
+**Status:** Implemented and deployed at `/flags`; all 120 detail pages were live-verified in application release `5723c3d` on 2026-07-26
 **Language:** English (`en-US`)
 **Primary keyword:** `flag drawing`
 **Primary user intent:** Draw a country flag online or learn how to draw flags
@@ -27,7 +27,7 @@ The SERP does not have a page-type consensus above 60%. It is best treated as a 
 
 ### Proposed Solution
 
-Create `/flags/` as Vexle's central flag drawing hub. The page lets visitors choose a country or start a random memory challenge above the fold, use the existing Vexle drawing tools, reveal and score the result, then continue through a 1,200–1,500-word guide, one hundred country pages, pattern-led practice paths, and original drawing examples.
+Create `/flags/` as Vexle's central flag drawing hub. The page lets visitors choose a country or start a random memory challenge above the fold, use the existing Vexle drawing tools, reveal and score the result, then continue through a 1,200–1,500-word guide, 120 country pages, pattern-led practice paths, and original drawing examples.
 
 ### Success Criteria
 

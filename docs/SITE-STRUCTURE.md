@@ -1,18 +1,18 @@
 # Vexle Site Structure
 
-- Status: current local advanced-product route and indexing map
-- Last verified locally: 2026-07-24
+- Status: current production advanced-product route and indexing map
+- Last verified locally and in production: 2026-07-26
 - Authority: `src/app`, `src/app/sitemap.ts`, page metadata, and `next.config.ts`
 - API details: `docs/BACKEND.md`
 
-The local candidate contains 120 reviewed guides. Production is a separate fact surface: production `8302d4f` has the advanced application routes and 100 reviewed guides; the hub, its ten newest deployed canonicals and the 100-guide sitemap were live-verified on 2026-07-22.
+Application release `5723c3d` from PR #20 contains 120 reviewed guides in production. The hub, all ten newest canonicals, the aligned Germany metadata/H1/canonical, and the 120-guide sitemap were live-verified on 2026-07-26.
 
 ## Core sitemap
 
 ```text
 /
 ├── flags
-│   └── {120 reviewed country slugs locally; 100 currently verified in production}
+│   └── {120 reviewed country slugs in production}
 ├── flag-drawing-website/
 ├── about/
 ├── changelog/
@@ -21,11 +21,11 @@ The local candidate contains 120 reviewed guides. Production is a separate fact 
 └── terms/
 ```
 
-All 120 local catalogue country pages have reviewed long-form content. The separately verified production sitemap currently contains the 100 pages from `8302d4f`.
+All 120 production catalogue country pages have reviewed long-form content. The live sitemap contains exactly 120 unique country-guide URLs from application release `5723c3d`.
 
 ## Direct country routes
 
-All 120 local canonical catalogue countries are generated directly at `/flags/{country-slug}`. There is no
+All 120 production canonical catalogue countries are generated directly at `/flags/{country-slug}`. There is no
 `?country=` public contract and no redirect-based selector. Every catalogue slug now has reviewed
 long-form content, a self-canonical, an `/flags` choice and sitemap membership. Mexico remains outside the
 catalogue and fail-closed until its independent authorization gate is satisfied.
@@ -52,10 +52,12 @@ catalogue and fail-closed until its independent authorization gate is satisfied.
 
 ## Production status
 
-The 2026-07-22 production observation verifies deployment `8302d4f`: Account, Archive, Bounties, Events,
-Gallery, Growth, Map, Packs, Stats and Recall Ranking retain the deployed advanced baseline; the homepage embeds
-the Draw Top 100 and its Today API returns private no-store data. The retired `/rankings/daily/` document retains
-the intended 404. Production `/flags` exposes 100 direct country links and the sitemap contains exactly 100
-country-guide URLs. Vietnam, Somalia, Cuba, Togo, Maldives, Honduras, Suriname, Democratic Republic of the Congo,
-Timor-Leste and Seychelles each return an indexable 200 response with one H1 and an exact self-canonical. The
-homepage still exposes Log in and Daily Top 100; the ranking API returns public names/scores with private no-store headers.
+The 2026-07-26 production observation verifies application release `5723c3d`: Account, Archive, Bounties,
+Events, Gallery, Growth, Map, Packs, Stats and Recall Ranking retain the deployed advanced baseline; the
+homepage embeds the Draw Top 100 and its Today API returns private no-store data. The retired
+`/rankings/daily/` document retains the intended 404. Production `/flags` exposes 120 direct country links and
+the sitemap contains exactly 120 unique country-guide URLs. Bahrain, North Macedonia, Rwanda, Namibia, Malawi,
+Burundi, Djibouti, Guinea-Bissau, Central African Republic, and São Tomé and Príncipe return HTTP 200; Germany
+returns the aligned how-to Title, Description, single H1, and self-canonical. `/flags/mexico` remains HTTP 404
+and absent from the sitemap. The homepage still exposes Log in and Daily Top 100; the ranking API returns public
+names/scores with private no-store headers.

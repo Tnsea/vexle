@@ -1,7 +1,7 @@
 # France Flag Internal Page PRD
 
 **Page:** `/flags/france`
-**Status:** Implemented and deployed; all 100 catalogue country pages from the 2026-07-20 through 2026-07-22 review batches are live in production commit `8302d4f`
+**Status:** Implemented and deployed; all 120 catalogue country pages were live-verified in application release `5723c3d` on 2026-07-26
 **Language:** English (`en-US`)
 **Primary keyword:** `how to draw the France flag`
 **Primary user intent:** Draw the France flag from memory and receive an accuracy score
@@ -11,7 +11,7 @@
 
 ### Implementation Contract
 
-The 100-country rollout contract supersedes earlier URL and release examples in this document: country canonicals are lowercase and slashless, FAQ content remains visible without `FAQPage` markup, and only manifest entries marked `published` may return 200 in production, appear in `/flags`, or enter the sitemap. All 100 guides were live-verified in production on 2026-07-22 after the integrated revision passed the shared content, SEO, CI, build and deployment gates.
+The 120-country rollout contract supersedes earlier URL and release examples in this document: country canonicals are lowercase and slashless, FAQ content remains visible without `FAQPage` markup, and only manifest entries marked `published` may return 200 in production, appear in `/flags`, or enter the sitemap. All 120 guides and the page-specific how-to-draw metadata contract were live-verified in production on 2026-07-26 after the integrated revision passed the shared content, SEO, CI, build and deployment gates.
 
 ### Problem Statement
 

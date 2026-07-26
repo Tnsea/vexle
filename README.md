@@ -21,7 +21,7 @@ CI also runs `npm run security:audit` against production dependencies.
 
 ## Current status
 
-- The current worktree includes 120 reviewed guide entrances and 120 direct `/flags/{country-slug}` pages alongside Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges, password accounts and the homepage Daily Top 100. Production commit `8302d4f` remains the separately verified 100-guide baseline from 2026-07-22; the twenty guides added on 2026-07-23 and 2026-07-24 are local release candidates until explicitly deployed. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback.
+- Production application release `5723c3d` from PR #20 includes 120 reviewed guide entrances and 120 direct `/flags/{country-slug}` pages alongside Daily Draw, Practice, Recall, Build, Packs, Events, Bounties, Growth, Archive, Map, Gallery, Stats, Party, Challenges, password accounts and the homepage Daily Top 100. The guide routes, canonicals, 120-URL country sitemap, and page-specific how-to-draw metadata were live-verified on 2026-07-26. These product surfaces are enabled by default; `NEXT_PUBLIC_VEXLE_ADVANCED_SURFACES=0` is reserved for emergency rollback.
 - The chosen login identifier is normalized but unverified. No email provider, verification code, magic link, or email-based reset is part of this release.
 - Login and registration attempts are protected by server-authoritative digest-only rate limits; plaintext passwords are never stored.
 - Local completion is not a production claim. Verify Git, deployment, canonical URLs, cache, database migrations, and live user paths separately.

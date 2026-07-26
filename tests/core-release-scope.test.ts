@@ -104,7 +104,7 @@ test("default runtime serves advanced routes while rollback mode blocks them and
   }
 });
 
-test("current release documents match the deployed default-public homepage ranking contract", () => {
+test("current release documents match the deployed ranking and 120-guide contracts", () => {
   const prd = readFileSync(new URL("../docs/PRD.md", import.meta.url), "utf8");
   const backend = readFileSync(new URL("../docs/BACKEND.md", import.meta.url), "utf8");
   const roadmap = readFileSync(
@@ -126,7 +126,10 @@ test("current release documents match the deployed default-public homepage ranki
     assert.doesNotMatch(source, /Draw 访客默认不进入公开榜|两者默认均不公开/);
   }
   assert.ok(currentMatrix, "current feature matrix should exist");
-  assert.match(currentMatrix, /应用代码与一百个国家指南已随 Production `8302d4f` 部署/);
+  assert.match(
+    currentMatrix,
+    /应用代码与 120 个国家指南已随 Production 应用版本 `5723c3d` 部署/,
+  );
   assert.match(currentMatrix, /Account \| 用户名或邮箱标识、密码/);
   assert.doesNotMatch(
     currentMatrix,
@@ -136,6 +139,6 @@ test("current release documents match the deployed default-public homepage ranki
   assert.match(backend, /旧 `\/rankings\/daily` 固定返回 404/);
   assert.match(rankingSpec, /private no-store 404/);
   assert.doesNotMatch(rankingSpec, /permanently redirects|compatibility redirect/);
-  assert.match(roadmap, /Production commit `8302d4f` completed successfully/);
+  assert.match(roadmap, /Application release `5723c3d` completed successfully/);
   assert.doesNotMatch(roadmap, /This advanced-product change has not yet been deployed/);
 });

@@ -19,11 +19,11 @@
 - One H1: `Vexle — the daily flag drawing game.`
 - Current audited visible homepage copy: 748 English words and 23 case-insensitive `Vexle` occurrences, or 3.07% density, using the formula in `docs/PRD.md`.
 - Canonical `https://vexle.net`, `index, follow`, favicon/manifest, OG/Twitter metadata, and one JSON-LD graph are implemented and were live-verified on 2026-07-20.
-- The current worktree exposes 120 reviewed country guides at direct, indexable `/flags/{country-slug}` routes with unique long-form content, self-canonical metadata and sitemap membership.
+- Production exposes 120 reviewed country guides at direct, indexable `/flags/{country-slug}` routes with unique long-form content, self-canonical metadata and sitemap membership.
 - Every country guide now targets a page-specific `how to draw the {country} flag` long-tail in its
   title, description, H1, one step-by-step H2, and three natural prose locations. Existing terms such
   as `Germany flag`, `American flag`, `UK flag`, and `Turkey flag` remain secondary entity keywords.
-- Production commit `8302d4f` was live-verified on 2026-07-22 with 100 country links on the hub, exactly 100 country-guide sitemap URLs, and indexable 200/self-canonical responses for all ten newest pages. See `docs/SITE-STRUCTURE.md`.
+- Application release `5723c3d` was live-verified on 2026-07-26 with 120 country links on the hub, exactly 120 unique country-guide sitemap URLs, the aligned Germany metadata/H1/canonical, and HTTP 200 responses for all ten newest pages. See `docs/SITE-STRUCTURE.md`.
 - About, Privacy, Terms, the two flag-drawing landing pages, and the homepage have distinct metadata. Private/capability/operator routes use noindex and are excluded from sitemap; analytics exclusions are enforced by `analyticsPagePath` and route contracts.
 
 ## Keyword and intent map
