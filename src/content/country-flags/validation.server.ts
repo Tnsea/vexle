@@ -3,6 +3,7 @@ import { findFlag, flagCountrySlug } from "@/lib/flag-catalog";
 import { countryFlagPages } from "./index.server";
 import {
   countryFlagEditorialText,
+  countryFlagProseText,
   editorialWords,
   exactKeywordOccurrences,
   keywordDensity,
@@ -14,6 +15,7 @@ export interface CountryFlagValidationSummary {
   status: CountryFlagPage["status"];
   totalWords: number;
   occurrences: number;
+  proseOccurrences: number;
   density: number;
 }
 
@@ -21,8 +23,15 @@ function normalizedWords(text: string) {
   return editorialWords(text).map((word) => word.toLocaleLowerCase("en-US"));
 }
 
+function uniquenessEditorialText(page: CountryFlagPage) {
+  return countryFlagEditorialText(page)
+    .split(/(?:\n+|(?<=[.!?])\s+)/u)
+    .filter((sentence) => exactKeywordOccurrences(sentence, page.primaryKeyword) === 0)
+    .join("\n");
+}
+
 function shingles(page: CountryFlagPage, size = 5) {
-  const words = normalizedWords(countryFlagEditorialText(page));
+  const words = normalizedWords(uniquenessEditorialText(page));
   const result = new Set<string>();
   for (let index = 0; index <= words.length - size; index += 1) {
     result.add(words.slice(index, index + size).join(" "));
@@ -83,6 +92,14 @@ export function validateCountryFlagPages(): readonly CountryFlagValidationSummar
     metadataContains(page, page.metadata.title, "title", errors);
     metadataContains(page, page.metadata.description, "meta description", errors);
     metadataContains(page, page.metadata.h1, "H1", errors);
+    if (!/^how to draw the /iu.test(page.primaryKeyword)) {
+      errors.push(`${page.slug}: the primary keyword must use the how-to-draw search intent.`);
+    }
+    if (page.sections.every((section) =>
+      exactKeywordOccurrences(section.heading, page.primaryKeyword) < 1
+    )) {
+      errors.push(`${page.slug}: one H2 must contain the exact primary keyword.`);
+    }
     const firstHundred = editorialWords(`${page.metadata.h1} ${page.heroDek}`).slice(0, 100).join(" ");
     if (exactKeywordOccurrences(firstHundred, page.primaryKeyword) < 1) {
       errors.push(`${page.slug}: the first 100 editorial words must contain ${page.primaryKeyword}.`);
@@ -92,8 +109,14 @@ export function validateCountryFlagPages(): readonly CountryFlagValidationSummar
     if (measurement.totalWords < 1200 || measurement.totalWords > 1500) {
       errors.push(`${page.slug}: ${measurement.totalWords} editorial words is outside 1200–1500.`);
     }
-    if (measurement.density < 3 || measurement.density > 5) {
-      errors.push(`${page.slug}: ${measurement.density.toFixed(2)}% keyword density is outside 3.00–5.00%.`);
+    const proseOccurrences = exactKeywordOccurrences(
+      countryFlagProseText(page),
+      page.primaryKeyword,
+    );
+    if (proseOccurrences < 2 || proseOccurrences > 3) {
+      errors.push(
+        `${page.slug}: ${proseOccurrences} exact prose uses is outside the natural 2–3 range.`,
+      );
     }
 
     const sectionLabels = page.sections.map((section) => `${section.id} ${section.heading}`);
@@ -155,6 +178,10 @@ export function validateCountryFlagPages(): readonly CountryFlagValidationSummar
       status: page.status,
       totalWords: measurement.totalWords,
       occurrences: measurement.occurrences,
+      proseOccurrences: exactKeywordOccurrences(
+        countryFlagProseText(page),
+        page.primaryKeyword,
+      ),
       density: measurement.density,
     };
   });

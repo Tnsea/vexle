@@ -1,7 +1,7 @@
 # Vexle SEO Strategy
 
 - Status: current strategy with separate local and production evidence
-- Last verified locally: 2026-07-24
+- Last verified locally: 2026-07-26
 - Route authority: `docs/SITE-STRUCTURE.md`
 
 ## Scope and assumptions
@@ -20,6 +20,9 @@
 - Current audited visible homepage copy: 748 English words and 23 case-insensitive `Vexle` occurrences, or 3.07% density, using the formula in `docs/PRD.md`.
 - Canonical `https://vexle.net`, `index, follow`, favicon/manifest, OG/Twitter metadata, and one JSON-LD graph are implemented and were live-verified on 2026-07-20.
 - The current worktree exposes 120 reviewed country guides at direct, indexable `/flags/{country-slug}` routes with unique long-form content, self-canonical metadata and sitemap membership.
+- Every country guide now targets a page-specific `how to draw the {country} flag` long-tail in its
+  title, description, H1, one step-by-step H2, and three natural prose locations. Existing terms such
+  as `Germany flag`, `American flag`, `UK flag`, and `Turkey flag` remain secondary entity keywords.
 - Production commit `8302d4f` was live-verified on 2026-07-22 with 100 country links on the hub, exactly 100 country-guide sitemap URLs, and indexable 200/self-canonical responses for all ten newest pages. See `docs/SITE-STRUCTURE.md`.
 - About, Privacy, Terms, the two flag-drawing landing pages, and the homepage have distinct metadata. Private/capability/operator routes use noindex and are excluded from sitemap; analytics exclusions are enforced by `analyticsPagePath` and route contracts.
 
@@ -31,7 +34,7 @@
 | Category | daily flag drawing game | `/` | Start drawing |
 | How-to | how to play Vexle | `/` | Try the daily game |
 | Tools | flag drawing tools online | `/flag-drawing-website/` | Open canvas |
-| Country | draw the flag of Ireland | `/flags/ireland/` | Practice Ireland |
+| Country | how to draw the Ireland flag | `/flags/ireland` | Practice Ireland |
 | Country directory | country flag drawing practice | `/flags/` | Choose a reviewed guide |
 | Comparison | Vexle score / flag drawing score | `/` | Test a drawing |
 
@@ -43,6 +46,9 @@
 4. Density is not a ranking guarantee. Do not repeat variants mechanically; Google explicitly warns against keyword stuffing.
 5. Meta keywords are omitted because Google does not use them.
 6. Country/detail content must include unique learning value, source/review date, related flags and a playable action; no thin templated pages.
+7. Country guides use the complete how-to phrase in Title, Description, H1, one relevant H2, and two
+   to three prose sentences. The validator checks these placements directly instead of forcing a
+   percentage target that would turn a six-to-eight-word query into repetition.
 
 ## Technical foundation
 
@@ -84,5 +90,6 @@
 
 - No publish if title, H1, canonical or description is missing/duplicated.
 - No publish if a current rendered-copy audit places homepage primary density outside 3%–5% without editorial waiver; add a deterministic script before describing this as a CI-enforced gate.
-- No index if a generated country page has fewer than 300 useful unique words, no playable action or no source/review data.
+- No index if a country guide is outside 1,200–1,500 editorial words, lacks the how-to placement
+  contract, has no playable action, or has no source/review data.
 - Broken internal links, redirect chains, invalid JSON-LD and sitemap non-200 URLs block release.

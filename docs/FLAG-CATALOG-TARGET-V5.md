@@ -22,9 +22,10 @@ the immutable 110-entry `flag-model-v6` history:
 
 Each candidate has a complete structured drawing scene, literal SHA-256
 `flag-model-v7` provenance, 1,200–1,500 words of reviewed editorial content,
-an exact 3–5% primary-keyword density, unique title/description/H1, visible
-FAQs, related-guide links, a self-canonical slug, sitemap membership, and at
-least one first-party source.
+a page-specific `how to draw the {country} flag` intent in the title,
+description, H1, one H2, and two to three prose sentences, unique metadata,
+visible FAQs, related-guide links, a self-canonical slug, sitemap membership,
+and at least one first-party source.
 
 The source set uses Bahrain's Legislation and Legal Opinion Commission, the
 President of North Macedonia, the Government of Rwanda, Namibia's Office of

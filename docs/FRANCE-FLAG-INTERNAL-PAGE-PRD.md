@@ -3,7 +3,7 @@
 **Page:** `/flags/france`
 **Status:** Implemented and deployed; all 100 catalogue country pages from the 2026-07-20 through 2026-07-22 review batches are live in production commit `8302d4f`
 **Language:** English (`en-US`)
-**Primary keyword:** `France flag`
+**Primary keyword:** `how to draw the France flag`
 **Primary user intent:** Draw the France flag from memory and receive an accuracy score
 **Secondary intent:** Learn the French flag layout, remember its color order, and continue practicing related flags
 
@@ -131,19 +131,20 @@ On mobile, the drawing tools remain reachable without covering the canvas. A com
 
 #### Metadata
 
-- **Title:** `Draw the France Flag From Memory | Vexle`
-- **Description:** `Draw the France flag from memory with Vexle. Use free drawing tools, reveal the French tricolor, compare your score, and practice related flags.`
+- **Title:** `How to Draw the France Flag – Step-by-Step Guide`
+- **Description:** `Learn how to draw the France flag step by step, practise from memory, and review its colours, construction, history, common mistakes, and Vexle scoring.`
 - **Canonical:** `https://vexle.net/flags/france`
-- **Open Graph title:** `Draw the France Flag From Memory | Vexle`
-- **Open Graph description:** `Test how well you remember the blue, white, and red French tricolor, then reveal the France flag and compare your Vexle score.`
+- **Open Graph title:** `How to Draw the France Flag – Drawing Practice`
+- **Open Graph description:** Uses the same concise, intent-aligned description as the standard metadata.
 
 #### Heading Hierarchy
 
-- **H1:** `Draw the France Flag From Memory`
+- **H1:** `How to Draw the France Flag`
 - **H2:** `Play the France Flag Drawing Challenge`
 - **H2:** `How the France Flag Challenge Works`
 - **H2:** `France Flag Colors and Vertical Layout`
 - **H2:** `Remembering the Blue, White, and Red Order`
+- **H2:** `How to Draw the France Flag Step by Step`
 - **H2:** `Common France Flag Drawing Mistakes`
 - **H2:** `How Vexle Scores Your Drawing`
 - **H2:** `Practice More Flag Foundations`
@@ -155,20 +156,18 @@ Use only one H1. H3 headings are permitted for the three steps, individual mista
 
 #### Ownership
 
-- **Primary:** `France flag`
-- **Secondary:** `draw the France flag`, `French flag`, `France flag game`, `France flag drawing`, `French tricolor`
+- **Primary:** `how to draw the France flag`
+- **Secondary:** `France flag`, `French flag`, `France flag game`, `France flag drawing`, `French tricolor`
 - **Homepage-owned and not targeted:** `Vexle flag`, `Vexle daily flag`, `Vexle game`
 
-#### Density Rule
+#### Placement Rule
 
-- Apply the requested 3%–5% density to the primary keyword across visible main-page English copy.
-- Editorial target is the low end: **3.0%–3.3%**, never a forced 5%.
-- For a two-word phrase, calculate density as `(exact phrase occurrences x 2 / total visible words) x 100`.
-- At a 1,350-word target, use `France flag` approximately **20–22 times**, producing roughly 3.0%–3.3% token density.
-- Exclude navigation, footer, metadata, structured data, accessibility-only text, and repeated button labels from the density calculation.
-- Do not place the exact phrase twice in one sentence or more than once in a short paragraph.
-- Use grammatical variants where required for readability; variants support topical relevance but do not inflate the exact-match density calculation.
-- If editorial review finds any repetition unnatural, natural language takes precedence and the page must not ship until the wording is revised.
+- Place the complete primary query once in the Title, Description, H1, and one step-by-step H2.
+- Use the complete query in two to three natural prose sentences, including the opening content and the drawing instructions.
+- Keep `France flag` and natural grammatical variants as secondary entity language throughout the country-specific copy.
+- Do not repeat the complete long-tail twice in one sentence or force it into unrelated headings, FAQs, controls, or links.
+- Exclude navigation, footer, structured data, accessibility-only text, and repeated button labels from the prose-use count.
+- If editorial review finds any placement unnatural, natural language takes precedence and the page must not ship until the wording is revised.
 
 #### Distribution
 
@@ -177,14 +176,14 @@ Use only one H1. H3 headings are permitted for the three steps, individual mista
 | Title | 1 |
 | Meta description | 1 |
 | H1 | 1 |
-| H2/H3 headings | 4–5 total |
+| H2/H3 headings | 1 |
 | First 100 visible words | 1 |
-| Drawing and result UI copy | 2–3 |
-| Educational body | 9–10 |
-| FAQ | 3–4 |
-| Final CTA | 1 |
+| Visible prose | 2–3 total |
+| Drawing/result controls | 0 |
+| FAQ | 0 required |
+| Final CTA | 0 required |
 
-Metadata occurrences are required for relevance but are not included in the visible-copy density calculation.
+Metadata and heading occurrences are required for relevance but are not included in the visible-prose count.
 
 ### Internal Linking Plan
 
@@ -267,7 +266,7 @@ Any AI-assisted editorial draft must receive human review for factual accuracy, 
 - Exactly one visible H1.
 - Title and description are unique to France.
 - Visible main copy is between 1,200 and 1,500 English words.
-- Primary keyword density is between 3.0% and 3.3% using the defined calculation.
+- The complete primary keyword appears in Title, Description, H1, one relevant H2, and two to three prose sentences.
 - A human editor confirms the wording does not sound repetitive.
 - Canvas and primary CTA work at 390px, 768px, and 1440px widths.
 - Correct France flag stays hidden until reveal.
@@ -285,7 +284,7 @@ Any AI-assisted editorial draft must receive human review for factual accuracy, 
 - Build the France route and playable first screen.
 - Add unique metadata, canonical, headings, and supporting content.
 - Connect inbound links from the Flags hub and Flag Foundations.
-- Validate mobile interaction, keyword density, structured data, and sitemap output.
+- Validate mobile interaction, keyword placement, structured data, and sitemap output.
 
 #### v1.1: Ten-country rollout
 
@@ -303,7 +302,7 @@ Any AI-assisted editorial draft must receive human review for factual accuracy, 
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Exact keyword repetition sounds unnatural | Spam or conversion loss | Target 3.0%–3.3%, run human review, never force 5% |
+| Exact keyword repetition sounds unnatural | Spam or conversion loss | Limit the long-tail to required metadata/headings and two to three natural prose uses |
 | France page competes with homepage | URL cannibalization | Keep country-specific intent, title, H1, anchors, and self-canonical |
 | Template becomes thin across ten pages | Weak indexing and quality | Require unique tips, mistakes, related flags, sources, and reviewed date |
 | Educational copy spoils the memory challenge | Lower game engagement | Keep tool first; place study content after drawing/result module |
