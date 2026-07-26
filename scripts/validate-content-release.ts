@@ -16,7 +16,7 @@ try {
   const countryPages = validateCountryFlagPages();
   console.log("Country flag pages:");
   console.log(countryPages.map((page) =>
-    `${page.slug}: ${page.totalWords} words · ${page.occurrences} exact uses · ${page.density.toFixed(2)}% · ${page.status}`
+    `${page.slug}: ${page.totalWords} words · ${page.occurrences} aligned uses · ${page.proseOccurrences} prose uses · ${page.status}`
   ).join("\n"));
   const learningPages = validateFlagLearningPages();
   console.log("Flag learning pages:");

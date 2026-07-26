@@ -337,7 +337,7 @@ export default async function CountryFlagPage({
               <div className="card-body gap-3 p-6 sm:p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] opacity-65">Compare the pattern</p>
                 <h2 id="field-guide-title" className="card-title font-serif text-3xl">
-                  Place This {page.primaryKeyword} in a Wider Visual Family
+                  Place the {page.country} Flag in a Wider Visual Family
                 </h2>
                 <p className="max-w-3xl leading-7 opacity-80">
                   The field guide compares this construction with nearby national designs, explains

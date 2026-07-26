@@ -21,6 +21,10 @@ import {
   type FlagModelV6Code,
 } from "@/lib/flag-model-manifest";
 import {
+  FLAG_MODEL_V7_MANIFEST,
+  type FlagModelV7Code,
+} from "@/lib/flag-model-manifest-v7";
+import {
   FLAG_TEMPLATE_SET_V1_VERSION,
   FLAG_TEMPLATE_SET_V2_VERSION,
   getFlagTemplate,
@@ -45,7 +49,7 @@ export type FlagModelVersion = `flag-model-v${number}`;
 export type FlagSceneCompilerVersion = `flag-scene-v${number}`;
 export type CanonicalAssetHash = `sha256:${string}`;
 
-export const FLAG_MODEL_VERSION = "flag-model-v6" as const satisfies FlagModelVersion;
+export const FLAG_MODEL_VERSION = "flag-model-v7" as const satisfies FlagModelVersion;
 export const FLAG_SCENE_COMPILER_V1_VERSION = "flag-scene-v1" as const satisfies FlagSceneCompilerVersion;
 export const FLAG_SCENE_COMPILER_V2_VERSION = "flag-scene-v2" as const satisfies FlagSceneCompilerVersion;
 export const FLAG_SCENE_COMPILER_VERSION = FLAG_SCENE_COMPILER_V2_VERSION;
@@ -365,6 +369,11 @@ function v6HashForCode(code: string): CanonicalAssetHash | undefined {
   return FLAG_MODEL_V6_MANIFEST[code as FlagModelV6Code];
 }
 
+function v7HashForCode(code: string): CanonicalAssetHash | undefined {
+  if (!Object.prototype.hasOwnProperty.call(FLAG_MODEL_V7_MANIFEST, code)) return undefined;
+  return FLAG_MODEL_V7_MANIFEST[code as FlagModelV7Code];
+}
+
 function publishedHashForCode(
   code: string,
   version: string,
@@ -375,6 +384,7 @@ function publishedHashForCode(
   if (version === "flag-model-v4") return v4HashForCode(code);
   if (version === "flag-model-v5") return v5HashForCode(code);
   if (version === "flag-model-v6") return v6HashForCode(code);
+  if (version === "flag-model-v7") return v7HashForCode(code);
   return undefined;
 }
 

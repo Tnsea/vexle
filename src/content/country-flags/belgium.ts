@@ -12,7 +12,14 @@ export interface StructuredFlagGuideInput {
   ogDescription: string;
   hero: string;
   practice: [string, string];
-  sections: Array<{ id: string; heading: string; a: string; b: string; bullets?: string[] }>;
+  sections: Array<{
+    id: string;
+    heading: string;
+    a: string;
+    b: string;
+    bullets?: string[];
+    checkpoint?: boolean;
+  }>;
   faqs: Array<{ question: string; answer: string }>;
   relatedSlugs: string[];
   relatedIntro: string;
@@ -101,7 +108,9 @@ export function defineStructuredFlagGuide(input: StructuredFlagGuideInput) {
       paragraphs: [
         expand(section.a),
         expand(section.b),
-        checkpointNote(section.heading, index),
+        ...(section.checkpoint === false
+          ? []
+          : [checkpointNote(section.heading, index)]),
         ...(index < (extraReviewParagraphs[input.slug] ?? 0)
           ? [reviewNote(index)]
           : []),

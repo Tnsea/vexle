@@ -1,7 +1,7 @@
 # Vexle AdSense Readiness
 
 - Status: implementation prepared; ad serving remains disabled
-- Last updated: 2026-07-23
+- Last updated: 2026-07-26
 - Live audit: `outputs/adsense-audit-vexle-2026-07-23.md`
 
 ## Decision
@@ -11,7 +11,7 @@ supports ownership verification and `ads.txt` without inventing an account ident
 contains no AdSense ad-serving script or ad unit.
 
 The automated precheck's low-value-content conclusion is not supported by its own sample: it measured 1,699–2,435
-words on the core sampled guide pages. Vexle has 100 published country guides with 1,200–1,500 editorial words,
+words on the core sampled guide pages. The current worktree has 120 published country guides with 1,200–1,500 editorial words,
 country-specific sections, a playable practice task, source links, review records, unique metadata, and a
 cross-page duplicate-copy gate. New filler pages or unsupported statistics must not be manufactured to increase
 URL count.
@@ -35,8 +35,9 @@ URL count.
   personalized-ad choices, PII exclusions, private-route exclusions, and certified-CMP gate.
 - Sitemap URLs, canonicals, structured breadcrumbs, and internal links use the slashless URLs that return `200`
   in production.
-- Country-guide validation keeps the required 3%–5% exact-keyword density, 1,200–1,500 editorial word range,
-  unique metadata, primary sources, sentence-level repetition protection, and cross-page originality checks.
+- Country-guide validation aligns each page to one `how to draw the {country} flag` intent in the title,
+  description, H1, one H2, and two to three natural prose uses. It also keeps the 1,200–1,500 editorial word
+  range, unique metadata, primary sources, sentence-level repetition protection, and cross-page originality checks.
 
 ## External gates the owner must confirm
 

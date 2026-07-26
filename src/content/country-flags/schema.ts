@@ -59,8 +59,144 @@ export const countryFlagPageSchema = z.object({
 
 export type CountryFlagPage = z.infer<typeof countryFlagPageSchema>;
 
+const DRAWING_SECTION_ID_PRIORITY = [
+  "drawing-steps",
+  "steps",
+  "drawing",
+  "drawing-order",
+  "drawing-sequence",
+  "drawing-method",
+  "build-order",
+  "construction",
+  "layers",
+  "stripes",
+  "bands",
+  "triangle",
+  "borders",
+  "frame",
+  "top-edge",
+  "fly-edge",
+  "placement",
+  "canton",
+  "star",
+  "stars",
+  "fields",
+  "official-description",
+  "official-structure",
+  "proportion",
+  "proportions",
+] as const;
+
+function sentenceAfterFirst(value: string) {
+  const firstSentence = value.match(/^.*?[.!?](?:\s+|$)/u);
+  return firstSentence ? value.slice(firstSentence[0].length).trimStart() : "";
+}
+
+function replaceFirstSentence(value: string, replacement: string) {
+  const remainder = sentenceAfterFirst(value);
+  return remainder ? `${replacement} ${remainder}` : replacement;
+}
+
+function prependSentence(value: string, sentence: string) {
+  return `${sentence} ${value}`;
+}
+
+function drawingIntentKeyword(keyword: string) {
+  const subject = keyword.startsWith("The ")
+    ? `the ${keyword.slice(4)}`
+    : `the ${keyword}`;
+  return `how to draw ${subject}`;
+}
+
+function titleCaseDrawingIntent(keyword: string) {
+  return keyword
+    .replace(/^how to draw /u, "How to Draw ")
+    .replace(/ flag$/u, " Flag");
+}
+
+function alignToDrawingSearchIntent(page: CountryFlagPage): CountryFlagPage {
+  if (/^how to draw /iu.test(page.primaryKeyword)) return page;
+
+  const previousPrimaryKeyword = page.primaryKeyword;
+  const primaryKeyword = drawingIntentKeyword(previousPrimaryKeyword);
+  const titleKeyword = titleCaseDrawingIntent(primaryKeyword);
+  const drawingSectionIndex =
+    DRAWING_SECTION_ID_PRIORITY
+      .map((id) => page.sections.findIndex((section) => section.id === id))
+      .find((index) => index >= 0) ??
+    page.sections.findIndex((section) =>
+      /(draw|build|construct|paint|place|stripe|band|field|proportion|geometry)/iu.test(
+        section.heading,
+      )
+    );
+  const selectedSectionIndex = drawingSectionIndex >= 0 ? drawingSectionIndex : 0;
+  const drawingSentence =
+    `Follow these country-specific steps to practise ${primaryKeyword}.`;
+  const heroSentence =
+    `Learn ${primaryKeyword} from memory before revealing the reviewed reference.`;
+  const practiceSentence =
+    `Practise ${primaryKeyword} on Vexle's blank canvas with the reference hidden.`;
+  const selectedFirstParagraph = page.sections[selectedSectionIndex]!.paragraphs[0]!;
+  const [firstPracticeIntro, ...remainingPracticeIntro] = page.practiceIntro;
+  const description =
+    `Learn ${primaryKeyword} step by step, practise from memory, and review its colours, ` +
+    "construction, history, common mistakes, and Vexle scoring.";
+  const fallback = {
+    hero: prependSentence(page.heroDek, heroSentence).length > 700,
+    practice: prependSentence(firstPracticeIntro!, practiceSentence).length > 700,
+    drawing: prependSentence(selectedFirstParagraph, drawingSentence).length > 900,
+  };
+  const buildAlignedPage = (): CountryFlagPage => ({
+    ...page,
+    primaryKeyword,
+    secondaryKeywords: [
+      previousPrimaryKeyword,
+      ...page.secondaryKeywords.filter((keyword) => keyword !== previousPrimaryKeyword),
+    ],
+    metadata: {
+      title: `${titleKeyword} – Step-by-Step Guide`,
+      description,
+      h1: titleKeyword,
+      ogTitle: `${titleKeyword} – Drawing Practice`,
+      ogDescription: description,
+    },
+    heroDek: fallback.hero
+      ? replaceFirstSentence(page.heroDek, heroSentence)
+      : prependSentence(page.heroDek, heroSentence),
+    practiceIntro: [
+      fallback.practice
+        ? replaceFirstSentence(firstPracticeIntro!, practiceSentence)
+        : prependSentence(firstPracticeIntro!, practiceSentence),
+      ...remainingPracticeIntro,
+    ],
+    sections: page.sections.map((section, index) => {
+      if (index !== selectedSectionIndex) return section;
+      const [firstParagraph, ...remainingParagraphs] = section.paragraphs;
+      return {
+        ...section,
+        heading: `${titleKeyword} Step by Step`,
+        paragraphs: [
+          fallback.drawing
+            ? replaceFirstSentence(firstParagraph!, drawingSentence)
+            : prependSentence(firstParagraph!, drawingSentence),
+          ...remainingParagraphs,
+        ],
+      };
+    }),
+  });
+
+  let alignedPage = buildAlignedPage();
+  for (const field of ["hero", "practice", "drawing"] as const) {
+    if (editorialWords(countryFlagEditorialText(alignedPage)).length <= 1500) break;
+    fallback[field] = true;
+    alignedPage = buildAlignedPage();
+  }
+  return alignedPage;
+}
+
 export function defineCountryFlagPage(input: CountryFlagPage) {
-  return countryFlagPageSchema.parse(input);
+  const page = countryFlagPageSchema.parse(input);
+  return countryFlagPageSchema.parse(alignToDrawingSearchIntent(page));
 }
 
 export function countryFlagEditorialGroups(page: CountryFlagPage) {
@@ -85,6 +221,18 @@ export function countryFlagEditorialGroups(page: CountryFlagPage) {
 
 export function countryFlagEditorialText(page: CountryFlagPage) {
   return Object.values(countryFlagEditorialGroups(page)).flat().join("\n");
+}
+
+export function countryFlagProseText(page: CountryFlagPage) {
+  return [
+    page.heroDek,
+    ...page.practiceIntro,
+    ...page.sections.flatMap((section) => [...section.paragraphs, ...section.bullets]),
+    ...page.faqs.map((faq) => faq.answer),
+    page.relatedIntro,
+    page.sourcesIntro,
+    page.finalCta.body,
+  ].join("\n");
 }
 
 export function editorialWords(text: string) {
